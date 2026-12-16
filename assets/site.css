@@ -11,7 +11,7 @@
   --horizon-art: url("shared-horizon.svg?v=7aef128b75");
   --turquoise: #60dacf;
   --paper: #f8f6f0;
-  --wash: color-mix(in srgb, var(--turquoise) 18%, var(--paper));
+  --wash: var(--turquoise);
   --white: color-mix(in srgb, var(--paper) 64%, white);
   --panel: var(--wash);
   --ink: var(--plum);
