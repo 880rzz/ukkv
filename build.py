@@ -18,6 +18,8 @@ langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('e
 # Meaningful labels are always visible; line icons are decorative.
 nav_paths = {
  'home': '<path d="m3.5 10 8.5-6.5 8.5 6.5M6 9v11h12V9m-8 11v-6h4v6"/>',
+ 'what-we-do': '<path d="M4 20V8l8-5 8 5v12M4 20h16M8 20v-7m4 7v-7m4 7v-7"/>',
+ 'events': '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4m-7 6h2m2 0h2m-6 3h2"/>',
  'purpose': '<circle cx="12" cy="12" r="8"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/>',
  'projects': '<rect x="3.5" y="6" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 6V4m8 2V4m-7 11 2 2 4-4"/>',
  'people': '<circle cx="10" cy="8" r="3"/><path d="M4 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m.5-13a3 3 0 0 1 0 6m4.5 7v-1a4 4 0 0 0-3-3.9"/>',
@@ -30,6 +32,45 @@ def section_navigation(items, destinations=None):
     destinations = destinations or {}
     return ''.join(f'<a href="{href(destinations.get(key, "#" + key))}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
 
+
+menu_labels = {'hu':('Menü megnyitása','Menü bezárása'),
+               'de':('Menü öffnen','Menü schließen'),
+               'en':('Open navigation menu','Close navigation menu')}
+nav_titles = {'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}
+
+def site_navigation(code, links):
+    open_label, close_label = menu_labels[code]
+    return (f'<button type="button" class="site-menu-toggle" aria-controls="site-sections" aria-expanded="false" aria-label="{E(open_label)}" data-open-label="{E(open_label)}" data-close-label="{E(close_label)}">'
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></svg></button>'
+            f'<nav id="site-sections" class="site-nav" aria-label="{E(nav_titles[code])}">{links}</nav>')
+
+lola_url = 'https://www.magyariskola.at/event-details/lola-alomkepei-becsi-magyar-musical-tarsulat-mamut'
+lola_start = '2027-01-24T14:30:00+01:00'
+lola = {
+    'hu': ('Színház · maMUT', 'Lola álomképei', 'A Bécsi Magyar Musical Társulat <strong>magyar nyelvű zenés előadása</strong>. Lola rajzai megelevenednek, és egy kalózhajótól egy virágos faluig vezetik a nézőket.',
+           '2027. január 24., vasárnap', 'Hasznos tudnivalók', 'Kapunyitás 14:00-kor, beengedés a nézőtérre 14:20-kor. A helyeket érkezési sorrendben lehet elfoglalni. Az előadáson 3 év alatti gyermekek nem vehetnek részt. Rendezte: Hierholcz Anna.',
+           'Jegyek és regisztráció az iskola oldalán'),
+    'de': ('Theater · maMUT', 'Lolas Traumwelten', 'Das Wiener Ungarische Musicalensemble erzählt eine <strong>musikalische Geschichte auf Ungarisch</strong>. Lolas Zeichnungen werden lebendig und führen vom Piratenschiff bis in ein blühendes Dorf.',
+           'Sonntag, 24. Jänner 2027', 'Gut zu wissen', 'Einlass ab 14:00 Uhr, Einlass in den Zuschauerraum ab 14:20 Uhr. Freie Platzwahl nach Reihenfolge der Ankunft. Kinder unter drei Jahren können die Vorstellung nicht besuchen. Regie: Anna Hierholcz.',
+           'Tickets und Anmeldung auf der Schulseite'),
+    'en': ('Theatre · maMUT', 'Lola’s Dreamworlds', 'The Hungarian Musical Theatre Company Vienna presents a <strong>musical in Hungarian</strong>. Lola’s drawings come to life, taking the audience from a pirate ship to a village in bloom.',
+           'Sunday, 24 January 2027', 'Good to know', 'Doors open at 14:00 and the auditorium opens at 14:20. Seats are taken in order of arrival. Children under three cannot attend the performance. Directed by Anna Hierholcz.',
+           'Tickets and registration on the school website')
+}
+def upcoming_event(code):
+    category, title, lead, day, more, details, cta = lola[code]
+    return (f'<article class="next-event" id="lola" aria-labelledby="lola-heading"><p class="eyebrow">{E(category)}</p>'
+            f'<h3 id="lola-heading">{E(title)}</h3><p class="event-brief">{lead}</p>'
+            f'<div class="event-facts"><strong><time datetime="{lola_start}">{E(day)} · 14:30–16:30</time></strong><span>Freie Bühne Wien · Wiedner Hauptstraße 60B, 1040 Wien</span></div>'
+            + reading_fold(more, f'<p>{E(details)}</p>')
+            + f'<a class="event-registration" href="{href(lola_url)}">{E(cta)}{arrow}</a></article>')
+
+def art_summary(description, code):
+    parts = re.split(r'(?<=[.!?])\s+', description, maxsplit=1)
+    if len(description) > 140 and len(parts) == 2:
+        label = {'hu':'Bővebben','de':'Mehr dazu','en':'Read more'}[code]
+        return f'<p class="art-category-description">{emphasis(parts[0],code,profile=True)}</p>'+reading_fold(label, f'<p>{emphasis(parts[1],code,profile=True)}</p>')
+    return f'<p class="art-category-description">{emphasis(description,code,profile=True)}</p>'
 
 def art_categories(code):
     labels = {
@@ -56,7 +97,7 @@ def art_categories(code):
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 17c24 0 43 18 43 41 0 19-14 34-32 34h-8c-5 0-8-4-6-9l4-9c2-5-2-9-7-8-17 2-37-8-37-26 0-13 18-23 43-23Z"/><circle cx="39" cy="43" r="4"/><circle cx="59" cy="33" r="4"/><circle cx="79" cy="44" r="4"/></svg>',
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="44" cy="42" r="14"/><circle cx="82" cy="47" r="11"/><path d="M17 96c2-20 12-30 27-30s25 10 27 30M70 72c17-5 30 5 33 23"/></svg>'
     ]
-    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
+    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p>{art_summary(item[2],code)}<a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
     return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
@@ -466,7 +507,8 @@ def quick_links(code, prefix):
 </ul>
 </div></details>
 <script defer src="{prefix}assets/quick-links.js"></script>
-<script defer src="{prefix}assets/motion.js"></script>"""
+<script defer src="{prefix}assets/motion.js"></script>
+<script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>"""
 
 def make(code):
     path, locale, langname = langs[code]
@@ -519,12 +561,6 @@ def make(code):
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
     norbi_source=config.get('vipach_team',{}).get(slug,'https://www.vipach.at/')
-    event_labels = {'hu': ('Színház', 'Fotózás', 'Képzőművészet', 'Közösségi programok'), 'de': ('Theater', 'Fotografie', 'Bildende Kunst', 'Gemeinschaft & Begegnung'), 'en': ('Theatre', 'Photography', 'Visual arts', 'Community events')}[code]
-    event_keys = ('theatre', 'photo', 'visual', 'community')
-    event_categories = ''.join(
-        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><h3>{E(label)}</h3><span class="event-category-arrow" aria-hidden="true">↗</span></div><p class="event-empty">{E({"hu":"Új időpont hamarosan","de":"Neue Termine in Kürze","en":"New dates coming soon"}[code])}</p><div class="event-meta"><span><b>{E({"hu":"DÁTUM","de":"DATUM","en":"DATE"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"IDŐPONT","de":"UHRZEIT","en":"TIME"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"HELYSZÍN","de":"ORT","en":"VENUE"}[code])}</b>{E({"hu":"Egyeztetés alatt","de":"Wird bekannt gegeben","en":"To be announced"}[code])}</span></div></article>'
-        for i, (key, label) in enumerate(zip(event_keys, event_labels), 1)
-    )
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -540,14 +576,14 @@ def make(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{navigation}</nav>
+{site_navigation(code,navigation)}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
 <section class="hero"><div class="shell hero-grid">
 <div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
 <h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
-<p class="intro">{emphasis(d['lead'],code)}</p>
+<p class="intro">{emphasis(d['lead'],code,profile=True)}</p>
 <a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
 <figure class="hero-art">
 <svg class="hero-ornament hero-ornament--spark" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11V5h6m10 0h6v6m0 10v6h-6m-10 0H5v-6m6-5h10m-5-5v10"/></svg>
@@ -558,10 +594,7 @@ def make(code):
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
 <div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
 <h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
-<div class="events-calendar"><div class="events-category-list">
-{event_categories}
-</div>
-</div></div></section>
+<div class="events-calendar">{upcoming_event(code)}</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
@@ -581,7 +614,7 @@ def make(code):
 </div></div></section>
 
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
-<div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
+<div class="section-intro"><p class="eyebrow">{E({'hu': '04 / Sajtómegjelenéseink', 'de': '04 / Presseberichte', 'en': '04 / Press coverage'}[code])}</p>
 <div class="split"><h2 id="press-heading">{section_label({'hu':'Sajtómegjelenéseink','de':'Presseberichte','en':'Press coverage'}[code], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
 <div class="archive-teasers">
 <article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
@@ -630,7 +663,7 @@ def make_archive(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{section_navigation([('home', home_label), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path})}</nav>
+{site_navigation(code,section_navigation([('home', home_label), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path}))}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
