@@ -243,12 +243,12 @@ def founder_background(code, text):
 
 
 def founder_bio(code, text):
-    first = re.split(r'(?<=[.!?])\\s+', text.strip(), maxsplit=1)[0]
+    first = re.split(r'(?<=[.!?])\s+', text.strip(), maxsplit=1)[0]
     if len(first) > 155:
         first = first[:152].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
     labels = {'hu': 'Teljes életrajz', 'de': 'Vollständige Biografie', 'en': 'Full biography'}
-    return f'<p class="founder-lead">{emphasis(first, code, profile=True)}</p>{reading_fold(labels[code], f"<p>{emphasis(text, code, profile=True)}</p>")}'
-
+    content = f'<p>{emphasis(text, code, profile=True)}</p>'
+    return f'<p class="founder-lead">{emphasis(first, code, profile=True)}</p>{reading_fold(labels[code], content)}'
 def expanded_profile(code):
     p = profiles[code]
     intro, *more = [f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro']]
