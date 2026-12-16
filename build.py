@@ -522,8 +522,8 @@ def make(code):
     event_labels = {'hu': ('Színház', 'Fotózás', 'Képzőművészet', 'Közösségi programok'), 'de': ('Theater', 'Fotografie', 'Bildende Kunst', 'Gemeinschaft & Begegnung'), 'en': ('Theatre', 'Photography', 'Visual arts', 'Community events')}[code]
     event_keys = ('theatre', 'photo', 'visual', 'community')
     event_categories = ''.join(
-        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><h3>{E(label)}</h3><span class="event-category-arrow" aria-hidden="true">↗</span></div><p class="event-empty">{E({"hu":"Új időpont hamarosan","de":"Neue Termine in Kürze","en":"New dates coming soon"}[code])}</p><div class="event-meta"><span><b>{E({"hu":"DÁTUM","de":"DATUM","en":"DATE"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"IDŐPONT","de":"UHRZEIT","en":"TIME"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"HELYSZÍN","de":"ORT","en":"VENUE"}[code])}</b>{E({"hu":"Egyeztetés alatt","de":"Wird bekannt gegeben","en":"To be announced"}[code])}</span></div></article>'
-        for i, (key, label) in enumerate(zip(event_keys, event_labels), 1)
+        f'<article class="event-card event-card--{key}"><p class="event-type">{E(label)}</p><h3>{E({"hu":"Új eseményünk","de":"Unsere nächste Veranstaltung","en":"Our next event"}[code])}</h3><div class="event-card-bottom"><p class="event-date"><span>{E({"hu":"IDŐPONT","de":"TERMIN","en":"DATE & TIME"}[code])}</span>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</p><span class="event-link">{E({"hu":"Részletek hamarosan","de":"Details folgen","en":"Details soon"}[code])}<b aria-hidden="true">↗</b></span></div></article>'
+        for key, label in zip(event_keys, event_labels)
     )
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
@@ -556,12 +556,9 @@ def make(code):
 </div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
-<h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
-<div class="events-calendar"><div class="events-category-list">
-{event_categories}
-</div>
-</div></div></section>
+<div class="section-intro events-intro"><h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
+<div class="events-category-list">{event_categories}</div>
+</div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
