@@ -1711,3 +1711,34 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 .profile-opening .profile-chapter { grid-template-columns:minmax(0,1fr);gap:.4rem; }
 .profile-opening .profile-chapter:last-child { border-bottom:0;padding-bottom:0; }
 .profile-opening .profile-chapter h3 { font-size:clamp(1.02rem,.98rem + .19vw,1.15rem); }
+
+/* Original maMUT composition: high, uncropped mobile art and wide desktop art. */
+.project-fold .project-mamut-stage img { aspect-ratio:auto;object-fit:contain; }
+.project-fold > summary:hover .project-mamut-stage img { transform:none; }
+
+/* An on-demand player outside the project's disclosure control. */
+.project-video-card > details > summary {
+  display:block;padding:.36rem clamp(.85rem,1.8vw,1.35rem) clamp(.85rem,1.8vw,1.35rem);
+  cursor:pointer;list-style:none;
+}
+.project-video-card > details > summary::-webkit-details-marker { display:none; }
+.project-video-card > details[open] .project-open-label span { transform:rotate(45deg); }
+.vipach-project-film { position:relative;margin:clamp(.85rem,1.8vw,1.35rem) clamp(.85rem,1.8vw,1.35rem) .5rem;z-index:1; }
+.vipach-film-frame { position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:16 / 9;background:#24172a; }
+.vipach-film-frame img,.vipach-film-frame iframe { width:100%;height:100%;border:0;display:block; }
+.vipach-film-frame img { object-fit:cover; }
+.vipach-film-frame iframe { position:absolute;inset:0; }
+.vipach-film-frame [hidden],.vipach-film-actions [hidden] { display:none; }
+.vipach-film-load {
+  position:absolute;inset:auto auto 50% 50%;transform:translate(-50%,50%);
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;width:max-content;max-width:calc(100% - 1rem);
+  min-height:44px;padding:.43rem .75rem;border-radius:var(--radius);border:1px solid var(--turquoise);
+  color:var(--editorial-on-dark);background:#311b39;font:650 .83rem/1.3 var(--font-ui);cursor:pointer;text-align:center;
+}
+.vipach-film-load svg { flex:none;color:var(--turquoise); }
+.vipach-film-load:focus-visible { outline:2px solid #fff;outline-offset:3px; }
+.vipach-project-film figcaption { color:var(--muted);font-size:.77rem;line-height:1.55;padding-block:.55rem .1rem; }
+.vipach-film-actions { display:flex;align-items:center;flex-wrap:wrap;column-gap:.7rem; }
+.vipach-film-actions .source { font-size:inherit; }
+.vipach-film-close { min-height:44px;padding:.35rem .65rem;background:transparent;color:var(--ink);border:1px solid #168375;border-radius:var(--radius);font:inherit;cursor:pointer; }
+.vipach-film-close:focus-visible { outline:2px solid #168375;outline-offset:2px; }
