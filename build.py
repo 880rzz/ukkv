@@ -535,7 +535,7 @@ def make(code):
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 {brand_metadata(code, canonical, profiles[code]["title"], profiles[code]["description"])}
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
-<meta name="theme-color" content="#765d82">
+<meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
