@@ -51,9 +51,6 @@ h1 { font-size: var(--heading-1); line-height: 1.10; letter-spacing: -.035em }
 .hero-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 1.4rem; padding: .52rem .9rem; background: var(--ink); color: var(--paper); text-decoration: none; font-size: .9rem; font-weight: 650; border-radius: var(--radius) }
 .hero-button:focus-visible { outline-color: var(--ink) }
 .hero-button:hover { background: var(--accent) }
-.hero-art { position: relative; display: grid; align-items: center; justify-items: center; padding: clamp(1.45rem, 3.8vw, 3.6rem); background: var(--panel); min-height: clamp(18rem, 34vw, 29rem); border-radius: var(--radius) }
-.hero-art::before { content: ""; position: absolute; inset: .7rem; border: 1px solid var(--line); border-radius: var(--radius); pointer-events: none }
-.hero-art img { width: min(100%, 29rem) }
 .section { padding-block: clamp(3rem, 6.7vw, 6.25rem) }
 .section .eyebrow { margin-bottom: .8rem }
 .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr); gap: clamp(1.4rem, 5vw, 5rem); align-items: start; margin-bottom: 2.45rem }
@@ -91,15 +88,12 @@ footer { background: var(--ink); color: var(--paper) }
   header .shell { grid-template-columns: 1fr auto; gap: .1rem .75rem; padding-top: .7rem }
   .site-nav { grid-row: 2; grid-column: 1 / -1; column-gap: 1rem }
   .hero-grid { gap: 1.7rem }
-  .hero-art { min-height: 16rem }
   .projects { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
 @media (max-width: 640px) {
   .shell { width: calc(100% - 2rem) }
   .hero-grid, .split, .pillars, .people, .foot { grid-template-columns: 1fr }
   .hero-grid { padding-block: 2.3rem 1.65rem; gap: 1.6rem }
-  .hero-art { min-height: 0; padding: 1.8rem; }
-  .hero-art img { width: min(100%, 22rem) }
   .split { gap: .9rem; margin-bottom: 1.65rem }
 }
 @media (max-width: 490px) { .projects { grid-template-columns: 1fr } }
@@ -147,13 +141,33 @@ footer { background: var(--ink); color: var(--paper) }
 @media (max-width: 480px) { .business { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); } }
 /* The whole hero uses a single sage pencil drawing. The copy side is softly veiled for contrast. */
 .hero { background-color: #f7f5ee; background-image: linear-gradient(90deg, #fcfaf6 0%, rgba(252,250,246,.84) 24%, rgba(252,250,246,.38) 57%, rgba(252,250,246,.19) 100%), url("community-workshop.svg"); background-repeat: no-repeat; background-size: cover, min(100% , 105rem) auto; background-position: center, center bottom; }
-.hero-art { position: relative; align-content: start; padding: .4rem clamp(1.25rem,3vw,2.4rem) 1.2rem; min-height: clamp(14rem, 27vw, 22rem); background: transparent; }
-.hero-art::before { display: none; }
-.hero-art img { position: relative; width: min(96%, 27rem); max-width: 100%; margin-inline: auto; filter: drop-shadow(0 0 7px rgba(252,250,246,.88)); }
+/* Keep the original logo centred over the drawing, inside translucent paper. */
+.hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  padding: clamp(1.05rem, 3vw, 2rem);
+  background: rgb(255 255 255 / .56);
+  border: 1px solid rgb(255 255 255 / .85);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgb(52 78 66 / .12);
+}
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: .55rem;
+  border: 1px solid rgb(79 98 82 / .17);
+  border-radius: calc(var(--radius) - 3px);
+  pointer-events: none;
+}
+.hero-art img { width: 100%; }
 @media (max-width: 640px) {
   .hero { background-image: linear-gradient(180deg, #fcfaf6 0%, rgba(252,250,246,.98) 37%, rgba(252,250,246,.49) 71%, rgba(252,250,246,.31) 100%), url("community-workshop.svg"); background-size: cover, 125% auto; background-position: center, center bottom; }
-  .hero-art { min-height: clamp(14rem, 63vw, 20rem); padding: .25rem 1.35rem 1.65rem; }
-  .hero-art img { width: min(93%, 20rem); }
+  .hero-art { width: min(100%, 16rem); }
 }
 /* A clear display-to-copy hierarchy, one accent per thought and quiet line icons. */
 :root { --description-size: clamp(.9rem, .875rem + .16vw, .98rem); }
