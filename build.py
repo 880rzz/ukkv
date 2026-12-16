@@ -559,6 +559,20 @@ def make(code):
 <div class="section-intro events-intro"><h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
 <div class="events-category-list">{event_categories}</div>
 </div></section>
+<section class="logo-marquee" aria-label="Logósor"><div class="logo-marquee-viewport"><div class="logo-marquee-track">
+<div class="logo-marquee-set" aria-hidden="true">
+<span class="placeholder-logo"><b class="logo-mark logo-mark--orbit">✳</b><strong>ATELIER</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--frame">◈</b><strong>CULTURA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--leaf">✦</b><strong>NOVA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--circle">◉</b><strong>FORMA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--star">✣</b><strong>ARTS</strong></span>
+</div><div class="logo-marquee-set">
+<span class="placeholder-logo"><b class="logo-mark logo-mark--orbit">✳</b><strong>ATELIER</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--frame">◈</b><strong>CULTURA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--leaf">✦</b><strong>NOVA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--circle">◉</b><strong>FORMA</strong></span>
+<span class="placeholder-logo"><b class="logo-mark logo-mark--star">✣</b><strong>ARTS</strong></span>
+</div></div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
