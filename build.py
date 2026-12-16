@@ -37,6 +37,13 @@ menu_labels = {'hu':('Menü megnyitása','Menü bezárása'),
                'de':('Menü öffnen','Menü schließen'),
                'en':('Open navigation menu','Close navigation menu')}
 nav_titles = {'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}
+upcoming_titles = {'hu':'Közelgő események','de':'Kommende Veranstaltungen','en':'Upcoming events'}
+
+def language_switch(code, routes, prefix):
+    return ''.join(f'<a lang="{locale}" hreflang="{locale}" href="{href(prefix+routes[key])}" aria-label="{key.upper()} · {E(label)}"'
+                   + (' aria-current="page"' if key==code else '') + f'>{key.upper()}</a>'
+                   for key,(_,locale,label) in langs.items())
+
 
 def site_navigation(code, links):
     open_label, close_label = menu_labels[code]
@@ -57,13 +64,26 @@ lola = {
            'Sunday, 24 January 2027', 'Good to know', 'Doors open at 14:00 and the auditorium opens at 14:20. Seats are taken in order of arrival. Children under three cannot attend the performance. Directed by Anna Hierholcz.',
            'Tickets and registration on the school website')
 }
-def upcoming_event(code):
-    category, title, lead, day, more, details, cta = lola[code]
-    return (f'<article class="next-event" id="lola" aria-labelledby="lola-heading"><p class="eyebrow">{E(category)}</p>'
+def upcoming_event(code, prefix):
+    category, title, lead, day, more, details, _ = lola[code]
+    poster_lang = 'de-at' if code == 'de' else 'hu'
+    stem = f'{prefix}assets/events/lola-alomkepei-2027-{poster_lang}'
+    poster_alt,credit,button= {
+        'hu': ('A Lola álomképei című előadás hivatalos plakátja', 'Plakát: Bécsi Magyar Iskola', 'Jegyek és regisztráció'),
+        'de': ('Offizielles Plakat zur Aufführung Lolas Traumwelten', 'Plakat: Wiener Ungarische Schule', 'Tickets und Anmeldung'),
+        'en': ('Official poster for Lola’s Dreamworlds, in Hungarian', 'Poster: Vienna Hungarian School', 'Tickets and registration'),
+    }[code]
+    poster_source = 'https://freiebuehnewien.at/vorstellungen/lolas-traumwelten/' if code=='de' else lola_url
+    return (f'<article class="next-event" id="lola" aria-labelledby="lola-heading">'
+            f'<figure class="event-poster"><img src="{stem}-480.webp" srcset="{stem}-480.webp 480w, {stem}-960.webp 960w" '
+            f'sizes="(max-width: 680px) calc(100vw - 4.5rem), (max-width: 1200px) 40vw, 480px" width="480" height="480" alt="{E(poster_alt)}" loading="lazy" decoding="async">'
+            f'<figcaption><a href="{href(poster_source)}">{E(credit)}{arrow}</a></figcaption></figure>'
+            f'<div class="event-copy"><p class="eyebrow">{E(category)}</p>'
             f'<h3 id="lola-heading">{E(title)}</h3><p class="event-brief">{lead}</p>'
             f'<div class="event-facts"><strong><time datetime="{lola_start}">{E(day)} · 14:30–16:30</time></strong><span>Freie Bühne Wien · Wiedner Hauptstraße 60B, 1040 Wien</span></div>'
             + reading_fold(more, f'<p>{E(details)}</p>')
-            + f'<a class="event-registration" href="{href(lola_url)}">{E(cta)}{arrow}</a></article>')
+            + f'<a class="event-registration" href="{href(lola_url)}">{E(button)}{arrow}</a></div></article>')
+
 
 def art_summary(description, code):
     parts = re.split(r'(?<=[.!?])\s+', description, maxsplit=1)
@@ -526,7 +546,7 @@ def make(code):
         'en': ['Who we are', 'Artistic fields', 'Upcoming events', 'Our projects', 'Press coverage'],
     }[code]
     navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
-    switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
+    switch = language_switch(code, {k: v[0] for k,v in langs.items()}, prefix)
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
     pillars = ''.join(f'<details class="pillar-fold"><summary><span class="pillar-number">{i:02d}</span><span class="pillar-title">{E(title)}</span><span class="pillar-toggle" aria-hidden="true">＋</span></summary><div class="pillar-detail"><p>{emphasis(desc,code)}</p></div></details>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
@@ -575,7 +595,7 @@ def make(code):
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 {site_navigation(code,navigation)}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
@@ -594,7 +614,7 @@ def make(code):
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
 <div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
 <h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
-<div class="events-calendar">{upcoming_event(code)}</div></div></section>
+<div class="events-calendar">{upcoming_event(code,prefix)}</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
@@ -647,7 +667,7 @@ def make_archive(code):
         for i,(album,label) in enumerate(zip(flickr_examples,refs['examples']),1)
     )
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+archive_paths[k])}">\n' for k,(_, other, _) in langs.items())
-    switch = ''.join(f'<a lang="{other}" hreflang="{other}" href="{prefix}{archive_paths[k]}"'+(' aria-current="page"' if k==code else '')+f'>{E(label)}</a>' for k,(_,other,label) in langs.items())
+    switch = language_switch(code, archive_paths, prefix)
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -662,8 +682,8 @@ def make_archive(code):
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-{site_navigation(code,section_navigation([('home', home_label), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path}))}
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+{site_navigation(code,section_navigation([('home', home_label), ('events', upcoming_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events'}))}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
