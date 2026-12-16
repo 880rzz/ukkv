@@ -18,6 +18,7 @@
   --muted: #654764;
   --accent: var(--plum);
   --line: #d9cbd6;
+  --line-on-turquoise: color-mix(in srgb, var(--plum) 42%, var(--turquoise));
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box }
@@ -80,7 +81,7 @@ h3 { font-size: clamp(1.1rem, 1rem + .42vw, 1.3rem); line-height: 1.22; letter-s
 .pillars, .projects, .people { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2.5vw, 2.1rem) }
 .pillars article { background: var(--white); border: 1px solid var(--line); border-top: 1px solid var(--turquoise); border-radius: var(--radius); padding: var(--space-card); }
 .pillars .solution, .project p, .people article p:not(.tag) { color: var(--muted); margin-top: var(--space-copy); line-height: 1.78 }
-.section-projects { background-color: var(--panel); border-block: 1px solid var(--line) }
+.section-projects { background-color: var(--panel); border-block: 1px solid var(--line-on-turquoise) }
 .project { display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-card); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius) }
 .project-top { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; margin-bottom: .8rem; padding-bottom: .52rem; border-bottom: 1px solid var(--line) }
 .project-no { color: var(--muted) }
@@ -132,7 +133,7 @@ footer { background: var(--plum); color: var(--paper); border-top: 2px solid var
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 .project-year { display: block; margin-top: .32rem; color: var(--muted); font-size: .74rem; font-weight: 620; line-height: 1.45; letter-spacing: .015em }
 .founder-profile .portrait { width: min(100%, 20rem); height: auto; margin-bottom: .5rem; border-radius: var(--radius); }
-.press-section { background: var(--panel); border-top: 1px solid var(--line) }
+.press-section { background: var(--panel); border-top: 1px solid var(--line-on-turquoise) }
 .press-note { color: var(--muted); font-size: .86rem; margin-bottom: 1rem }
 .press-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2.1rem); }
 .press-list > li { min-width: 0; padding: var(--space-card); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius) }
@@ -430,7 +431,7 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .profile-copy p + p { margin-block-start: .72rem; }
 .profile-participation { margin-block-start: clamp(1.3rem,3.3vw,2.4rem); padding: var(--space-card); background: var(--wash); border-inline-start: 2px solid var(--turquoise); border-radius: var(--radius); }
 .profile-participation dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem clamp(.8rem,2vw,1.7rem); margin: .8rem 0 0; }
-.profile-path { border-block-start: 1px solid var(--line); padding-block-start: .62rem; }
+.profile-path { border-block-start: 1px solid var(--line-on-turquoise); padding-block-start: .62rem; }
 .profile-path dt { font-weight: 680; line-height: 1.35; }
 .profile-path dd { margin: .42rem 0 0; font-size: var(--description-size); }
 .profile-status { margin-block-start: 1.02rem; color: var(--muted); font-size: .86rem; }
@@ -519,7 +520,7 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
   gap: .75rem;
   padding: .65rem .82rem;
   min-height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--plum);
   border-radius: var(--radius);
   background: var(--wash);
   color: var(--ink);
