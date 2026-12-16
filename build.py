@@ -286,7 +286,7 @@ def brand_metadata(code, canonical, title, description, archive=False, founder=N
         graph.append(person)
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                       ensure_ascii=False).replace('<', '\\u003c')
-    og = origin + 'assets/ukkv-social-16x9.jpg'
+    og = origin + 'assets/ukkv-social-kozepen-16x9.jpg'
     others = "".join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k != code)
     return f'''<meta property="og:type" content="website">
 <meta property="og:site_name" content="UKKV Wien">
