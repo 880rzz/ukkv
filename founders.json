@@ -1,0 +1,645 @@
+{
+  "anna": {
+    "name": "Anna Hierholcz",
+    "name_hu": "Hierholcz Anna",
+    "anchor": "hierholcz-anna",
+    "sources": {
+      "mamut": [
+        "maMUT · Társulat",
+        "https://www.musicaltarsulat.at/tarsulat"
+      ],
+      "svung": [
+        "SVUNG · A vérszipoly",
+        "https://www.svung.at/show-item/a-verszipoly/"
+      ],
+      "school": [
+        "Bécsi Magyar Iskola · Tanári adatlap",
+        "https://tanarok.magyariskola.at/#hierholcz-anna"
+      ],
+      "workshop": [
+        "ORF Magyarok · Musical Mesék",
+        "https://volksgruppen.orf.at/magyarok/stories/3276783/"
+      ],
+      "olympus": [
+        "Rólunk · A papírtól a színpadig",
+        "https://rolunk.at/kultura/a-papirtol-a-szinpadig-egy-gyerekmusical-margojara/"
+      ],
+      "orf-olympus": [
+        "ORF Magyarok · A Nagy Olümposzi Eposz",
+        "https://volksgruppen.orf.at/magyarok/stories/3342071/"
+      ],
+      "productions": [
+        "maMUT · Produkciók",
+        "https://www.musicaltarsulat.at/projects-7"
+      ],
+      "cat": [
+        "ORF Magyarok · Boszorkánycica",
+        "https://volksgruppen.orf.at/magyarok/stories/3361942/"
+      ],
+      "lola": [
+        "Freie Bühne Wien · Lolas Traumwelten",
+        "https://freiebuehnewien.at/vorstellungen/lolas-traumwelten/"
+      ],
+      "community": [
+        "Rólunk · A Bécsi Magyar Iskola összefogása",
+        "https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/"
+      ],
+      "concert": [
+        "Rólunk · Mikulásváró koncert a Rathausban",
+        "https://rolunk.at/magazin/mikulasvaro-koncert-kovacsovics-fruzsival/"
+      ]
+    },
+    "hu": {
+      "role": "Társalapító · elnöki feladatkör",
+      "subtitle": "A színpadtól a közös alkotásig",
+      "intro": "Hierholcz Anna rendező, a Bécsi Magyar Musical Társulat alapítója és vezetője. A színpadi munkát művészeti neveléssel köti össze: a gyerekekkel nemcsak előadást próbál, hanem történeteket és hozzájuk illő szerepeket is épít.",
+      "contribution": "Az UKKV-ba a magyar nyelvű zenés színház, a gyerekekkel végzett alkotómunka és a bécsi közösségi programok szervezésének tapasztalatát hozza.",
+      "source_notes": {
+        "mamut": "Pályakezdés, tanulmányok, színpadi szerepek és társulatvezetés.",
+        "svung": "A 2023-as musical szereposztása és koreográfusi kreditje.",
+        "school": "A foglalkozások és a közös történetalkotás módszere, Anna bemutatkozásában.",
+        "workshop": "Interjú a 2024-ben induló Musical Mesék műhelyről.",
+        "olympus": "Bihary Bálint alkotótárs beszámolója az első eredeti musical születéséről.",
+        "orf-olympus": "Interjú Annával az Olümposzi Eposz rendezéséről és a fiatalok bevonásáról.",
+        "productions": "A maMUT produkciói, bemutatói és alkotói.",
+        "cat": "A Boszorkánycica színpadi változata és alkotói szerepei.",
+        "lola": "A bécsi színház műsoroldala és rendezői kreditje.",
+        "community": "Közös interjú az iskola közösségi finanszírozásáról.",
+        "concert": "Beszámoló három bécsi magyar szervezet közös családi koncertjéről."
+      },
+      "chapters": [
+        [
+          "szinpad",
+          "Balett, musical és improvizáció",
+          [
+            "A társulati bemutatkozása szerint a Budapesti Balett Intézet gyermeknövendékeként kezdett, és az Erkel Színházban lépett először színpadra. Később a musical, a jazz és a latin tánc felé fordult. Bécsben 2023–2024-ben az Art Rotation énekes-musicales mesterkurzusán, valamint színpadi és filmes szerepformálási képzésén vett részt.",
+            "2022 és 2026 között a SVUNG tagja volt. A vérszipoly 2023-as musicalbemutatójában a Banya szerepét játszotta, és a koreográfia is az ő munkája. 2024-től a bécsi Flash Theaterhez kapcsolódva az improvizáció rövid és hosszú formáival is dolgozik. A maMUT adatlapján az Institut Angewandtes Theater színház- és drámapedagógiai képzését is feltünteti."
+          ],
+          [
+            "mamut",
+            "svung"
+          ]
+        ],
+        [
+          "mamut",
+          "A Musical Meséktől a maMUT-ig",
+          [
+            "A maMUT elődjét 2024-ben alapította. Az ORF akkori interjújában bemutatott Musical Mesék műhelyben a gyerekek élő zongorakísérettel énekeltek, koreográfiát tanultak, és a díszletkészítésbe is bekapcsolódtak. A kezdeményezésből magyar nyelvű zenés színházi társulat nőtt ki.",
+            "A Bécsi Magyar Iskola musicalcsoportjában Anna a történetet, a jeleneteket és a szerepeket a résztvevők személyiségéhez és erősségeihez igazítja. A próbán azt is megbeszélik, mit mond vagy tesz egy szereplő, és miért. A magyar így nem külön tananyag, hanem a színpadi közös munka nyelve."
+          ],
+          [
+            "mamut",
+            "school",
+            "workshop"
+          ]
+        ],
+        [
+          "rendezes",
+          "Bemutatók: a saját darabtól a meseadaptációig",
+          [
+            "A Nagy Olümposzi Eposz, a társulat első teljesen eredeti musicalje 2026. február 15-én mutatkozott be a bécsi Pygmalion Theaterben. Az ókori görög mitológiából kiinduló történetet Bihary Bálinttal dolgozta ki, és az előadást ő rendezte. A szerepek megírásakor a gyerekek személyisége és a magyar szójátékok egyaránt alakították a darabot.",
+            "A Boszorkánycica, Harcos Bálint meséjének musicaladaptációja 2026. július 4-én ugyanott került színre. Anna rendezte az előadást, és narrátorként Bagoly Bertát játszotta. A Freie Bühne Wien műsora a 2027. január 24-re meghirdetett Lola álomképei rendezőjeként is őt tünteti fel."
+          ],
+          [
+            "olympus",
+            "orf-olympus",
+            "productions",
+            "cat",
+            "lola"
+          ]
+        ],
+        [
+          "kozosseg",
+          "Szervezés a színfalak mögött",
+          [
+            "A művészeti munkát szervezői tapasztalat egészíti ki. A Bécsi Egyetemen közgazdasági mesterdiplomát szerzett; társulati adatlapja a menedzsmentet, a marketinget és a gazdaságinformatikát emeli ki. Ez a háttér a próbákon túl is hasznos, amikor egy program több ember, intézmény és helyszín együttműködését igényli.",
+            "A Bécsi Magyar Iskola közösségi finanszírozásáról szóló interjúban Anna elmondja, hogyan dolgoztak együtt az iskola klimatizálásáért indított kampányon. Az iskola, az AMAPED és az Ungarischer Schulverein bécsi városházi családi koncertjén a fő szervezők között szerepelt."
+          ],
+          [
+            "mamut",
+            "community",
+            "concert"
+          ]
+        ],
+        [
+          "ukkv",
+          "Mit hoz az UKKV-ba?",
+          [
+            "Társalapítóként az elnöki feladatkört vállalja. A munkájában összekapcsolódik a rendezői nézőpont, a gyerekekkel végzett alkotómunka és egy program megszervezése az első ötlettől a bemutatóig.",
+            "Az UKKV-ban ez a tapasztalat ad alapot ahhoz, hogy a magyar nyelvű művészeti nevelés találkozzon más bécsi közösségek alkotóival és intézményeivel. A maMUT és az iskola itt nem az egyesület tulajdonaként, hanem Anna korábbi és jelenlegi szakmai munkájának példáiként jelenik meg."
+          ],
+          []
+        ]
+      ]
+    },
+    "de": {
+      "role": "Mitgründerin · Aufgaben der Obfrau",
+      "subtitle": "Von der Bühne zum gemeinsamen Gestalten",
+      "intro": "Anna Hierholcz ist Regisseurin sowie Gründerin und Leiterin des Wiener ungarischen Musicalensembles maMUT. Sie verbindet Bühnenarbeit mit Kunstvermittlung und entwickelt mit Kindern nicht nur Aufführungen, sondern auch Geschichten und Rollen, die zu ihnen passen.",
+      "contribution": "Sie bringt Erfahrung mit ungarischsprachigem Musiktheater, künstlerischer Arbeit mit Kindern und der Organisation von Gemeinschaftsveranstaltungen in Wien ein.",
+      "source_notes": {
+        "mamut": "Ausbildung, Bühnenstationen und Ensembleleitung.",
+        "svung": "Besetzung und Choreografie der Musicalproduktion von 2023.",
+        "school": "Lehrprofil zu Unterricht und gemeinsamer Stoffentwicklung.",
+        "workshop": "ORF-Gespräch zum Start des Workshops im Jahr 2024.",
+        "olympus": "Werkstattbericht des Koautors Bálint Bihary.",
+        "orf-olympus": "ORF-Gespräch über die Regie und die Arbeit mit den jungen Darstellenden.",
+        "productions": "Premieren und künstlerische Mitwirkende.",
+        "cat": "ORF-Beitrag zur Bühnenfassung und zu ihren Mitwirkenden.",
+        "lola": "Spielplan und Regienachweis des Wiener Theaters.",
+        "community": "Gruppeninterview zur gemeinschaftlichen Finanzierung für die Schule.",
+        "concert": "Bericht über das gemeinsame Familienkonzert dreier Wiener ungarischer Organisationen."
+      },
+      "chapters": [
+        [
+          "szinpad",
+          "Ballett, Musical und Improvisation",
+          [
+            "Laut ihrem Ensembleprofil begann Anna Hierholcz am Budapester Ballettinstitut und trat erstmals im Erkel-Theater auf. Später wandte sie sich dem Musical, Jazz und lateinamerikanischen Tänzen zu. 2023 und 2024 besuchte sie bei Art Rotation Wien einen Meisterkurs für Gesang und Musical sowie eine Ausbildung in der Rollengestaltung für Bühne und Film.",
+            "Von 2022 bis 2026 gehörte sie dem Ensemble SVUNG an. In dessen Musical A vérszipoly spielte sie 2023 die Banya und gestaltete die Choreografie. Seit 2024 beschäftigt sie sich am Wiener Flash Theater mit kurzen und langen Improvisationsformaten. In ihrem maMUT-Profil nennt sie außerdem die Ausbildung in Theater- und Dramapädagogik am Institut Angewandtes Theater."
+          ],
+          [
+            "mamut",
+            "svung"
+          ]
+        ],
+        [
+          "mamut",
+          "Von Musical Mesék zum Ensemble maMUT",
+          [
+            "2024 gründete sie die Initiative, aus der maMUT hervorging. Im damaligen ORF-Beitrag über Musical Mesék beschrieb sie einen Workshop mit Live-Klavierbegleitung, Gesang, Choreografie und gemeinsamem Bühnenbildbau. Daraus entwickelte sich ein ungarischsprachiges Musiktheaterensemble.",
+            "In der Musicalgruppe der Wiener Ungarischen Schule richtet sie Geschichten, Szenen und Rollen an den Persönlichkeiten und Stärken der Kinder aus. Bei den Proben bespricht die Gruppe, was eine Figur sagt oder tut und warum. Ungarisch ist damit nicht nur Lernstoff, sondern die Sprache, in der gemeinsam Theater entsteht."
+          ],
+          [
+            "mamut",
+            "school",
+            "workshop"
+          ]
+        ],
+        [
+          "rendezes",
+          "Regie: eigene Stücke und Märchenadaptionen",
+          [
+            "Das erste vollständig eigene Musical des Ensembles, A Nagy Olümposzi Eposz, hatte am 15. Februar 2026 im Wiener Pygmalion Theater Premiere. Anna entwickelte die auf der griechischen Mythologie basierende Handlung gemeinsam mit Bálint Bihary und führte Regie. Die Persönlichkeiten der Kinder und ungarische Wortspiele prägten die Rollen.",
+            "Am 4. Juli 2026 folgte dort A Boszorkánycica, eine Musicaladaption nach einem Märchen von Bálint Harcos. Anna führte Regie und spielte die Erzählerin Bagoly Berta. Die Freie Bühne Wien nennt sie auch als Regisseurin von Lolas Traumwelten, angekündigt für den 24. Jänner 2027."
+          ],
+          [
+            "olympus",
+            "orf-olympus",
+            "productions",
+            "cat",
+            "lola"
+          ]
+        ],
+        [
+          "kozosseg",
+          "Organisation hinter den Kulissen",
+          [
+            "Zur künstlerischen Arbeit kommt Erfahrung in Organisation und Kommunikation. An der Universität Wien schloss sie ein wirtschaftswissenschaftliches Masterstudium ab. Ihr Ensembleprofil hebt Management, Marketing und Wirtschaftsinformatik hervor. Dieser Hintergrund ergänzt die Bühnenarbeit, wenn mehrere Personen, Einrichtungen und Veranstaltungsorte zusammenarbeiten.",
+            "Im Gruppeninterview zur Finanzierung für die Wiener Ungarische Schule schildert Anna die gemeinsame Kampagne für die Klimatisierung. Beim Familienkonzert der Schule, von AMAPED und vom Ungarischen Schulverein im Wiener Rathaus war sie an der Hauptorganisation beteiligt."
+          ],
+          [
+            "mamut",
+            "community",
+            "concert"
+          ]
+        ],
+        [
+          "ukkv",
+          "Ihr Beitrag zum UKKV",
+          [
+            "Als Mitgründerin übernimmt sie Aufgaben der Obfrau. Sie verbindet die Perspektive der Regie mit der künstlerischen Arbeit mit Kindern und der Erfahrung, ein Programm von der ersten Idee bis zur Aufführung zu organisieren.",
+            "Für den UKKV ist das ein Ausgangspunkt, um ungarischsprachige Kunstvermittlung mit anderen Wiener Gemeinschaften, Kunstschaffenden und Einrichtungen zu verbinden. maMUT und die Schule stehen hier für Stationen ihrer Arbeit, nicht für Eigentum oder Trägerschaft des UKKV."
+          ],
+          []
+        ]
+      ]
+    },
+    "en": {
+      "role": "Co-founder · chair responsibilities",
+      "subtitle": "From performing to making theatre together",
+      "intro": "Anna Hierholcz is a director and the founder and artistic lead of Vienna’s Hungarian musical theatre ensemble, maMUT. She brings performance and arts education together, developing stories and roles with young performers as well as rehearsing the finished show.",
+      "contribution": "She brings experience in Hungarian-language musical theatre, creative work with children and the organisation of community events in Vienna.",
+      "source_notes": {
+        "mamut": "Ensemble biography covering training, performances and leadership.",
+        "svung": "Cast and choreography credits for the 2023 production.",
+        "school": "Teaching profile explaining the workshop and Anna’s approach to writing roles.",
+        "workshop": "ORF interview about the workshop’s launch in 2024.",
+        "olympus": "Co-writer Bálint Bihary’s first-hand account of making the original musical.",
+        "orf-olympus": "ORF interview about directing the show and involving the young performers.",
+        "productions": "The company’s production history and credits.",
+        "cat": "ORF coverage of the adaptation and Anna’s roles.",
+        "lola": "Venue listing and directing credit for the announced production.",
+        "community": "Group interview about the Vienna Hungarian School’s crowdfunding.",
+        "concert": "Report on a family concert organised by three Hungarian organisations in Vienna."
+      },
+      "chapters": [
+        [
+          "szinpad",
+          "Ballet, musical theatre and improvisation",
+          [
+            "According to her company biography, Anna began at the Budapest Ballet Institute as a child and first performed at the Erkel Theatre. She later moved towards musical theatre, jazz and Latin dance. In 2023 and 2024 she attended a singing and musical theatre masterclass at Art Rotation in Vienna and trained in developing roles for stage and screen.",
+            "She was a member of Vienna’s Hungarian theatre company SVUNG from 2022 to 2026. She played Banya and choreographed the company’s 2023 musical A vérszipoly. In 2024 she began exploring short- and long-form improvisation with Flash Theater in Vienna. Her maMUT biography also lists training in theatre and drama education at Institut Angewandtes Theater."
+          ],
+          [
+            "mamut",
+            "svung"
+          ]
+        ],
+        [
+          "mamut",
+          "From Musical Mesék to maMUT",
+          [
+            "Anna founded the initiative that became maMUT in 2024. The launch interview for Musical Mesék describes children singing with live piano, learning choreography and helping to make the sets. The workshop developed into a Hungarian-language musical theatre company.",
+            "In the Vienna Hungarian School’s musical group, she builds scenes and characters around the children’s interests, personalities and strengths. Rehearsal includes talking through what a character says or does and why. Hungarian is not an exercise set apart from the work: it is the language the group uses to make theatre together."
+          ],
+          [
+            "mamut",
+            "school",
+            "workshop"
+          ]
+        ],
+        [
+          "rendezes",
+          "Directing original work and adaptations",
+          [
+            "The company’s first fully original musical, A Nagy Olümposzi Eposz, premiered at Vienna’s Pygmalion Theater on 15 February 2026. Anna developed the Greek mythology-inspired story with Bálint Bihary and directed the production. The young performers’ personalities and Hungarian wordplay helped shape the characters.",
+            "A Boszorkánycica, a musical adaptation of a story by Bálint Harcos, premiered at the same theatre on 4 July 2026. Anna directed and played the narrator, Bagoly Berta. Freie Bühne Wien also credits her as director of Lola’s Dreamworlds, announced for 24 January 2027."
+          ],
+          [
+            "olympus",
+            "orf-olympus",
+            "productions",
+            "cat",
+            "lola"
+          ]
+        ],
+        [
+          "kozosseg",
+          "The work behind the stage",
+          [
+            "Anna’s arts work draws on experience in organisation and communication. She completed a master’s degree in economics at the University of Vienna; her company biography highlights management, marketing and business informatics. This complements the artistic work when a programme involves several institutions, venues and teams.",
+            "In a group interview about crowdfunding for the Vienna Hungarian School, Anna describes work on the campaign for air conditioning. She was also among the lead organisers of a Vienna City Hall family concert brought together by the school, AMAPED and the Ungarischer Schulverein."
+          ],
+          [
+            "mamut",
+            "community",
+            "concert"
+          ]
+        ],
+        [
+          "ukkv",
+          "What she brings to UKKV",
+          [
+            "As a co-founder she takes on chair responsibilities. She brings a director’s perspective, experience working creatively with children and the practical ability to move a programme from an idea to a performance.",
+            "For UKKV, that experience offers a starting point for connecting Hungarian-language arts education with artists and institutions in other Vienna communities. maMUT and the school are examples of Anna’s work, not claims of UKKV ownership or administration."
+          ],
+          []
+        ]
+      ]
+    }
+  },
+  "norbert": {
+    "name": "Norbert Bánhalmi",
+    "name_hu": "Bánhalmi Norbert",
+    "anchor": "banhalmi-norbert",
+    "sources": {
+      "teacher": [
+        "Bécsi Magyar Iskola · Tanári adatlap",
+        "https://tanarok.magyariskola.at/#banhalmi-norbert"
+      ],
+      "photo": [
+        "BANHALMI Photography · About",
+        "https://www.banhalmiphotography.com/about/"
+      ],
+      "interview": [
+        "Rólunk · A lehetetlen csupán egy szó",
+        "https://rolunk.at/magazin/a-lehetetlen-csupan-egy-szo/"
+      ],
+      "1956": [
+        "1956-os emlékév · Mérföldkövek ’56",
+        "https://magyarforradalom1956.hu/uzenet/elkuldve/v/merfoldkovek--56-os-portrekepekbol-rendeztek-kiallitast-new-yorkban/"
+      ],
+      "awakening": [
+        "BANHALMI ART · Ébredés",
+        "https://www.banhalmi.art/hu/exhibitions/ebredes.html"
+      ],
+      "rege": [
+        "Rege Galéria · Tihany",
+        "https://www.regegaleria.hu/"
+      ],
+      "curation": [
+        "Rege Galéria · Polonyi István fotókiállítás",
+        "https://www.regegaleria.hu/polonyi-istvan-fotokiallitas"
+      ],
+      "school": [
+        "Bécsi Magyar Iskola · Történetünk",
+        "https://www.magyariskola.at/tortenetunk"
+      ],
+      "vipach": [
+        "VIPACH · A közösségről",
+        "https://vipach.at/hu/"
+      ],
+      "shows": [
+        "Bécsi Szelet · SPONTÁN",
+        "https://www.becsiszelet.at/de/post/spontan-fotoausstellung-eroeffnung-wien-2026"
+      ],
+      "campaign": [
+        "ORF Magyarok · Portrék az iskoláért",
+        "https://volksgruppen.orf.at/magyarok/stories/3295966/"
+      ],
+      "dor": [
+        "DÖR · Impresszum",
+        "https://www.diaszporaterkep.hu/impresszum.html"
+      ]
+    },
+    "hu": {
+      "role": "Társalapító · pénztárosi feladatkör",
+      "subtitle": "A portrétól a közösségi emlékezetig",
+      "intro": "Bánhalmi Norbert fotóművész, kiállítási és oktatási projektek szervezője, a VIPACH alapítója. A bécsi munkájában a portréfotográfia, a művészeti oktatás és a magyar közösségek láthatósága találkozik.",
+      "contribution": "Az UKKV-ba a vizuális dokumentáció, a kiállításszervezés, valamint a fiatalokkal és civil közösségekkel végzett digitális munka tapasztalatát hozza.",
+      "source_notes": {
+        "teacher": "Szakmai kronológia, könyvek és a bécsi oktatói munka.",
+        "photo": "Saját szakmai életrajz és a New York-i tanulmányok.",
+        "interview": "Közvetlen interjú a bécsi közösségi, kommunikációs és oktatói munkáról.",
+        "1956": "Hivatalos emlékévi beszámoló a New York-i kiállításról és alkotóiról.",
+        "awakening": "Az Ébredés projekt alkotói archívuma, kiállítás- és könyvadatokkal.",
+        "rege": "A tihanyi digitális galéria bemutatása és az alkotói együttműködés.",
+        "curation": "Konkrét példa a galériában végzett kurátori munkára.",
+        "school": "A fotóklub 2024-es indulása, a 2026-os névváltás és az ifjúsági programok.",
+        "vipach": "A VIPACH működése, gyökerei és programjai.",
+        "shows": "Kiállítási beszámoló a SPONTÁN és az Életem képe szereplőiről.",
+        "campaign": "ORF-beszámoló a portréfotózással összekapcsolt adománygyűjtésről.",
+        "dor": "A DÖR fejlesztőcsapatának és projektkoordinációjának nyilvános feltüntetése."
+      },
+      "chapters": [
+        [
+          "foto",
+          "Informatikai háttér, fotográfusi pálya",
+          [
+            "A saját és az iskolai szakmai bemutatkozása szerint 1999 óta foglalkozik fotográfiával. 2005-ben informatikai mérnökként végzett, 2006-ban létrehozta a HIPStudiót. A New York Institute of Photography képzésén tanult, és az iskola adatlapja szerint 2018-ban alkalmazott fotográfusi képesítést szerzett.",
+            "Munkájának két, egymást kiegészítő oldala a portré és az eseménydokumentáció. A portré önmagában is közöl valamit az emberről; egy sorozatban a hozzá kapcsolt történet és tárgy azt is megmutathatja, milyen közösséghez vagy korszakhoz tartozik."
+          ],
+          [
+            "teacher",
+            "photo",
+            "interview"
+          ]
+        ],
+        [
+          "emlekezet",
+          "Portrék, életutak és könyvek",
+          [
+            "A New York-i Magyar Házban 2016-ban megnyílt Mérföldkövek ’56 kiállítás fotográfusaként olyan emigránsok történetein dolgozott, akiknek életét az 1956-os forradalom alakította. A közös tárlaton tizenöt portré mellé életutak és személyes tárgyak kerültek. Az archívum így nem egyetlen fotós látásmódját, hanem a szereplők történeteit és a teljes alkotócsapat munkáját őrzi.",
+            "Az Ébredés – az Új kezdet! című 2017-es közös könyv és kiállítás tizenkét nő nőgyógyászati daganat utáni újrakezdését mutatja be. A válogatott könyvmunkákhoz tartozik a fotót, irodalmat és mozgóképet összekapcsoló Szösszenetek (2017), valamint a portrékra, személyes történetekre és irodalmi szövegekre építő A Nő világa (2018)."
+          ],
+          [
+            "1956",
+            "awakening",
+            "teacher"
+          ]
+        ],
+        [
+          "kiallitas",
+          "A képtől a kiállítótérig",
+          [
+            "A tihanyi Rege Galéria a Bencés Apátság felkérésére jött létre, Oravetz Dániel és Bánhalmi Norbert alkotói-kurátori együttműködésével. A képernyőalapú kiállítótérben a képanyag kiválasztása mellett az is fontos kérdés, hogyan találkozik a látogató a sorozattal: milyen sorrendben látja a képeket, és milyen háttér-információt kap hozzájuk.",
+            "A galéria Polonyi István fotókiállításánál külön feltünteti Norbert kurátori szerepét. Ez a munka a fotó elkészítésétől eltérő feladat: keretet teremt más alkotók munkájának bemutatásához és befogadásához."
+          ],
+          [
+            "rege",
+            "curation"
+          ]
+        ],
+        [
+          "becs",
+          "Bécs: fotóklub, tárlatok és iskolai közösség",
+          [
+            "2024 szeptemberében a Bécsi Magyar Iskola támogatásával indította el a BMI Fotóklubot, amely az iskola történeti összefoglalója szerint 2026. január 1-jén vette fel a VIPACH nevet. A klub fotósétákon, műhelyeken és közös képnézéseken keresztül kapcsolja össze a kezdőket és a tapasztalt fotósokat.",
+            "Az Életem képe 2025-ös tárlat szervezésében a klub csapatával vett részt; a 2026-os bécsi SPONTÁN kiállításon fővédnöki szerepet vállalt. A portréfotózást az iskola javára indított adománygyűjtésben is használta: az ORF beszámolója szerint a klimatizálásra indított kampány elérte a célját."
+          ],
+          [
+            "school",
+            "vipach",
+            "shows",
+            "campaign",
+            "interview"
+          ]
+        ],
+        [
+          "digitalis",
+          "Digitális készségek és közösségi adatbázis",
+          [
+            "A Be Smart Kids Clubban az iskola programleírása szerint a fiatalok a mobilfotózással, tartalomkészítéssel és digitális alkotóeszközökkel dolgoznak. A cél, hogy az eszközök ne önmagukért legyenek érdekesek: segítsenek kérdezni, képekben gondolkodni és egy közösségnek fontos információt átadni.",
+            "A DÖR, vagyis a Diaszpóra Ökoszisztéma Rendszer nyilvános impresszuma a Be Smart Kids Club csapatát tünteti fel készítőként, Norbertet projektkoordinátorként. A térkép és a kereshető adatok a magyar közösségek, programok és tanulási lehetőségek megtalálását segítik."
+          ],
+          [
+            "school",
+            "dor"
+          ]
+        ],
+        [
+          "ukkv",
+          "Mit hoz az UKKV-ba?",
+          [
+            "Az UKKV társalapítójaként a pénztárosi feladatkört vállalja. Művészeti oldalról a közösségek fotó- és vizuális dokumentálása, a kiállításokhoz szerzett tapasztalat és a digitális tájékozódás eszközei kapcsolódnak a munkájához.",
+            "A közös cél nem az, hogy a párhuzamos projektek egyetlen szervezet alá kerüljenek. A tapasztalatot és a működő megoldásokat érdemes átadni, miközben minden kezdeményezésnél világos marad a saját intézményi háttere, a felelőse és a forrása."
+          ],
+          []
+        ]
+      ]
+    },
+    "de": {
+      "role": "Mitgründer · Aufgaben des Kassiers",
+      "subtitle": "Vom Porträt zum gemeinsamen Gedächtnis",
+      "intro": "Norbert Bánhalmi ist Fotokünstler, organisiert Ausstellungs- und Bildungsprojekte und gründete VIPACH. In seiner Wiener Arbeit treffen Porträtfotografie, Kunstvermittlung und die Sichtbarkeit ungarischer Gemeinschaften zusammen.",
+      "contribution": "Er bringt Erfahrung in visueller Dokumentation, Ausstellungsorganisation und digitaler Arbeit mit Jugendlichen und Vereinen ein.",
+      "source_notes": {
+        "teacher": "Berufliche Stationen, Buchprojekte und Unterricht in Wien.",
+        "photo": "Eigene Berufsbiografie und die Ausbildung in New York.",
+        "interview": "Direktes Interview über seine Arbeit für Gemeinschaften, Bildung und Kommunikation in Wien.",
+        "1956": "Offizieller Bericht über die New Yorker Ausstellung und ihre Mitwirkenden.",
+        "awakening": "Werkarchiv zum Projekt, zum Buch und zu den Ausstellungen.",
+        "rege": "Vorstellung der digitalen Galerie in Tihany und der künstlerischen Zusammenarbeit.",
+        "curation": "Beispiel für die kuratorische Arbeit in der Galerie.",
+        "school": "Gründung des Fotoklubs im Jahr 2024, Namenswechsel 2026 und Jugendangebote.",
+        "vipach": "Entstehung, Arbeitsweise und Angebote des Fotoklubs.",
+        "shows": "Bericht über SPONTÁN sowie die Vorgängerausstellung.",
+        "campaign": "ORF-Bericht über die mit Porträts verbundene Spendenaktion.",
+        "dor": "Öffentliche Angaben zum Entwicklungsteam und zur Projektkoordination."
+      },
+      "chapters": [
+        [
+          "foto",
+          "Von der Informatik zur Fotografie",
+          [
+            "Laut seiner Berufsbiografie und seinem Schulprofil fotografiert Norbert Bánhalmi seit 1999. 2005 schloss er ein Informatikingenieurstudium ab, 2006 gründete er HIPStudió. Er studierte am New York Institute of Photography; das Schulprofil nennt für 2018 einen Abschluss in angewandter Fotografie.",
+            "Porträts und Veranstaltungsdokumentation bilden zwei Seiten seiner Arbeit. Ein Porträt zeigt einen Menschen; in einer Serie können das dazugehörige Gespräch und persönliche Gegenstände auch etwas über eine Gemeinschaft oder eine Zeit erzählen."
+          ],
+          [
+            "teacher",
+            "photo",
+            "interview"
+          ]
+        ],
+        [
+          "emlekezet",
+          "Porträts, Lebensgeschichten und Bücher",
+          [
+            "Für die 2016 im Ungarischen Haus in New York eröffnete Gemeinschaftsausstellung Mérföldkövek ’56 arbeitete er als Fotograf an Geschichten von Menschen, deren Leben durch die ungarische Revolution von 1956 geprägt worden war. Fünfzehn Porträts wurden mit Lebensgeschichten und persönlichen Gegenständen verbunden. Die Ausstellung war das Werk eines Teams.",
+            "Das gemeinsame Buch- und Ausstellungsprojekt Ébredés – az Új kezdet! aus dem Jahr 2017 porträtiert zwölf Frauen und ihren Neuanfang nach einer gynäkologischen Krebserkrankung. Zu seinen weiteren gemeinsamen Bucharbeiten gehören Szösszenetek (2017), an der Schnittstelle von Fotografie, Literatur und Film, sowie A Nő világa (2018), mit Porträts, Lebensgeschichten und literarischen Texten."
+          ],
+          [
+            "1956",
+            "awakening",
+            "teacher"
+          ]
+        ],
+        [
+          "kiallitas",
+          "Vom Bild zum Ausstellungsraum",
+          [
+            "Die Rege Galéria entstand in Tihany im Auftrag der Benediktinerabtei in künstlerisch-kuratorischer Zusammenarbeit von Dániel Oravetz und Norbert Bánhalmi. In einem digitalen Ausstellungsraum geht es nicht nur um die Bildauswahl, sondern auch um die Reihenfolge und die Erläuterungen, mit denen das Publikum eine Serie entdeckt.",
+            "Bei der Fotoausstellung von István Polonyi weist die Galerie Bánhalmi als Kurator aus. Diese Arbeit unterscheidet sich vom Fotografieren: Sie schafft einen Rahmen, in dem das Werk anderer Kunstschaffender sichtbar und verständlich wird."
+          ],
+          [
+            "rege",
+            "curation"
+          ]
+        ],
+        [
+          "becs",
+          "Wien: Fotoklub, Ausstellungen und Schule",
+          [
+            "Im September 2024 gründete er mit Unterstützung der Wiener Ungarischen Schule den BMI Fotóklub. Laut Schulchronik nahm er am 1. Jänner 2026 den Namen VIPACH an. Bei Fotospaziergängen, Workshops und gemeinsamen Bildbesprechungen kommen Menschen mit unterschiedlicher Erfahrung zusammen.",
+            "Die Ausstellung Életem képe organisierte er 2025 mit dem Klubteam. Bei SPONTÁN in Wien übernahm er 2026 die Schirmherrschaft. Porträts kamen auch bei der Spendenaktion für die Schule zum Einsatz: Laut ORF wurde das Finanzierungsziel für die Klimatisierung erreicht."
+          ],
+          [
+            "school",
+            "vipach",
+            "shows",
+            "campaign",
+            "interview"
+          ]
+        ],
+        [
+          "digitalis",
+          "Digitale Werkzeuge für Jugendliche und Vereine",
+          [
+            "Im Be Smart Kids Club arbeiten Jugendliche laut Schulbeschreibung mit Mobilfotografie, digitaler Gestaltung und Werkzeugen zur Inhaltserstellung. Die Technik ist dabei ein Mittel, um Fragen zu stellen, in Bildern zu denken und Informationen für eine Gemeinschaft aufzubereiten.",
+            "Das öffentliche Impressum des Diaspora-Ökosystems DÖR nennt das Team des Be Smart Kids Club als Entwickler und Norbert Bánhalmi als Projektkoordinator. Die Karte und die durchsuchbaren Daten helfen dabei, ungarische Gemeinschaften, Veranstaltungen und Lernangebote zu finden."
+          ],
+          [
+            "school",
+            "dor"
+          ]
+        ],
+        [
+          "ukkv",
+          "Sein Beitrag zum UKKV",
+          [
+            "Als Mitgründer übernimmt er Aufgaben des Kassiers. Künstlerisch bringt er Fotodokumentation, Ausstellungserfahrung und Werkzeuge für digitale Orientierung ein.",
+            "Dabei geht es nicht darum, Projekte bei einer einzigen Organisation zusammenzuführen. Erfahrungen und erprobte Lösungen können weitergegeben werden, während Trägerschaft, Zuständigkeit und Quellen der einzelnen Initiativen klar erkennbar bleiben."
+          ],
+          []
+        ]
+      ]
+    },
+    "en": {
+      "role": "Co-founder · treasurer responsibilities",
+      "subtitle": "From portraiture to community memory",
+      "intro": "Norbert Bánhalmi is a photographic artist, an organiser of exhibitions and education projects, and the founder of VIPACH. In Vienna his work brings together portrait photography, arts education and making Hungarian communities more visible.",
+      "contribution": "He brings visual documentation, exhibition-making and digital work with young people and community organisations to UKKV.",
+      "source_notes": {
+        "teacher": "Professional timeline, books and teaching in Vienna.",
+        "photo": "First-person professional biography and studies in New York.",
+        "interview": "Direct interview on education, communications and community work in Vienna.",
+        "1956": "Official commemorative account of the New York exhibition and its contributors.",
+        "awakening": "Artist’s archive for the Awakening book and exhibitions.",
+        "rege": "The Tihany gallery’s own account of the artistic collaboration.",
+        "curation": "A credited example of his curatorial work at the gallery.",
+        "school": "The photo club’s launch, change of name and youth projects.",
+        "vipach": "The club’s origins, activities and current approach.",
+        "shows": "Exhibition report on SPONTÁN and its predecessor.",
+        "campaign": "ORF reporting on the portrait fundraiser and its outcome.",
+        "dor": "Public credits for the development team and project coordination."
+      },
+      "chapters": [
+        [
+          "foto",
+          "From computing to photography",
+          [
+            "According to his professional biography and school profile, Norbert began working in photography in 1999. He graduated in computer engineering in 2005, founded HIPStudió in 2006 and studied at the New York Institute of Photography. His school profile records an applied photography qualification in 2018.",
+            "Portraiture and event documentation are two sides of his work. A portrait shows a person; in a series, the story and objects that go with it can also help a viewer understand the community or period that shaped them."
+          ],
+          [
+            "teacher",
+            "photo",
+            "interview"
+          ]
+        ],
+        [
+          "emlekezet",
+          "Portraits, life stories and books",
+          [
+            "He contributed as a photographer to Mérföldkövek ’56, a collaborative exhibition that opened at the Hungarian House in New York in 2016. Fifteen portraits of people whose lives were shaped by the Hungarian Revolution of 1956 were shown alongside their life stories and personal objects. It was a shared project, with the participants’ stories at its centre.",
+            "The 2017 collaborative book and exhibition Ébredés – az Új kezdet! follows twelve women rebuilding their lives after gynaecological cancer. Other collaborative books include Szösszenetek (2017), combining photography, literature and moving image, and A Nő világa (2018), which brings portraits together with personal stories and literary texts."
+          ],
+          [
+            "1956",
+            "awakening",
+            "teacher"
+          ]
+        ],
+        [
+          "kiallitas",
+          "From photographing to making exhibitions",
+          [
+            "The Rege Gallery in Tihany was commissioned by the Benedictine Abbey and developed through an artistic and curatorial collaboration between Dániel Oravetz and Norbert Bánhalmi. A digital exhibition space is about more than selecting photographs: sequence and context help the visitor understand a series.",
+            "The gallery credits Norbert as curator of its István Polonyi photography exhibition. That role is distinct from making the photographs. It creates a setting in which another artist’s work can be seen and understood."
+          ],
+          [
+            "rege",
+            "curation"
+          ]
+        ],
+        [
+          "becs",
+          "Vienna: a photo club, exhibitions and the school",
+          [
+            "He started the BMI Photography Club in September 2024 with the support of the Vienna Hungarian School. The school’s history records that it took the name VIPACH on 1 January 2026. Photo walks, workshops and group discussions bring together people who are just getting started and those with years of experience.",
+            "He helped organise the club’s Életem képe exhibition in 2025 and was patron of the 2026 SPONTÁN exhibition in Vienna. Portrait photography also supported a school fundraiser: ORF reported that the campaign reached its target for air conditioning."
+          ],
+          [
+            "school",
+            "vipach",
+            "shows",
+            "campaign",
+            "interview"
+          ]
+        ],
+        [
+          "digitalis",
+          "Digital tools for young people and communities",
+          [
+            "In the Be Smart Kids Club, the school describes young people working with mobile photography, digital creative tools and making content. The tools matter for what the participants can do with them: ask better questions, think in images and make useful information available to a community.",
+            "The public credits for the Hungarian Diaspora Map, DÖR, name the Be Smart Kids Club team as its creators and Norbert as project coordinator. Its map and searchable directory help people find Hungarian communities, events and learning opportunities."
+          ],
+          [
+            "school",
+            "dor"
+          ]
+        ],
+        [
+          "ukkv",
+          "What he brings to UKKV",
+          [
+            "As a co-founder he takes on treasurer responsibilities. His artistic contribution draws on photographic documentation, exhibition-making and digital tools that make community information easier to find.",
+            "The aim is not to place all these initiatives under one organisation. It is to share what has worked, while keeping each project’s institutional home, responsibilities and sources clear."
+          ],
+          []
+        ]
+      ]
+    }
+  }
+}
