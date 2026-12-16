@@ -116,10 +116,17 @@ def href(value):
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-press_ui={
- 'hu': ('Sajtó', '04 / Sajtóarchívum','Sajtómegjelenések','A Rólunk.at, a Bécsi Napló és az ORF Magyarok ellenőrzött cikkei, amelyekben legalább az egyik alapító neve szerepel. A fotójóváírásokat külön jelöljük. A lista a legfrissebbtől a legrégebbi felé halad.', 'Fotójóváírás', 'Eredeti cikk', 'Az eredeti címeket a megjelenés nyelvén közöljük.'),
- 'de': ('Presse', '04 / Pressearchiv','In den Medien','Geprüfte Beiträge von Rólunk.at, Bécsi Napló und ORF Magyarok, in denen mindestens ein Mitglied des Gründungsteams namentlich vorkommt. Reine Bildnachweise sind gesondert gekennzeichnet. Die neuesten Beiträge stehen zuerst.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'),
- 'en': ('Press', '04 / Press archive','In the press','Verified articles from Rólunk.at, Bécsi Napló and ORF Magyarok that name at least one of the founders. Photo-credit-only entries are marked separately. The newest articles are listed first.', 'Photo credit', 'Original article', 'Headlines are shown in the language in which they were published.'),
+press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Cikkek és beszámolók az alapítókról, projektjeikről és közösségi munkájukról. A legújabbak vannak elöl.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Beiträge über das Gründungsteam, seine Projekte und sein Engagement. Die neuesten Beiträge stehen zuerst.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'Articles about the founders, their projects and their community work. The newest articles are listed first.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
+references_ui={
+ 'hu': {'jump':'Fotós és videós referenciák','tag':'05 / Közösségi dokumentáció','title':'Közösségek képekben','intro':'A fotó és a videó segít megőrizni a magyar közösségek eseményeit és láthatóvá tenni a munkájukat. Ezekben a cikkekben a fénykép vagy a videó a hozzájárulás – maga az írás másról szól. A példák az alapítók és a VIPACH korábbi munkáiból valók.',
+ 'gallery':'Magyar közösségek és események – Flickr-albumok','gallery_note':'A VIPACH × BANHALMI Photography nyilvános albumjai több magyar közösség, szervezet és rendezvény dokumentációját gyűjtik össze.',
+ 'more':'A sajtóban közölt fotók és videók'},
+ 'de': {'jump':'Foto- und Videoreferenzen','tag':'05 / Dokumentation für Gemeinschaften','title':'Gemeinschaften in Bildern','intro':'Fotos und Videos halten Veranstaltungen fest und machen die Arbeit ungarischer Gemeinschaften sichtbar. Bei diesen Beiträgen besteht die Mitwirkung aus Fotos oder Videos; die Texte haben ein anderes Thema. Die Beispiele stammen aus der bisherigen Arbeit der Gründungsmitglieder und von VIPACH.',
+ 'gallery':'Ungarische Gemeinschaften und Veranstaltungen – Flickr-Alben','gallery_note':'Die öffentlichen Alben von VIPACH × BANHALMI Photography dokumentieren die Arbeit verschiedener ungarischer Gemeinschaften und Vereine sowie ihre Veranstaltungen.',
+ 'more':'In Medien veröffentlichte Fotos und Videos'},
+ 'en': {'jump':'Photography and video references','tag':'05 / Community documentation','title':'Communities in pictures','intro':'Photography and video help record Hungarian community events and make their work visible. In the articles listed here, the contribution is a photograph or video; the story itself is about something else. These examples come from earlier work by the founders and VIPACH.',
+ 'gallery':'Hungarian communities and events – Flickr albums','gallery_note':'The public VIPACH × BANHALMI Photography albums document a range of Hungarian communities, organisations and events.',
+ 'more':'Photography and video featured in the media'},
 }
 years={
  'hu': ('Alapítva: 2024', 'Fotóklubként indult: 2024', 'Alapítva: 2023', 'Nyilvános fejlesztés: 2026', 'A program indulása: 2026', 'Tervezett projekt · még nem indult'),
@@ -129,13 +136,13 @@ years={
 vipach_note={
  'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
 }
-sources={'rolunk':'Rólunk.at','naplo':'Bécsi Napló','orf':'ORF Magyarok'}
+sources={'rolunk':'Rólunk.at','naplo':'Bécsi Napló','orf':'ORF Magyarok','vfn':'Vienna Family Network'}
 people_names={'hu':{'anna':'Hierholcz Anna','norbert':'Bánhalmi Norbert'},'de':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'},'en':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'}}
 press=json.loads((root/'press.json').read_text(encoding='utf-8'))
 
-def press_cards(code):
+def press_cards(code, *, visual_only=False):
     out=[]
-    for row in sorted(press, key=lambda x:(x['date'],x['title']), reverse=True):
+    for row in sorted((p for p in press if bool(p.get('credit')) == visual_only), key=lambda x:(x['date'],x['title']), reverse=True):
         date=row['date']
         pretty=row.get('label',{}).get(code)
         if not pretty:
@@ -152,6 +159,7 @@ def press_cards(code):
 def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
+    refs = references_ui[code]
     prefix = '../' if path else './'
     canonical = origin+path
     navanchors = ['purpose','projects','people','press']
@@ -232,7 +240,15 @@ def make(code):
 <p class="eyebrow">{E(press_ui[code][1])}</p>
 <div class="split"><h2 id="press-heading">{E(press_ui[code][2])}</h2><p>{E(press_ui[code][3])}</p></div>
 <p class="press-note">{E(press_ui[code][6])}</p>
+<a class="press-jump source" href="#documentation">{E(refs["jump"])}<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <ol class="press-list">{press_cards(code)}</ol>
+</div></section>
+<section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
+<p class="eyebrow">{E(refs['tag'])}</p>
+<div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div>
+<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{E(refs['gallery_note'])}</p></aside>
+<h3 class="documentation-list-title">{E(refs['more'])}</h3>
+<ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
 </main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
