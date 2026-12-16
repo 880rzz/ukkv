@@ -376,12 +376,6 @@ def expanded_profile(code, prefix):
 <h3>{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
 </div>
-<p class="profile-status">{E(p['status'])}</p>
-<nav class="profile-links" aria-label="{E(p['join'])}">
-<a class="source" href="#projects">{E(p['project_link'])}<span aria-hidden="true">↓</span></a>
-<a class="source" href="#people">{E(p['founder_link'])}<span aria-hidden="true">↓</span></a>
-<a class="source" href="#press">{E(p['press_link'])}<span aria-hidden="true">↓</span></a>
-</nav>
 </div>'''
 
 press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Egy előadás, egy fotókiállítás vagy egy iskolai összefogás kívülről másképp látszik. Itt olvasható, hogyan számolt be a sajtó Hierholcz Anna és Bánhalmi Norbert bécsi munkájáról. Külön találhatók azok a cikkek, amelyekben a kép az ő hozzájárulásuk.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Was bleibt von einer Aufführung, einer Ausstellung oder einer gemeinsamen Aktion an der Schule? Hier finden Sie Medienberichte über die Wiener Arbeit von Anna Hierholcz und Norbert Bánhalmi. Beiträge, zu denen sie Fotos beigesteuert haben, stehen in einer eigenen Sammlung.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'What did a reporter notice at a performance, a photo exhibition or a school fundraiser? This archive brings together coverage of Anna Hierholcz and Norbert Bánhalmi’s work in Vienna. Articles they contributed photographs to are collected separately.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
