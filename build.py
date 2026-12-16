@@ -188,6 +188,33 @@ def reading_fold(label, content):
 <div class="reading-fold-content">{content}</div>
 </details>'''
 
+founder_interviews = {
+    'anna': {
+        'url': 'https://rolunk.at/magazin/sokan-mondjak-hogy-a-magyarok-nem-osszetartoak-szeretnem-bebizonyitani-hogy-ez-nem-igy-van/',
+        'source': 'Rólunk.at', 'year': 2025,
+        'hu': ('Közös interjú', 'Hogyan fogott össze a Bécsi Magyar Iskola?', 'Hierholcz Anna, Bajka Kinga Csengele és Bánhalmi Norbert a közösségi finanszírozásról és arról, hogyan kapcsolódtak be új emberek az iskola életébe.'),
+        'de': ('Gruppeninterview', 'Wie die Wiener Ungarische Schule zusammenhält', 'Anna Hierholcz, Kinga Csengele Bajka und Norbert Bánhalmi erzählen, wie sie gemeinsam Geld für die Schule sammelten und neue Menschen für das Schulleben gewannen.'),
+        'en': ('Group interview', 'How the Vienna Hungarian School came together', 'Anna Hierholcz, Kinga Csengele Bajka and Norbert Bánhalmi discuss crowdfunding and how it brought new people into the school community.'),
+    },
+    'norbert': {
+        'url': 'https://zarido.hu/muvesz-az-uzlet-mogott-1-resz/',
+        'source': 'Záridő Fotós Magazin', 'year': 2021,
+        'hu': ('Életútinterjú', 'Művész az üzlet mögött: New York', 'Bánhalmi Norbert a fotográfusi pályájáról és arról mesél, hogyan változtatta meg a szemléletét New York.'),
+        'de': ('Porträtinterview', 'Der Künstler hinter dem Geschäft: New York', 'Norbert Bánhalmi spricht über seinen Weg in die Fotografie und darüber, wie New York seinen künstlerischen Blick geprägt hat.'),
+        'en': ('Career interview', 'The artist behind the business: New York', 'Norbert Bánhalmi talks about his path into photography and how New York shaped the way he sees his work.'),
+    },
+}
+
+def founder_interview(code, person):
+    entry = founder_interviews[person]
+    kind, title, description = entry[code]
+    language = {'hu': 'magyarul', 'de': 'auf Ungarisch', 'en': 'in Hungarian'}[code]
+    return f'''<aside class="founder-interview">
+<div class="founder-interview-meta">{E(kind)} · {E(entry['source'])} · {entry['year']} · {E(language)}</div>
+<a class="source" href="{href(entry['url'])}" hreflang="hu">{E(title)}{arrow}</a>
+<p>{E(description)}</p>
+</aside>'''
+
 def founder_background(code, text):
     return reading_fold(reading_labels[code][1], f'<p>{emphasis(text, code, profile=True)}</p>')
 
@@ -493,8 +520,8 @@ def make(code):
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
-<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p>{founder_background(code, d['anna_more'])}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p>{founder_background(code, d['norbi_more'])}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p>{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p>{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
