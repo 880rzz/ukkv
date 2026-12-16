@@ -548,7 +548,7 @@ def quick_links(code, prefix):
 </ul>
 </div></details>
 <script defer src="{prefix}assets/quick-links.js"></script>
-<script defer src="{prefix}assets/motion.js"></script>
+<script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
 <script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>"""
 
 def make(code):
