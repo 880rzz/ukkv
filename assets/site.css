@@ -1274,3 +1274,6 @@ footer {
   .events-calendar-top { align-items:flex-start; flex-direction:column; }
   .event-meta { grid-template-columns:1fr 1fr; }
 }
+
+.event-meta { grid-template-columns: .8fr .8fr 1.4fr; }
+@media (max-width:680px) { .event-meta { grid-template-columns: 1fr 1fr; } .event-meta span:last-child { grid-column:1 / -1; } }
