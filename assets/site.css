@@ -42,7 +42,11 @@ header .shell { display: grid; grid-template-columns: 1fr auto 1fr; align-items:
 .eyebrow, .tag, .project-no { color: var(--accent); font-size: .72rem; line-height: 1.4; font-weight: 720; letter-spacing: .115em; text-transform: uppercase }
 .hero .eyebrow { margin-bottom: 1.05rem }
 h1 { font-size: var(--heading-1); line-height: 1.10; letter-spacing: -.035em }
-h1 em { font-weight: 540; color: var(--accent) }
+.hero-horizon { font-style: normal; font-weight: 500; color: #355546; }
+@supports (background-clip: text) {
+  .hero-horizon { background-image: linear-gradient(105deg, #2c5443 0%, #594956 62%, #82493b 100%); background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) { .hero-horizon { background: none; color: CanvasText; } }
 .intro { max-width: 47ch; margin-top: 1.35rem; color: var(--muted); font-size: clamp(1.05rem, 1.95vw, 1.27rem); line-height: 1.55 }
 .hero-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 1.4rem; padding: .52rem .9rem; background: var(--ink); color: var(--paper); text-decoration: none; font-size: .9rem; font-weight: 650; border-radius: var(--radius) }
 .hero-button:focus-visible { outline-color: var(--ink) }
@@ -73,10 +77,12 @@ h3 { font-size: clamp(1.12rem, 1.02rem + .45vw, 1.39rem); line-height: 1.22; let
 .status { display: grid; align-items: center; min-height: 44px; color: var(--muted); font-size: .85rem }
 .business { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1rem; margin-top: 1.6rem; padding-top: .7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem }
 .people { grid-template-columns: repeat(2, minmax(0,1fr)) }
-.people article { padding: var(--space-card); min-width: 0; border: 1px solid var(--line); border-radius: var(--radius) }
-.people .tag { margin-bottom: .65rem }
+.people article { padding: var(--space-card); min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; }
+.founder-profile { display: grid; justify-items: center; grid-template-columns: minmax(0, 1fr); gap: .45rem; text-align: center; padding-bottom: 1.15rem; margin-bottom: .12rem; border-bottom: 1px solid var(--line); }
+.founder-profile h3 { font-size: clamp(1.45rem, 1.12rem + .95vw, 2rem); }
+.founder-profile .tag { margin: 0; }
 .people article p { max-width: 59ch }
-.people .references { display: flex; flex-wrap: wrap; gap: 0 1.05rem; margin-top: var(--space-source) }
+.people .references { display: flex; flex-wrap: wrap; gap: 0 1.05rem; margin-top: auto; padding-top: var(--space-source); }
 footer { background: var(--ink); color: var(--paper) }
 .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: end; padding-block: 2.1rem }
 .foot .brand-lockup { width: min(11rem,100%); filter: brightness(0) invert(1); margin-bottom: .6rem }
@@ -106,7 +112,7 @@ footer { background: var(--ink); color: var(--paper) }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 .project-year { display: block; margin-top: .48rem; color: var(--accent); font-size: .73rem; font-weight: 720; line-height: 1.4; letter-spacing: .025em }
-.people article .portrait { width: clamp(7.5rem, 18vw, 11rem); height: auto; margin-block: .55rem .95rem; border-radius: var(--radius); }
+.founder-profile .portrait { width: min(91%, 15.75rem); height: auto; margin-bottom: .28rem; border-radius: var(--radius); }
 .press-section { background: #f4f1eb; border-top: 1px solid var(--line) }
 .press-note { color: var(--muted); font-size: .86rem; margin-bottom: 1rem }
 .press-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2.1rem); }
@@ -139,10 +145,34 @@ footer { background: var(--ink); color: var(--paper) }
 .business { display: grid; grid-template-columns: minmax(0, 10.25rem) minmax(0, 1fr); column-gap: 1.15rem; align-items: center; }
 .business .project-media { margin: 0; }
 @media (max-width: 480px) { .business { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); } }
-/* Quiet original pencil illustration, isolated to the homepage hero. */
-.hero-art { position: relative; align-content: start; padding-top: clamp(1.3rem, 3.2vw, 2.8rem); padding-bottom: 0; min-height: clamp(16rem, 32vw, 26rem); background: #f0eee6 url("community-pencil.svg") center bottom / 100% auto no-repeat; }
-.hero-art img { position: relative; max-width: min(60%, 15.5rem); margin-inline: auto; }
+/* The whole hero uses a single sage pencil drawing. The copy side is softly veiled for contrast. */
+.hero { background-color: #f7f5ee; background-image: linear-gradient(90deg, #fcfaf6 0%, rgba(252,250,246,.84) 24%, rgba(252,250,246,.38) 57%, rgba(252,250,246,.19) 100%), url("community-workshop.svg"); background-repeat: no-repeat; background-size: cover, min(100% , 105rem) auto; background-position: center, center bottom; }
+.hero-art { position: relative; align-content: start; padding: .4rem clamp(1.25rem,3vw,2.4rem) 1.2rem; min-height: clamp(14rem, 27vw, 22rem); background: transparent; }
+.hero-art::before { display: none; }
+.hero-art img { position: relative; width: min(96%, 27rem); max-width: 100%; margin-inline: auto; filter: drop-shadow(0 0 7px rgba(252,250,246,.88)); }
 @media (max-width: 640px) {
-  .hero-art { min-height: clamp(13.7rem, 61vw, 19rem); background-size: 94% auto; }
-  .hero-art img { max-width: min(51%, 12.5rem); }
+  .hero { background-image: linear-gradient(180deg, #fcfaf6 0%, rgba(252,250,246,.98) 37%, rgba(252,250,246,.49) 71%, rgba(252,250,246,.31) 100%), url("community-workshop.svg"); background-size: cover, 125% auto; background-position: center, center bottom; }
+  .hero-art { min-height: clamp(14rem, 63vw, 20rem); padding: .25rem 1.35rem 1.65rem; }
+  .hero-art img { width: min(93%, 20rem); }
 }
+/* A clear display-to-copy hierarchy, one accent per thought and quiet line icons. */
+:root { --description-size: clamp(.9rem, .875rem + .16vw, .98rem); }
+.intro, .split > p, .pillars .solution, .project > p, .people article > p:not(.tag),
+.press-summary, .gallery-reference p, .quote-note { font-size: var(--description-size); }
+.intro strong, .split > p strong, .pillars strong, .project p strong, .gallery-reference strong { font-weight: 690; color: var(--ink); }
+.line-motif { width: 1.38rem; height: 1.38rem; flex: none; color: var(--accent); vertical-align: middle; }
+.pillar-meta { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+.pillar-meta .eyebrow { margin: 0; }
+.project-no { display: inline-flex; gap: .48rem; align-items: center; }
+.archive-teasers h3 { display: flex; align-items: center; gap: .6rem; }
+.mission-quote { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, .39fr); gap: .85rem clamp(.8rem, 2.4vw, 2.15rem); align-items: center; margin-top: clamp(2.4rem, 5vw, 4.15rem); padding: clamp(1.05rem,3vw,2rem); background: #e9eee7; border: 1px solid #c9d2c8; border-radius: var(--radius); }
+.mission-quote blockquote { margin: 0; font-size: clamp(1.25rem, 1.08rem + 1vw, 1.9rem); font-weight: 680; line-height: 1.2; text-wrap: balance; letter-spacing: -.025em; }
+.mission-quote figcaption { margin-top: .5rem; color: var(--muted); font-size: .79rem; }
+.quote-mark { width: clamp(1.6rem,3.8vw,2.7rem); height: auto; align-self: start; color: #355546; }
+.quote-note { color: var(--muted); border-inline-start: 1px solid #b9c9b9; padding-inline-start: 1rem; }
+@media (max-width: 640px) {
+  .mission-quote { grid-template-columns: auto minmax(0, 1fr); }
+  .quote-note { grid-column: 2; border-inline-start: 0; border-top: 1px solid #b9c9b9; padding: .6rem 0 0; }
+}
+.office-address { display: grid; gap: .28rem; margin-top: .9rem; font-size: .82rem; font-style: normal; line-height: 1.55; color: #ede8dd; }
+.office-address strong { font: inherit; font-weight: 670; }

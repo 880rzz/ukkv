@@ -18,7 +18,7 @@ countries = {
  'cta':'Ismerje meg a projekteket',
  'about_tag':'01 / Küldetésünk',
  'about_title':'Hogy könnyebb legyen egymásra találni.',
- 'about':'A burgenlandi magyar közösségek, az újonnan érkező családok és a bécsi alkotók különböző tapasztalatokat hoznak. Az UKKV azért dolgozik, hogy ezekből közös programok és együttműködések szülessenek. A részvételhez nem kell magyarul beszélni.',
+ 'about':'A burgenlandi magyar közösségek, az újonnan érkező családok és a bécsi alkotók különböző tapasztalatokat hoznak. Az UKKV azért dolgozik, hogy ezekből közös programok és együttműködések szülessenek.',
  'pillars':[('A család nem tudja, hol kezdje.', 'A DÖR térképén település szerint kereshet magyar közösségeket, oktatást és programokat. A Bécsi Szelet helyi történetekkel és kulturális hírekkel segít eligazodni.'), ('A gyerek érti a magyart, de ritkán használja.', 'A maMUT próbáin a nyelv a közös alkotás része. A Be Smart Kids Club a digitális készségeket közösségi feladatokhoz köti, hogy a fiatalok szerepet vállalhassanak a diaszpóra szervezeteiben.'), ('Az alkotó nehezen jut el új közönséghez.', 'A VIPACH kiállításai példát adnak arra, hogyan találkozhatnak művészek és nézők. Az Art Without Borders Vienna következő lépésként több országból hívna alkotókat és kulturális képviseleteket.')],
  'projects_tag':'02 / A közös munka',
  'projects_title':'Hol lehet bekapcsolódni?',
@@ -52,7 +52,7 @@ countries = {
  'description':'UKKV verbindet die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und das internationale Kulturleben Wiens.',
  'nav':['Unser Anliegen', 'Projekte', 'Gründungsteam'], 'cta':'Projekte kennenlernen',
  'about_tag':'01 / Unser Anliegen', 'about_title':'Damit Menschen leichter zueinanderfinden.',
- 'about':'Ungarische Gemeinschaften im Burgenland, neu zugezogene Familien und Wiener Kunstschaffende bringen unterschiedliche Erfahrungen mit. UKKV arbeitet daran, daraus gemeinsame Vorhaben zu entwickeln. Ungarischkenntnisse sind keine Voraussetzung für die Teilnahme.',
+ 'about':'Ungarische Gemeinschaften im Burgenland, neu zugezogene Familien und Wiener Kunstschaffende bringen unterschiedliche Erfahrungen mit. UKKV arbeitet daran, daraus gemeinsame Vorhaben zu entwickeln.',
  'pillars':[('Familien wissen nicht, wo sie anfangen sollen.', 'Auf der DÖR-Karte finden sie nach Ort ungarische Gemeinschaften, Bildungsangebote und Veranstaltungen. Das Magazin Bécsi Szelet bietet Orientierung mit Geschichten und Kulturhinweisen aus Wien.'), ('Kinder verstehen Ungarisch, sprechen es aber selten.', 'Bei maMUT gehört die Sprache zum gemeinsamen Theaterspiel. Der Be Smart Kids Club verbindet digitale Fertigkeiten mit konkreten Aufgaben, über die Jugendliche in Diasporavereinen mitwirken können.'), ('Kunstschaffende erreichen schwer ein neues Publikum.', 'VIPACH zeigt mit seinen Ausstellungen, wie Kunstschaffende und Publikum zusammenkommen. Art Without Borders Vienna soll im nächsten Schritt Kunstschaffende und Kulturvertretungen mehrerer Länder einladen.')],
  'projects_tag':'02 / Was uns verbindet', 'projects_title':'Wo Sie mitmachen können',
  'projects_intro':'Hier finden Sie eigenständige, bereits zugängliche Projekte und geplante Vorhaben. Aktuelle Termine und Teilnahmebedingungen stehen auf den jeweiligen Projektseiten.',
@@ -84,7 +84,7 @@ countries = {
  'description':'UKKV connects Austria’s historic Hungarian minority and the Hungarian diaspora with Vienna’s international cultural life.',
  'nav':['Mission', 'Projects', 'Founders'], 'cta':'Explore the projects',
  'about_tag':'01 / Our mission', 'about_title':'Making it easier to find one another.',
- 'about':'Hungarian communities in Burgenland, newly arrived families and artists in Vienna bring different experiences. UKKV works to turn those experiences into shared projects. You do not have to speak Hungarian to take part.',
+ 'about':'Hungarian communities in Burgenland, newly arrived families and artists in Vienna bring different experiences. UKKV works to turn those experiences into shared projects.',
  'pillars':[('Families don’t know where to start.', 'On the DÖR map, they can search by location for Hungarian communities, learning opportunities and events. Bécsi Szelet helps readers find their way through Vienna with local stories and cultural news.'), ('Children understand Hungarian but rarely use it.', 'At maMUT rehearsals, the language is part of making theatre together. Be Smart Kids Club connects digital skills with practical tasks that help young people take a role in diaspora organisations.'), ('Artists struggle to reach new audiences.', 'VIPACH exhibitions show how artists can meet new audiences. The next step, Art Without Borders Vienna, would invite artists and cultural representatives from several countries to take part.')],
  'projects_tag':'02 / What brings us together', 'projects_title':'Where to get involved',
  'projects_intro':'Explore independent projects already open to the public and see what is planned next. Visit each project’s own site for dates and ways to take part.',
@@ -186,11 +186,56 @@ def press_cards(code, *, visual_only=False):
         out.append(f'<li><article><p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
     return ''.join(out)
 
+# Original, deliberately quiet line motifs. Decorative SVGs do not duplicate labels.
+motifs={
+ 'compass':'<circle cx="12" cy="12" r="8.5"/><path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3 5.3-2.1Z"/>',
+ 'spark':'<path d="M12 2.8c.65 5.55 3.65 8.55 9.2 9.2-5.55.65-8.55 3.65-9.2 9.2-.65-5.55-3.65-8.55-9.2-9.2 5.55-.65 8.55-3.65 9.2-9.2Z"/>',
+ 'frame':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 5.3-5.1 3.3 3.5 2.8-2.5 4.7 4.6"/><circle cx="15.3" cy="9" r="1"/>',
+ 'quote':'<path d="M4.6 12.2c0-3.6 2-6 5-7.3M4.6 12.2H10v5.3H4.6zM14 12.2c0-3.6 2-6 5-7.3M14 12.2h5.4v5.3H14z"/>',
+ 'stage':'<path d="M4 19h16M6 17V6h12v11M6 6c1 4.5 3.2 7 6 8 2.8-1 5-3.5 6-8"/>',
+ 'camera':'<path d="M3.5 8h4l1.5-2h6l1.5 2h4v11h-17z"/><circle cx="12" cy="13.5" r="3.2"/>',
+ 'paper':'<path d="M5 4h11l3 3v13H5zM15.5 4.5V8H19M8 11h8m-8 3h8m-8 3h5"/>',
+ 'globe':'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M4 12h16"/>',
+ 'terminal':'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m7 9 2.5 3L7 15m5 0h4"/>',
+}
+
+def motif(name, css='line-motif'):
+    return f'<svg class="{css}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{motifs[name]}</svg>'
+
+important={
+ 'hu': ('őshonos magyar közösségét','magyar diaszpórát','bécsi alkotók','alkotni, tanulni és találkozni','nem kell magyarul beszélni','település szerint','közös alkotás része','közösségi feladatokhoz','új közönséghez','kortárs fotográfiai','művészeti nevelés','digitális közösségi','Flickr'),
+ 'de': ('autochthone ungarische Volksgruppe','ungarische Diaspora','Wiener Kunstschaffende','gestalten, lernen und einander begegnen','keine Voraussetzung','nach Ort','gemeinsamen Theaterspiel','konkreten Aufgaben','ein neues Publikum','zeitgenössische Fotoausstellungen','Kunstvermittlung','digitale Gemeinschaftsprojekte','Flickr'),
+ 'en': ('historic Hungarian minority','Hungarian diaspora','artists in Vienna','make art, learn and meet','do not have to speak Hungarian','search by location','part of making theatre','practical tasks','new audiences','contemporary photography','arts education','digital community work','Flickr'),
+}
+mission_quote={
+ 'hu': ('A részvételhez nem kell magyarul beszélni.', 'Az UKKV küldetése', 'Magyar gyökerekből indulunk. A közös munka nyitott mindenkinek.'),
+ 'de': ('Ungarischkenntnisse sind keine Voraussetzung für die Teilnahme.', 'Unser Anliegen bei UKKV', 'Wir gehen von ungarischen Wurzeln aus. Gemeinsames Gestalten steht allen offen.'),
+ 'en': ('You do not have to speak Hungarian to take part.', 'The UKKV mission', 'Our roots are Hungarian. Everyone is welcome to take part.'),
+}
+
+def emphasis(value, code):
+    safe=E(value)
+    for phrase in important[code]:
+        escaped=E(phrase)
+        if escaped in safe:
+            return safe.replace(escaped,f'<strong>{escaped}</strong>',1)
+    return safe
+
+def office_address(code):
+    label={
+     'hu':'Székhely: Bécs · Tervezett kézbesítési cím',
+     'de':'Vereinssitz: Wien · Vorgesehene Zustellanschrift',
+     'en':'Seat: Vienna · Planned correspondence address',
+    }[code]
+    floor={'hu':'1. emelet','de':'1. Stock','en':'first floor'}[code]
+    return f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
+
 def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
     refs = references_ui[code]
     ar = archive_ui[code]
+    quote,quote_credit,quote_note = mission_quote[code]
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
@@ -199,7 +244,7 @@ def make(code):
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
-    pillars = ''.join(f'<article><p class="eyebrow">{i:02d} / {E(label)}</p><h3>{E(title)}</h3><p class="solution">{E(desc)}</p></article>' for i,(title,desc) in enumerate(d['pillars'],1))
+    pillars = ''.join(f'<article><div class="pillar-meta">{motif(icon)}<p class="eyebrow">{i:02d} / {E(label)}</p></div><h3>{E(title)}</h3><p class="solution">{emphasis(desc,code)}</p></article>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
@@ -226,7 +271,7 @@ def make(code):
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         if i==1: note += ' '+vipach_note[code]
         preview=project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else '')
-        projects.append(f'<article class="project">{preview}<div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{E(note)}</p>{link}</article>')
+        projects.append(f'<article class="project">{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{emphasis(note,code)}</p>{link}</article>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -251,33 +296,35 @@ def make(code):
 <main id="content">
 <section class="hero"><div class="shell hero-grid">
 <div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
-<h1>{E(d['title'][0])}<br><em>{E(d['title'][1])}</em></h1>
-<p class="intro">{E(d['lead'])}</p>
+<h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
+<p class="intro">{emphasis(d['lead'],code)}</p>
 <a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
 <figure class="hero-art"><img src="{prefix}assets/ukkv-logo.svg" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 <section class="section" id="purpose"><div class="shell"><p class="eyebrow">{E(d['about_tag'])}</p>
-<div class="split"><h2>{E(d['about_title'])}</h2><p>{E(d['about'])}</p></div><div class="pillars">{pillars}</div></div></section>
+<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div><div class="pillars">{pillars}</div>
+<figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
+</div></section>
 <section class="section section-projects" id="projects"><div class="shell"><p class="eyebrow">{E(d['projects_tag'])}</p>
 <div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div>
 <div class="projects">{''.join(projects)}</div>
 <aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></div></aside>
 </div></section>
 <section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
-<div class="split"><h2>{E(d['team_title'])}</h2><p>{E(d['team_text'])}</p></div>
+<div class="split"><h2>{E(d['team_title'])}</h2><p>{emphasis(d['team_text'],code)}</p></div>
 <div class="people">
-<article id="hierholcz-anna"><p class="tag">{E(d['anna_role'])}</p><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert"><p class="tag">{E(d['norbi_role'])}</p><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <p class="eyebrow">{E(press_ui[code][1])}</p>
 <div class="split"><h2 id="press-heading">{E(ar[0])}</h2><p>{E(press_ui[code][3])}</p></div>
 <div class="archive-teasers">
-<article><h3>{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
-<article id="documentation"><h3>{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
+<article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
+<article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -322,12 +369,12 @@ def make_archive(code):
 <section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
 <p class="eyebrow">{E(refs['tag'])}</p>
 <div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div>
-<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{E(refs['gallery_note'])}</p><p>{E(refs['gallery_context'])}</p><ul class="gallery-examples">{example_links}</ul></aside>
+<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{emphasis(refs['gallery_note'],code)}</p><p>{E(refs['gallery_context'])}</p><ul class="gallery-examples">{example_links}</ul></aside>
 <h3 class="documentation-list-title">{E(refs['more'])}</h3>
 <ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p></div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 </body></html>'''
     target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
