@@ -1476,7 +1476,7 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   --editorial-canvas:linear-gradient(124deg,#311c39 0%,#503259 64%,#684d72 100%);
   --editorial-menu:linear-gradient(133deg,#34203d,#58335e 72%,#684b72);
   --editorial-card:linear-gradient(128deg,#f6f7f8 34%,#eaf5f3 76%,#bee4e1 100%);
-  --editorial-title:clamp(1.31rem,1.16rem + .57vw,1.80rem);
+  --editorial-title:clamp(1.26rem,1.16rem + .57vw,1.80rem);
   --editorial-description:clamp(.88rem,.84rem + .13vw,.97rem);
   --editorial-control:44px;
 }
