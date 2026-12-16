@@ -241,6 +241,14 @@ def founder_interview(code, person):
 def founder_background(code, text):
     return reading_fold(reading_labels[code][1], f'<p>{emphasis(text, code, profile=True)}</p>')
 
+
+def founder_bio(code, text):
+    first = re.split(r'(?<=[.!?])\\s+', text.strip(), maxsplit=1)[0]
+    if len(first) > 155:
+        first = first[:152].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+    labels = {'hu': 'Teljes életrajz', 'de': 'Vollständige Biografie', 'en': 'Full biography'}
+    return f'<p class="founder-lead">{emphasis(first, code, profile=True)}</p>{reading_fold(labels[code], f"<p>{emphasis(text, code, profile=True)}</p>")}'
+
 def expanded_profile(code):
     p = profiles[code]
     intro, *more = [f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro']]
@@ -468,7 +476,7 @@ def make(code):
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
-    pillars = ''.join(f'<article><div class="pillar-meta">{motif(icon)}<p class="eyebrow">{i:02d} / {E(label)}</p></div><h3>{E(title)}</h3><p class="solution">{emphasis(desc,code)}</p></article>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
+    pillars = ''.join(f'<details class="pillar-fold"><summary><span class="pillar-number">{i:02d}</span><span class="pillar-title">{E(title)}</span><span class="pillar-toggle" aria-hidden="true">＋</span></summary><div class="pillar-detail"><p>{emphasis(desc,code)}</p></div></details>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
@@ -495,7 +503,7 @@ def make(code):
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         if i==1: note += ' '+vipach_note[code]
         preview=project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else '')
-        projects.append(f'<article class="project" id="project-{i+1}">{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{emphasis(note,code)}</p>{link}</article>')
+        projects.append(f'<details class="project project-fold" id="project-{i+1}"><summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p>{emphasis(note,code)}</p><div class="project-actions">{link}</div></div></details>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -544,8 +552,8 @@ def make(code):
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
-<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p>{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p>{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div>{founder_bio(code, d['anna'])}{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div>{founder_bio(code, d['norbi'])}{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
