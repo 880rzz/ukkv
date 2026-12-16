@@ -140,16 +140,16 @@ years={
  'en': ('Founded in 2024', 'Started as a photo club in 2024', 'Founded in 2023', 'Public development began in 2026', 'Programme launched in 2026', 'Planned · not yet launched'),
 }
 project_images={
- 'hu': ('mamut','vipach','becsi-hu','dor','besmart','awb-hu'),
- 'de': ('mamut','vipach','becsi-de','dor','besmart','awb-de'),
- 'en': ('mamut','vipach','becsi-hu','dor','besmart','awb-en'),
+ 'hu': ('mamut','vipach-hero','becsi-hu','dor','besmart','awb-hu'),
+ 'de': ('mamut','vipach-hero','becsi-de','dor','besmart','awb-de'),
+ 'en': ('mamut','vipach-hero','becsi-hu','dor','besmart','awb-en'),
 }
 concept_caption={'hu':'AI-látványterv, nem megvalósult helyszín.','de':'KI-Visualisierung, kein bestehender Ausstellungsort.','en':'AI concept rendering, not an actual venue.'}
 
 def project_preview(prefix, key, *, note=''):
     cls='project-media project-media--mark' if key=='vipach' else 'project-media'
     caption=f'<figcaption class="sr-only">{E(note)}</figcaption>' if note else ''
-    return f'<figure class="{cls}"><img src="{prefix}assets/projects/{E(key)}.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">{caption}</figure>'
+    return f'<figure class="{cls}"><img src="{prefix}assets/projects/{E(key)}.webp" width="{960 if key=='vipach-hero' else 1200}" height="{536 if key=='vipach-hero' else 630}" alt="" loading="lazy" decoding="async">{caption}</figure>'
 vipach_note={
  'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
 }
