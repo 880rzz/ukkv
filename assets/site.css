@@ -1594,8 +1594,9 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
 }
 
 /* A quiet square behind the mark, with barely visible intersecting arcs. */
+.hero .hero-grid { padding-block-start:clamp(2.6rem,5vw,4.55rem); }
 .hero .hero-art {
-  aspect-ratio:1;align-self:center;justify-self:center;width:min(100%,25rem);min-height:0;
+  aspect-ratio:1;align-self:center;justify-self:center;width:min(100%,28rem);min-height:0;
   padding:clamp(.65rem,2.4vw,2.15rem);border:0;border-radius:var(--radius);
   background:
     repeating-radial-gradient(circle at 100% 0,transparent 0 17px,rgb(246 247 248 / .038) 18px 19px,transparent 20px 34px),
@@ -1604,9 +1605,10 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .hero .hero-art::before,.hero .hero-art::after { content:none; }
-.hero .hero-art img { width:92%;max-height:none;filter:brightness(0) invert(1); }
+.hero .hero-art img { width:96%;max-height:none;filter:brightness(0) invert(1); }
 @media (max-width:640px) {
-  .hero .hero-art { width:min(52vw,13.4rem);margin-block-end:clamp(.8rem,4vw,1.35rem); }
+  .hero .hero-grid { padding-block-start:clamp(1.9rem,8vw,2.85rem); }
+  .hero .hero-art { width:min(63vw,15.75rem);margin-block-end:clamp(1.6rem,7.7vw,2.7rem); }
 }
 .site-header { z-index:22; }
 .skip { z-index:23; }
