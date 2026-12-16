@@ -6,7 +6,7 @@ root = Path(__file__).parent
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
-origin = config.get('base', 'https://880rzz.github.io/ukkv/').rstrip('/')+'/'
+origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
 countries = {
 'hu': {
@@ -162,12 +162,12 @@ def make(code):
 <link rel="canonical" href="{href(canonical)}">
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(name)}"><meta property="og:description" content="{href(d["description"])}"><meta property="og:url" content="{href(canonical)}">
-<link rel="icon" href="{prefix}assets/emblem.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/emblem.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{navigation}</nav>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
@@ -193,7 +193,7 @@ def make(code):
 <article><p class="tag">{E(d['norbi_role'])}</p><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a></div></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><strong>{E(name)}</strong><p>{E(d['footer'])}</p></div><p>{E(d['privacy'])}</p></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><p>{E(d['privacy'])}</p></div></footer>
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
