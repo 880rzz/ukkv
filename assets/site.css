@@ -1389,53 +1389,6 @@ h2,
   html { scroll-padding-top: calc(12.5rem + env(safe-area-inset-top, 0px)); }
 }
 
-/* Shared card frame: the same shape, with accents keyed to the existing surface.
-   The decoration stays inside the card without clipping links or focus outlines. */
-:is(.art-category, .event-card, .project, .people article, .press-list > li,
-    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation) {
-  --frame-rail: color-mix(in srgb, var(--plum) 63%, #c4a9ca);
-  --frame-ring: rgb(92 49 94 / .16);
-  --frame-halo: rgb(92 49 94 / .045);
-  position: relative;
-  min-inline-size: 0;
-  border-radius: 10px;
-}
-:is(.event-card, .art-category--1, .art-category--2, .art-category--3) {
-  --frame-rail: color-mix(in srgb, var(--turquoise) 70%, #52796f);
-  --frame-ring: rgb(63 104 94 / .16);
-  --frame-halo: rgb(63 104 94 / .045);
-}
-.profile-participation {
-  --frame-rail: var(--line-on-turquoise);
-  padding-inline-start: max(var(--space-card), 1.05rem);
-}
-:is(.art-category, .event-card, .project, .people article, .press-list > li,
-    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation)::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  border-radius: 10px 0 0 10px;
-  background: linear-gradient(180deg, var(--frame-rail), transparent 92%);
-  pointer-events: none;
-}
-:is(.art-category, .event-card, .project, .people article, .press-list > li,
-    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation)::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: min(7rem, 40%);
-  height: 5.2rem;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0 10px 0 0;
-  box-shadow: none;
-  background: radial-gradient(circle at 100% -15%, transparent 51px,
-    var(--frame-ring) 52px, var(--frame-halo) 53px 61px, transparent 62px 68px,
-    var(--frame-halo) 69px 72px, transparent 73px);
-  pointer-events: none;
-}
-
 /* The same disclosure at every width. Without JS, leave the links visible. */
 .site-menu-toggle { display:none; }
 .site-header .shell {
@@ -1463,7 +1416,7 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   padding:.48rem .7rem;border:1px solid rgb(60 234 216 / .40);border-radius:var(--radius);
   background:var(--editorial-menu);color:#fff;box-shadow:0 12px 26px rgb(64 34 68 / .17);
 }
-.menu-ready .site-nav.is-open { display:grid;grid-template-columns:minmax(0,1fr);gap:0; }
+.menu-ready .site-nav.is-open { display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:0; }
 .menu-ready .site-nav a {
   display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.65rem;min-height:44px;
   padding:.45rem .68rem;white-space:normal;text-align:start;color:#fff;
@@ -1484,14 +1437,6 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   .menu-ready .languages a { font-size:.69rem;padding-inline:.06rem; }
 }
 
-/* Reuse the site's barely visible contour motif; don't obscure text or links. */
-:is(.art-category,.project,.people article,.press-list>li,.archive-teasers article,
-    .gallery-reference,.mission-quote,.profile-participation,.next-event)::after {
-  border-radius:0 10px 0 0;
-  background: url("paper-contours.svg") right top / 190% auto no-repeat;
-  opacity:.75;
-  pointer-events:none;
-}
 .events-calendar .next-event {
   position:relative;min-width:0;padding:clamp(1.15rem,3.8vw,2.65rem);
   border:1px solid var(--line);border-inline-start:3px solid var(--plum);
@@ -1516,11 +1461,6 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
 .next-event .event-registration:hover { text-decoration:underline;text-underline-offset:.2em; }
 .next-event .event-registration svg { width:1rem;height:1rem; }
 
-.next-event::after {
-  content:"";position:absolute;inset:0 0 auto auto;
-  width:min(18rem,65%);height:9rem;
-}
-
 /* UKKV editorial identity: plum canvas, luminous paper cards, vivid turquoise. */
 :root {
   --turquoise:#3cead8;
@@ -1535,7 +1475,6 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   --editorial-canvas:linear-gradient(124deg,#311c39 0%,#503259 64%,#684d72 100%);
   --editorial-menu:linear-gradient(133deg,#34203d,#58335e 72%,#684b72);
   --editorial-card:linear-gradient(128deg,#f6f7f8 34%,#ecf8f6 76%,#c7edeb 100%);
-  --editorial-card-lilac:linear-gradient(134deg,#f6f7f8 40%,#eeeaf4 100%);
   --editorial-title:clamp(1.37rem,1.21rem + .61vw,1.94rem);
   --editorial-description:clamp(.89rem,.85rem + .14vw,.99rem);
   --editorial-control:44px;
@@ -1566,21 +1505,39 @@ main > section:is(.section,.art-categories,#purpose,#people) :is(.section-intro,
 .events-intro h2 { display:flex;align-items:baseline;gap:.62rem; }
 .events-intro h2 .section-icon { align-self:center;margin:0; }
 .art-categories-heading > p:last-child { padding-inline-start:.85rem;border-inline-start:2px solid var(--turquoise); }
-main :is(.art-category,.pillar-fold,.project,.people article,.press-list>li,.archive-teasers article,
-         .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event) {
+/* One light card treatment, taken from the press archive teaser. */
+:is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
+    .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
+    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel) {
   --ink:var(--editorial-ink);--muted:var(--editorial-copy);--accent:#5c315e;--line:#cbbdce;
-  color:var(--editorial-ink);background:var(--editorial-card);border-color:var(--line);
-  border-radius:var(--radius);
+  --card-radius:10px;
+  --frame-rail:color-mix(in srgb,var(--plum) 63%,#c4a9ca);
+  position:var(--card-position,relative);min-inline-size:0;
+  color:var(--editorial-ink);background:var(--editorial-card);
+  border:1px solid var(--line);border-radius:var(--card-radius);
 }
-main :is(.art-category:nth-child(even),.project:nth-child(even),.people article,.press-list>li:nth-child(even),
-         .archive-teasers article:nth-child(even),.mission-quote,.business) { background:var(--editorial-card-lilac); }
-main .section#people .people article { background:var(--editorial-card-lilac); }
+.documentation .press-list > li,
+main .section#people .people article,
+.events-calendar .next-event { background:var(--editorial-card);border-inline-start-width:1px; }
+.quick-panel { --card-position:absolute; }
+:is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
+    .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
+    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel)::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;
+  border-radius:var(--card-radius) 0 0 var(--card-radius);
+  background:linear-gradient(180deg,var(--frame-rail),transparent 92%);
+  pointer-events:none;
+}
+:is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
+    .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
+    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel)::after {
+  content:"";position:absolute;inset:0 0 auto auto;width:min(7rem,40%);height:5.2rem;
+  aspect-ratio:auto;border:0;border-radius:0 var(--card-radius) 0 0;box-shadow:none;
+  background:url("paper-contours.svg") right top / 190% auto no-repeat;opacity:.75;
+  pointer-events:none;
+}
 .profile-opening,.business { padding:var(--space-card); }
-.profile-overview > .reading-fold .reading-fold-content {
-  color:var(--editorial-ink);background:var(--editorial-card-lilac);border-radius:var(--radius);
-  --ink:var(--editorial-ink);--accent:#5c315e;--muted:var(--editorial-copy);--line:#cbbdce;
-  margin-top:.5rem;padding:var(--space-card);
-}
+.profile-overview > .reading-fold .reading-fold-content { margin-top:.5rem;padding:var(--space-card); }
 .profile-overview :is(.profile-status,.profile-links .source),.archive-page :is(.press-note,.archive-back,.press-jump),
 .documentation .documentation-list-title { color:var(--editorial-on-dark); }
 .profile-links .source svg,.archive-page :is(.archive-back,.press-jump)>span { color:var(--turquoise); }
@@ -1650,7 +1607,30 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
 @media (max-width:640px) {
   .hero .hero-art { width:min(52vw,13.4rem);margin-block-end:clamp(.8rem,4vw,1.35rem); }
 }
-@media (max-height:520px) {
-  .site-header { z-index:21; }
-  .skip { z-index:22; }
+.site-header { z-index:22; }
+.skip { z-index:23; }
+
+/* Projects are a native disclosure, including when JavaScript is unavailable. */
+.nav-projects { min-width:0; }
+.nav-projects > summary {
+  display:flex;align-items:center;gap:.65rem;min-height:44px;padding:.45rem .68rem;
+  color:#fff;font-size:clamp(.85rem,2.1vw,.94rem);font-weight:620;letter-spacing:.01em;
+  list-style:none;cursor:pointer;border-radius:6px;outline-offset:-2px;
 }
+.nav-projects > summary::-webkit-details-marker { display:none; }
+.nav-projects > summary:is(:hover,:focus-visible) { background:rgb(246 247 248 / .10); }
+.nav-projects > summary .nav-caret { width:.85rem;height:.85rem;margin-inline-start:auto;color:var(--turquoise);flex:none; }
+.nav-projects[open] > summary .nav-caret { transform:rotate(180deg); }
+.menu-ready .site-nav > :not(:first-child) { border-top:1px solid rgb(246 247 248 / .22); }
+.nav-project-list {
+  margin:0 0 .45rem .62rem;padding:0 0 0 .38rem;list-style:none;
+  border-inline-start:1px solid rgb(60 234 216 / .45);
+}
+.site-nav .nav-project-list a {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.13rem;
+  line-height:1.28;text-align:start;padding:.56rem .54rem;white-space:normal;
+}
+.nav-project-list li + li { border-top:1px solid rgb(246 247 248 / .16); }
+.nav-project-list strong { font-weight:690; }
+.nav-project-list small { font-size:.77rem;line-height:1.43;font-weight:450;color:var(--editorial-soft); }
+html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
