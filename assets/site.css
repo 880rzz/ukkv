@@ -87,3 +87,5 @@ footer{background:var(--green);color:#fff8e9}
 .project .source+.source{margin-top:0}
 .business{display:flex;flex-wrap:wrap;column-gap:.8rem;align-items:center;margin-top:1.55rem;padding:.65rem 0 0;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem}
 .business .source{color:var(--green)}
+.foot{align-items:center}
+.foot .brand-lockup{width:min(172px,100%);height:auto;filter:brightness(0) invert(1);margin-bottom:.75rem}
