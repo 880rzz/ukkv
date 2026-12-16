@@ -2854,3 +2854,129 @@ a:focus-visible { outline: 2px solid var(--uk-purple-dark) !important; outline-o
 @media (max-width: 760px) {
   .art-category { padding: 1.4rem !important; }
 }
+
+
+/* Restore the established UKKV palette and bring back clear contrast.
+   Neutral paper is the default; lilac and sage are accents, not page fills. */
+:root {
+  --uk-purple: #5c315e;
+  --uk-purple-dark: #452348;
+  --uk-purple-light: #eee8f0;
+  --uk-sage-accent: #527a68;
+  --uk-body-ink: #29252c;
+  --uk-body-muted: #514a54;
+  --uk-line-fine: #d8d1da;
+  --uk-lilac-paper: #fff;
+  --plum: #5c315e;
+  --ink: #29252c;
+  --muted: #514a54;
+  --accent: #527a68;
+  --paper: #fff;
+  --turquoise: #527a68;
+}
+html, body { background: #fff !important; color: #29252c !important; }
+main { background: #fff !important; }
+.section, .documentation, .archive-page, .gallery-reference,
+.press-section, .section-projects, .art-categories {
+  background: #fff !important;
+  color: #29252c !important;
+}
+.section h1, .section h2, .section h3, .section h4,
+.documentation h1, .documentation h2, .documentation h3,
+.archive-page h1, .archive-page h2, .archive-page h3,
+.art-categories h2, .art-category-title {
+  color: #5c315e !important;
+}
+.section p, .documentation p, .archive-page p,
+.art-category-description, .art-category-project {
+  color: #29252c !important;
+}
+.section .eyebrow, .documentation .eyebrow, .archive-page .eyebrow,
+.art-categories .eyebrow, .art-category-kicker, .art-category-number {
+  color: #527a68 !important;
+}
+/* Art cards: clean white surfaces, confident lilac headings and green details. */
+.art-categories {
+  padding-block: clamp(4.5rem, 8vw, 7rem) !important;
+}
+.art-category, .art-category:nth-child(n) {
+  background: #fff !important;
+  border: 1px solid #d8d1da !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.art-category::before {
+  height: 5px !important;
+  background: linear-gradient(90deg, #5c315e 0%, #80658c 58%, #527a68 100%) !important;
+}
+.art-category:nth-child(n) .art-category-title { color: #5c315e !important; }
+.art-category:nth-child(n) .art-category-icon,
+.art-category:nth-child(n) .art-category-link { color: #527a68 !important; }
+.art-category:nth-child(n) .art-category-description,
+.art-category:nth-child(n) .art-category-project { color: #29252c !important; }
+.art-category-link { border-bottom-color: #527a68 !important; }
+/* Events become a clear feature: saturated original lilac field, white cards,
+   crisp green metadata and controls. No dusty rose or muted pastel wash. */
+.events-section {
+  background: #5c315e !important;
+  color: #fff !important;
+  border-block: 0 !important;
+  padding-block: clamp(5rem, 9vw, 8rem) !important;
+}
+.events-section .events-intro h2,
+.events-section .events-intro .events-intro-note,
+.events-section .events-intro .events-eyebrow {
+  color: #fff !important;
+}
+.events-section .events-intro .events-eyebrow {
+  color: #b9d1c3 !important;
+}
+.events-section .event-card,
+.events-section .event-card:nth-child(n) {
+  background: #fff !important;
+  border: 1px solid rgb(255 255 255 / .75) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 12px 32px rgb(25 12 28 / .16) !important;
+}
+.events-section .event-card h3 { color: #5c315e !important; }
+.events-section .event-card .event-type,
+.events-section .event-meta-item span {
+  color: #527a68 !important;
+  font-weight: 700 !important;
+}
+.events-section .event-meta-item,
+.events-section .event-card-content { color: #29252c !important; }
+.events-section .event-card-meta { border-color: #d8d1da !important; }
+.events-section .event-action {
+  background: #527a68 !important;
+  border: 1px solid #527a68 !important;
+  color: #fff !important;
+  border-radius: 3px !important;
+}
+.events-section .event-action:hover,
+.events-section .event-action:focus-visible {
+  background: #3d624f !important;
+  border-color: #3d624f !important;
+  color: #fff !important;
+}
+/* Keep other content areas bright and readable, with green used sparingly. */
+.pillars article, .project, .people article,
+.press-list > li, .archive-teasers article {
+  background: #fff !important;
+  border: 1px solid #d8d1da !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.pillars article::before, .project::before, .people article::before,
+.archive-teasers article::before {
+  background: linear-gradient(90deg, #5c315e 0%, #80658c 65%, #527a68 100%) !important;
+}
+.pillars article:nth-child(n), .project:nth-child(n),
+.people article:nth-child(n), .archive-teasers article:nth-child(n) {
+  background: #fff !important;
+}
+.logo-ribbon, .logo-strip, .partner-logos {
+  background: #f7f5f8 !important;
+}
+.logo-ribbon *, .logo-strip *, .partner-logos * { color: #5c315e !important; }
+a:focus-visible { outline: 2px solid #527a68 !important; outline-offset: 4px; }
