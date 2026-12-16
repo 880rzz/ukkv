@@ -221,6 +221,15 @@ def emphasis(value, code):
             return safe.replace(escaped,f'<strong>{escaped}</strong>',1)
     return safe
 
+def office_address(code):
+    label={
+     'hu':'Székhely: Bécs · Tervezett kézbesítési cím',
+     'de':'Vereinssitz: Wien · Vorgesehene Zustellanschrift',
+     'en':'Seat: Vienna · Planned correspondence address',
+    }[code]
+    floor={'hu':'1. emelet','de':'1. Stock','en':'first floor'}[code]
+    return f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
+
 def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
@@ -315,7 +324,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -365,7 +374,7 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p></div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 </body></html>'''
     target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)

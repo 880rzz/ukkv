@@ -174,3 +174,5 @@ footer { background: var(--ink); color: var(--paper) }
   .mission-quote { grid-template-columns: auto minmax(0, 1fr); }
   .quote-note { grid-column: 2; border-inline-start: 0; border-top: 1px solid #b9c9b9; padding: .6rem 0 0; }
 }
+.office-address { display: grid; gap: .28rem; margin-top: .9rem; font-size: .82rem; font-style: normal; line-height: 1.55; color: #ede8dd; }
+.office-address strong { font: inherit; font-weight: 670; }
