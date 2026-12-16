@@ -118,16 +118,23 @@ arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBo
 
 press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Cikkek és beszámolók az alapítókról, projektjeikről és közösségi munkájukról. A legújabbak vannak elöl.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Beiträge über das Gründungsteam, seine Projekte und sein Engagement. Die neuesten Beiträge stehen zuerst.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'Articles about the founders, their projects and their community work. The newest articles are listed first.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
 references_ui={
- 'hu': {'jump':'Fotós és videós referenciák','tag':'05 / Közösségi dokumentáció','title':'Közösségek képekben','intro':'A fotó és a videó segít megőrizni a magyar közösségek eseményeit és láthatóvá tenni a munkájukat. Ezekben a cikkekben a fénykép vagy a videó a hozzájárulás – maga az írás másról szól. A példák az alapítók és a VIPACH korábbi munkáiból valók.',
- 'gallery':'Magyar közösségek és események – Flickr-albumok','gallery_note':'A VIPACH × BANHALMI Photography nyilvános albumjai több magyar közösség, szervezet és rendezvény dokumentációját gyűjtik össze.',
+ 'hu': {'jump':'Fotós és videós referenciák','tag':'05 / Közösségi dokumentáció','title':'Közösségek képekben','intro':'A fotó és a videó segít megőrizni a magyar közösségek eseményeit és láthatóvá tenni a munkájukat. A sajtóreferenciákban a képi dokumentáció a hozzájárulás – maga az írás másról szól.',
+ 'gallery':'VIPACH × BANHALMI Photography a Flickrön','gallery_note':'A nyilvános fotóarchívumban a bécsi magyar közösségi eseményektől, táncházaktól és iskolai jubileumoktól a koncerteken, kiállításokon és megemlékezéseken át a nemzetközi, diplomáciai, üzleti és sportrendezvényekig többféle album található.',
+ 'gallery_context':'Az archívum a VIPACH és a BANHALMI Photography munkáit is bemutatja. Az albumok különböző szervezők eseményeit dokumentálják; nem mind UKKV-programok.',
+ 'examples':('A bécsi Magyar Iskolaegyesület centenáriuma','Bécsi Magyar Táncháztalálkozó','SPONTÁN fotókiállítás','AmCham üzleti reggeli'),
  'more':'A sajtóban közölt fotók és videók'},
- 'de': {'jump':'Foto- und Videoreferenzen','tag':'05 / Dokumentation für Gemeinschaften','title':'Gemeinschaften in Bildern','intro':'Fotos und Videos halten Veranstaltungen fest und machen die Arbeit ungarischer Gemeinschaften sichtbar. Bei diesen Beiträgen besteht die Mitwirkung aus Fotos oder Videos; die Texte haben ein anderes Thema. Die Beispiele stammen aus der bisherigen Arbeit der Gründungsmitglieder und von VIPACH.',
- 'gallery':'Ungarische Gemeinschaften und Veranstaltungen – Flickr-Alben','gallery_note':'Die öffentlichen Alben von VIPACH × BANHALMI Photography dokumentieren die Arbeit verschiedener ungarischer Gemeinschaften und Vereine sowie ihre Veranstaltungen.',
+ 'de': {'jump':'Foto- und Videoreferenzen','tag':'05 / Dokumentation für Gemeinschaften','title':'Gemeinschaften in Bildern','intro':'Fotos und Videos halten Veranstaltungen fest und machen die Arbeit ungarischer Gemeinschaften sichtbar. Bei den Medienreferenzen besteht die Mitwirkung aus Fotos oder Videos; die Texte haben ein anderes Thema.',
+ 'gallery':'VIPACH × BANHALMI Photography auf Flickr','gallery_note':'Das öffentliche Fotoarchiv reicht von Veranstaltungen der ungarischen Gemeinschaft in Wien, Tanzhäusern und Schuljubiläen über Konzerte, Ausstellungen und Gedenkveranstaltungen bis zu internationalen, diplomatischen, Wirtschafts- und Sportveranstaltungen.',
+ 'gallery_context':'Das Archiv zeigt auch Arbeiten von VIPACH und BANHALMI Photography. Die Alben dokumentieren Veranstaltungen verschiedener Veranstalter; nicht alle sind Programme des UKKV.',
+ 'examples':('100 Jahre Ungarischer Schulverein in Wien','Ungarisches Tanzhaustreffen in Wien','Fotoausstellung SPONTÁN','AmCham Business Breakfast'),
  'more':'In Medien veröffentlichte Fotos und Videos'},
- 'en': {'jump':'Photography and video references','tag':'05 / Community documentation','title':'Communities in pictures','intro':'Photography and video help record Hungarian community events and make their work visible. In the articles listed here, the contribution is a photograph or video; the story itself is about something else. These examples come from earlier work by the founders and VIPACH.',
- 'gallery':'Hungarian communities and events – Flickr albums','gallery_note':'The public VIPACH × BANHALMI Photography albums document a range of Hungarian communities, organisations and events.',
+ 'en': {'jump':'Photography and video references','tag':'05 / Community documentation','title':'Communities in pictures','intro':'Photography and video help record Hungarian community events and make their work visible. In the media references below, the contribution is a photograph or video; the story itself is about something else.',
+ 'gallery':'VIPACH × BANHALMI Photography on Flickr','gallery_note':'The public photo archive ranges from Hungarian community events, folk dance gatherings and school anniversaries in Vienna to concerts, exhibitions, commemorations, and international, diplomatic, business and sports events.',
+ 'gallery_context':'The archive includes work by VIPACH and BANHALMI Photography. The albums document events organised by different groups, not all of them UKKV programmes.',
+ 'examples':('Vienna Hungarian School Association centenary','Vienna Hungarian Dance House Festival','SPONTÁN photography exhibition','AmCham Business Breakfast'),
  'more':'Photography and video featured in the media'},
 }
+flickr_examples=('72177720336845983','72177720336826772','72177720336906215','72177720337275719')
 archive_paths={'hu':'sajto/','de':'de-at/presse/','en':'en/press/'}
 archive_ui={
  'hu': ('Sajtóarchívum','Megnyitom a sajtóarchívumot','Megnézem a fotós referenciákat','Vissza a főoldalra','cikk és beszámoló','fotós és videós referencia'),
@@ -146,10 +153,16 @@ project_images={
 }
 concept_caption={'hu':'AI-látványterv, nem megvalósult helyszín.','de':'KI-Visualisierung, kein bestehender Ausstellungsort.','en':'AI concept rendering, not an actual venue.'}
 
+project_dimensions={
+    'mamut':(960,581), 'vipach-hero':(960,536), 'becsi-hu':(960,540),
+    'becsi-de':(960,540), 'dor':(960,504), 'besmart':(960,540), 'business':(960,504),
+    'awb-hu':(1200,630), 'awb-de':(1200,630), 'awb-en':(1200,630),
+}
+
 def project_preview(prefix, key, *, note=''):
-    cls='project-media project-media--mark' if key=='vipach' else 'project-media'
+    width,height=project_dimensions[key]
     caption=f'<figcaption class="sr-only">{E(note)}</figcaption>' if note else ''
-    return f'<figure class="{cls}"><img src="{prefix}assets/projects/{E(key)}.webp" width="{960 if key=='vipach-hero' else 1200}" height="{536 if key=='vipach-hero' else 630}" alt="" loading="lazy" decoding="async">{caption}</figure>'
+    return f'<figure class="project-media"><img src="{prefix}assets/projects/{E(key)}.webp" width="{width}" height="{height}" alt="" loading="lazy" decoding="async">{caption}</figure>'
 vipach_note={
  'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
 }
@@ -278,6 +291,7 @@ def make_archive(code):
     canonical = origin+archive
     d= countries[code]
     pr,refs,ar=press_ui[code],references_ui[code],archive_ui[code]
+    example_links=''.join(f'<li><a class="source" href="https://www.flickr.com/photos/vipach/albums/{album}/">{E(label)}{arrow}</a></li>' for album,label in zip(flickr_examples,refs['examples']))
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+archive_paths[k])}">\n' for k,(_, other, _) in langs.items())
     switch = ''.join(f'<a lang="{other}" hreflang="{other}" href="{prefix}{archive_paths[k]}"'+(' aria-current="page"' if k==code else '')+f'>{E(label)}</a>' for k,(_,other,label) in langs.items())
     html=f'''<!doctype html>
@@ -308,7 +322,7 @@ def make_archive(code):
 <section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
 <p class="eyebrow">{E(refs['tag'])}</p>
 <div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div>
-<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{E(refs['gallery_note'])}</p></aside>
+<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{E(refs['gallery_note'])}</p><p>{E(refs['gallery_context'])}</p><ul class="gallery-examples">{example_links}</ul></aside>
 <h3 class="documentation-list-title">{E(refs['more'])}</h3>
 <ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
