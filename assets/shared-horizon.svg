@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">
+  <title>Shared horizon</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8f6f0"/><stop offset="1" stop-color="#d8f6f0"/></linearGradient>
+    <linearGradient id="fold" x1=".12" y1=".9" x2=".82" y2=".1" gradientUnits="objectBoundingBox"><stop stop-color="#5c315e"/><stop offset=".62" stop-color="#8f6093"/><stop offset="1" stop-color="#b795b7"/></linearGradient>
+    <linearGradient id="light" x1="0" x2="1" y1="0" y2=".73" gradientUnits="objectBoundingBox"><stop stop-color="#a7ece2"/><stop offset=".58" stop-color="#60dacf"/><stop offset="1" stop-color="#319389"/></linearGradient>
+    <radialGradient id="ink"><stop stop-color="#5c315e" stop-opacity=".07"/><stop offset="1" stop-color="#5c315e" stop-opacity=".26"/></radialGradient>
+    <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".68" fill="#5c315e" opacity=".27"/></pattern>
+    <path id="arc" d="M-145 408C107 287 289 178 468 124 677 60 881 107 1080 245"/>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h960v600H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v600H0z"/>
+  <g fill="none" stroke="#5c315e" stroke-width="1" opacity=".25">
+    <use href="#arc"/><use href="#arc" y="12"/><use href="#arc" y="24"/><use href="#arc" y="36"/><use href="#arc" y="48"/><use href="#arc" y="60"/><use href="#arc" y="72"/>
+  </g>
+  <path d="M-90 496C129 491 245 434 334 372 489 265 551 143 728 71 824 32 937 35 1030 86L1030 182C911 112 807 120 707 178 571 256 511 374 379 464 251 553 118 583-90 578Z" fill="url(#light)" opacity=".91"/>
+  <path d="M-84 90C110 30 242 52 351 124 477 207 550 358 674 416 762 456 880 427 1034 347L1044 481C880 555 761 563 656 510 499 431 437 280 319 204 217 138 89 122-84 193Z" fill="url(#fold)" opacity=".86"/>
+  <path d="M512 315C561 271 602 224 682 191 767 156 854 166 993 226" fill="none" stroke="#f8f6f0" stroke-width="1.25" opacity=".88"/>
+  <path d="M-70 288C117 278 151 200 237 105 273 66 302 42 356 16M767 615c67-73 136-101 225-112" fill="none" stroke="#5c315e" stroke-width="1" opacity=".35"/>
+  <ellipse cx="474" cy="303" rx="219" ry="202" fill="none" stroke="#f8f6f0" opacity=".71"/>
+  <circle cx="701" cy="128" r="13" fill="#f8f6f0" opacity=".86"/>
+  <path d="M60 66h32m-16-16v32m800 444h24m-12-12v24" fill="none" stroke="#5c315e" stroke-width="1" opacity=".48"/>
+  <path fill="url(#ink)" d="M0 0h960v600H0z" opacity=".45"/>
+</svg>

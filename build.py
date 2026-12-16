@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape as E
 import json
+import re
 from hashlib import sha256
 from urllib.parse import urlsplit
 
@@ -175,17 +176,18 @@ def brand_metadata(code, canonical, title, description, archive=False):
 
 def expanded_profile(code):
     p = profiles[code]
-    intro = ''.join(f'<p>{E(paragraph)}</p>' for paragraph in p['intro'])
-    work = ''.join(f'<div class="profile-chapter"><h3>{E(title)}</h3><p>{E(body)}</p></div>' for title,body in p['work'])
-    audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{E(body)}</dd></div>' for title,body in p['audiences'])
+    intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
+    work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
+                   for icon,(title,body) in zip(('stage','compass','people','frame','spark'), p['work'], strict=True))
+    audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{emphasis(body, code, profile=True)}</dd></div>' for title,body in p['audiences'])
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
 <header class="profile-opening">
-<h3 id="profile-heading">{E(p['heading'])}</h3>
+<h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
 <div class="profile-copy">{intro}</div>
 </header>
 <div class="profile-work">{work}</div>
 <div class="profile-participation">
-<h3>{E(p['join'])}</h3>
+<h3>{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
 </div>
 <p class="profile-status">{E(p['status'])}</p>
@@ -319,13 +321,26 @@ important={
  'de': ('autochthone ungarische Volksgruppe','ungarische Diaspora','Wiener Kunstschaffende','gestalten, lernen und einander begegnen','keine Voraussetzung','nach Ort','gemeinsamen Theaterspiel','konkreten Aufgaben','ein neues Publikum','zeitgenössische Fotoausstellungen','Kunstvermittlung','digitale Gemeinschaftsprojekte','Flickr'),
  'en': ('historic Hungarian minority','Hungarian diaspora','artists in Vienna','make art, learn and meet','do not have to speak Hungarian','search by location','part of making theatre','practical tasks','new audiences','contemporary photography','arts education','digital community work','Flickr'),
 }
+profile_terms={'hu': ('magyarul játszhat színházat', 'ausztriai őshonos magyar közösség', 'burgenlandi magyarok', 'a részvételhez nem feltétel', 'ének, a tánc, a színház, a fotográfia és a grafika', 'nyilvános, forrásalapú DÖR-térképen', 'önálló kulturális célokat', 'tervezett kiállítássorozat és digitális galéria', 'Előre tisztázzuk, ki felel a programért', 'célcsoportot, felelőst és költségvetést', 'célhoz kötött támogatás', 'egyszeri önkéntes feladatot', 'musicaléneklést', 'maMUT-ot', 'a VIPACH alapítójaként', 'kortárs fotográfiai kiállításoknak', '1999 óta foglalkozik fotográfiával', 'pénzügyi nyilvántartás és a beszámolás', 'önálló projektek és a következő lépések', 'fotóval vagy videóval'), 'de': ('auf Ungarisch Theater spielen', 'autochthone ungarische Volksgruppe', 'burgenländischen Ungarinnen und Ungarn', 'keine Voraussetzung für die Teilnahme', 'Gesang, Tanz, Theater, Fotografie und Grafik', 'öffentliche, quellenbasierte Diaspora-Karte DÖR', 'eigenständigen Kulturzweck', 'Wiener Ausstellungsreihe und digitale Galerie geplant', 'Zuständigkeit, Sprache, Kosten, Teilnahmebedingungen und Bildrechte', 'Zielgruppe, Zuständigkeit und Budget', 'zweckgebundene Unterstützung', 'klar umrissene freiwillige Aufgabe', 'Musicalgesang und Rollengestaltung', 'maMUT', 'arbeitet seit 1999 mit Fotografie', 'Fotoausstellungen', 'Finanzaufzeichnungen', 'eigenständigen Projekte', 'Fotos oder Videos'), 'en': ('do theatre in Hungarian', 'Austria’s historic Hungarian minority', 'Hungarian communities in Burgenland', 'not a condition of participation', 'Singing, dance, theatre, photography and graphic design', 'public, source-based map', 'its own cultural aims', 'proposed exhibition series and digital gallery', 'who is responsible', 'purpose, audience, lead and budget', 'support earmarked for a specific purpose', 'one-off volunteer task', 'musical theatre singing and role development', 'founded maMUT', 'has worked in photography since 1999', 'contemporary photography exhibitions', 'financial records and reporting', 'projects and what comes next', 'photography or video')}
 mission_quote={
  'hu': ('A részvételhez nem kell magyarul beszélni.', 'Az UKKV küldetése', 'Magyar gyökerekből indulunk. A közös munka nyitott mindenkinek.'),
  'de': ('Ungarischkenntnisse sind keine Voraussetzung für die Teilnahme.', 'Unser Anliegen bei UKKV', 'Wir gehen von ungarischen Wurzeln aus. Gemeinsames Gestalten steht allen offen.'),
  'en': ('You do not have to speak Hungarian to take part.', 'The UKKV mission', 'Our roots are Hungarian. Everyone is welcome to take part.'),
 }
 
-def emphasis(value, code):
+def section_label(title, icon):
+    symbol = motif(icon, 'section-icon') if icon in motifs else f'<svg class="section-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[icon]}</svg>'
+    return f'{symbol}<span>{E(title)}</span>'
+
+def emphasis(value, code, *, profile=False):
+    if profile:
+        phrases = sorted(set(profile_terms[code] + important[code]), key=lambda term:(-len(term), term))
+        match = re.compile("|".join(re.escape(term) for term in phrases), re.IGNORECASE)
+        parts, end = [], 0
+        for hit in list(match.finditer(value))[:2]:
+            parts.extend((E(value[end:hit.start()]), f"<strong>{E(hit[0])}</strong>"))
+            end = hit.end()
+        return "".join(parts) + E(value[end:])
     safe=E(value)
     for phrase in important[code]:
         escaped=E(phrase)
@@ -443,25 +458,25 @@ def make(code):
 <img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
-<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div></div>
+<div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
 <div class="pillars">{pillars}</div>
 <figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
 </div></section>
 <section class="section section-projects" id="projects"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
-<div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div></div>
+<div class="split"><h2>{section_label(d['projects_title'], 'frame')}</h2><p>{emphasis(d['projects_intro'], code, profile=True)}</p></div></div>
 <div class="projects">{''.join(projects)}</div>
 <aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></div></aside>
 </div></section>
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
-<div class="split"><h2>{E(d['team_title'])}</h2><p>{emphasis(d['team_text'],code)}</p></div></div>
+<div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
-<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p><p>{emphasis(d['anna_more'], code, profile=True)}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p><p>{emphasis(d['norbi_more'], code, profile=True)}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
-<div class="split"><h2 id="press-heading">{E(ar[0])}</h2><p>{E(press_ui[code][3])}</p></div></div>
+<div class="split"><h2 id="press-heading">{section_label(ar[0], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
 <div class="archive-teasers">
 <article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
@@ -521,7 +536,7 @@ def make_archive(code):
 </div></section>
 <section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(refs['tag'])}</p>
-<div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div></div>
+<div class="split"><h2 id="documentation-heading">{section_label(refs['title'], 'camera')}</h2><p>{emphasis(refs['intro'], code, profile=True)}</p></div></div>
 <aside class="gallery-reference" aria-labelledby="gallery-title">
 <div class="gallery-intro">
 <p class="eyebrow">{motif('camera')}{E(gallery_tag)}</p>
