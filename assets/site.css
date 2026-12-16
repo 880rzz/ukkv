@@ -546,12 +546,6 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .reading-fold summary:hover { border-color: var(--plum); }
 .reading-fold summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 .reading-fold-content { padding-block-start: .72rem; }
-.profile-overview > .reading-fold .reading-fold-content > p {
-  max-width: 67ch;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-block: 0 .45rem;
-}
 .people .reading-fold-content > p { margin-block-start: 0; }
 .people .reading-fold { margin-block-end: .65rem; }
 
@@ -1510,7 +1504,7 @@ main > section:is(.section,.art-categories,#purpose,#people) :is(.section-intro,
 /* One light card treatment, taken from the press archive teaser. */
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel) {
+    .founder-interview,.quick-panel) {
   --ink:var(--editorial-ink);--muted:var(--editorial-copy);--accent:#5c315e;--line:#cbbdce;
   --card-radius:10px;
   --frame-rail:color-mix(in srgb,var(--plum) 63%,#c4a9ca);
@@ -1524,7 +1518,7 @@ main .section#people .people article,
 .quick-panel { --card-position:absolute; }
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel)::before {
+    .founder-interview,.quick-panel)::before {
   content:"";position:absolute;inset:0 auto 0 0;width:3px;
   border-radius:var(--card-radius) 0 0 var(--card-radius);
   background:linear-gradient(180deg,var(--frame-rail),transparent 92%);
@@ -1532,14 +1526,13 @@ main .section#people .people article,
 }
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel)::after {
+    .founder-interview,.quick-panel)::after {
   content:"";position:absolute;inset:0 0 auto auto;width:min(7rem,40%);height:5.2rem;
   aspect-ratio:auto;border:0;border-radius:0 var(--card-radius) 0 0;box-shadow:none;
   background:url("paper-contours.svg") right top / 190% auto no-repeat;opacity:.75;
   pointer-events:none;
 }
 .profile-opening,.business { padding:var(--space-card); }
-.profile-overview > .reading-fold .reading-fold-content { margin-top:.5rem;padding:var(--space-card); }
 .profile-overview :is(.profile-status,.profile-links .source),.archive-page :is(.press-note,.archive-back,.press-jump),
 .documentation .documentation-list-title { color:var(--editorial-on-dark); }
 .profile-links .source svg,.archive-page :is(.archive-back,.press-jump)>span { color:var(--turquoise); }
@@ -1656,14 +1649,12 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 
 
 /* Mission disclosures: keep the full click target, but use quieter labels. */
-.profile-overview > .reading-fold > summary,
 .pillars > .pillar-fold > summary {
   position:relative;z-index:1;min-height:44px;
   background:var(--editorial-menu);color:var(--editorial-on-dark);
   border:1px solid rgb(var(--turquoise-rgb) / .48);border-radius:10px;
   padding:.55rem .78rem;
 }
-.profile-overview > .reading-fold > summary { font-size:.8rem; }
 .pillars > .pillar-fold { border:0; }
 .pillars > .pillar-fold > summary {
   grid-template-columns:1.55rem minmax(0,1fr) 1rem;gap:.62rem;
@@ -1672,12 +1663,9 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
   color:inherit;font-size:clamp(.97rem,.91rem + .24vw,1.14rem);line-height:1.32;
 }
 .pillars > .pillar-fold > summary .pillar-number { color:var(--editorial-soft);font-size:.68rem; }
-.pillars > .pillar-fold > summary .pillar-toggle,
-.profile-overview > .reading-fold > summary svg { color:var(--turquoise); }
+.pillars > .pillar-fold > summary .pillar-toggle { color:var(--turquoise); }
 .pillars > .pillar-fold > summary .pillar-toggle { font-size:1.12rem; }
-.profile-overview > .reading-fold > summary:is(:hover,:focus-visible),
 .pillars > .pillar-fold > summary:is(:hover,:focus-visible) { border-color:var(--turquoise); }
-.profile-overview > .reading-fold > summary:focus-visible,
 .pillars > .pillar-fold > summary:focus-visible { outline:2px solid var(--turquoise);outline-offset:2px; }
 .pillars > .pillar-fold > .pillar-detail { padding: .8rem 1rem 1rem 2.95rem; }
 
@@ -1697,25 +1685,29 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
   line-height:1.66;
 }
 
-/* Ghost buttons on the introductory and founder surfaces only. */
-.hero .hero-button,
-.profile-overview > .reading-fold > summary,
-.profile-overview .profile-links a,
-.people :is(.reading-fold > summary,.references > a) {
+/* Outlined actions on both paper and purple surfaces. */
+:is(.hero .hero-button,.profile-opening .reading-fold > summary,.profile-links a,
+    .people :is(.reading-fold > summary,.references > a),.next-event .event-registration,
+    .next-event .reading-fold > summary) {
   background:transparent;border:1px solid var(--intro-button-line,var(--turquoise));
   color:inherit;border-radius:10px;
 }
-.hero .hero-button { color:var(--editorial-on-dark); }
-.profile-overview > .reading-fold > summary,
-.profile-overview .profile-links a { color:var(--editorial-on-dark); }
-.people article { --intro-button-line:#168375; }
-.profile-overview .profile-links,
-.people .references { gap:.45rem .72rem; }
-.profile-overview .profile-links a,
-.people .references > a { padding:.28rem .68rem; }
-.people .reading-fold > summary svg { color:var(--intro-button-line); }
-.hero .hero-button:is(:hover,:focus-visible),
-.profile-overview :is(.reading-fold > summary,.profile-links a):is(:hover,:focus-visible),
-.people :is(.reading-fold > summary,.references > a):is(:hover,:focus-visible) {
-  background:rgb(var(--turquoise-rgb) / .1);border-color:var(--intro-button-line,var(--turquoise));color:inherit;
+:is(.profile-opening,.people article,.next-event) { --intro-button-line:#168375; }
+.hero .hero-button,.profile-overview .profile-links a { color:var(--editorial-on-dark); }
+.profile-overview .profile-links,.people .references { gap:.45rem .72rem; }
+.profile-overview .profile-links a,.people .references > a { padding:.28rem .68rem; }
+:is(.profile-opening,.people,.next-event) .reading-fold > summary svg { color:var(--intro-button-line); }
+:is(.hero .hero-button,.profile-opening .reading-fold > summary,.profile-links a,
+    .people :is(.reading-fold > summary,.references > a),.next-event .event-registration,
+    .next-event .reading-fold > summary):is(:hover,:focus-visible) {
+  background:rgb(var(--turquoise-rgb) / .1);border-color:var(--intro-button-line,var(--turquoise));
 }
+.profile-opening .reading-fold { margin-block-start:1rem; }
+.profile-opening .reading-fold > summary {
+  width:fit-content;max-width:100%;gap:.55rem;padding:.38rem .72rem;
+}
+.profile-opening .reading-fold > summary:focus-visible { outline-color:var(--intro-button-line); }
+.profile-opening .reading-fold-content { margin-top:.75rem;padding-top:0;border-top:1px solid var(--line); }
+.profile-opening .profile-chapter { grid-template-columns:minmax(0,1fr);gap:.4rem; }
+.profile-opening .profile-chapter:last-child { border-bottom:0;padding-bottom:0; }
+.profile-opening .profile-chapter h3 { font-size:clamp(1.02rem,.98rem + .19vw,1.15rem); }
