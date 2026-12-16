@@ -347,8 +347,13 @@ def founder_bio(code, text):
     labels = {'hu': 'Teljes életrajz', 'de': 'Vollständige Biografie', 'en': 'Full biography'}
     content = f'<p>{emphasis(text, code, profile=True)}</p>'
     return f'<p class="founder-lead">{emphasis(first, code, profile=True)}</p>{reading_fold(labels[code], content)}'
-def expanded_profile(code):
+def expanded_profile(code, prefix):
     p = profiles[code]
+    photo_alt = {
+        'hu': 'Két résztvevő egy bécsi gálaesten, ünnepi öltözékben.',
+        'de': 'Zwei Gäste in festlicher Kleidung bei einem Wiener Galaabend.',
+        'en': 'Two guests in formal dress at a gala in Vienna.',
+    }[code]
     intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
     work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
                    for icon,(title,body) in zip(('stage','compass','people','frame','spark'), p['work'], strict=True))
@@ -357,6 +362,12 @@ def expanded_profile(code):
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
 <header class="profile-opening">
 <h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
+<figure class="profile-bridge-photo">
+<img src="{prefix}assets/kulturalis-hid-becs-480.webp"
+ srcset="{prefix}assets/kulturalis-hid-becs-480.webp 480w, {prefix}assets/kulturalis-hid-becs-880.webp 880w"
+ sizes="(max-width: 440px) calc(100vw - 3.75rem), (max-width: 680px) 25rem, 21rem"
+ width="480" height="640" alt="{E(photo_alt)}" loading="lazy" decoding="async">
+</figure>
 <div class="profile-copy">{intro}
 {reading_fold(reading_labels[code][0], detail)}
 </div>
@@ -709,7 +720,7 @@ def make(code):
 <div class="events-calendar">{upcoming_event(code,prefix)}</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
-{expanded_profile(code)}
+{expanded_profile(code,prefix)}
 <div class="pillars">{pillars}</div>
 <figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
 </div></section>
