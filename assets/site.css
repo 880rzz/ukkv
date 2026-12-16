@@ -1374,3 +1374,101 @@ footer { background:#402244; color:var(--paper); border-top:1px solid var(--turq
 @keyframes logo-flow-right { from { transform:translateX(-50%); } to { transform:translateX(0); } }
 .logo-marquee:hover .logo-marquee-track { animation-play-state:paused; }
 @media (prefers-reduced-motion:reduce) { .logo-marquee-track { animation:none; } .logo-marquee-set[aria-hidden="true"] { display:none; } }
+
+/* Compact headings let words wrap only at their natural boundaries. */
+h2,
+.section-intro .split h2,
+.art-categories-heading h2,
+.events-intro h2 {
+  max-inline-size: none;
+  font-size: clamp(1.3rem, 1.16rem + .7vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.art-category .art-category-title {
+  max-width: none;
+  margin-top: clamp(1.1rem, 2.4vw, 2rem);
+  font-size: clamp(1.27rem, 1.05rem + 1vw, 1.95rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.art-category { min-height: 0; }
+.art-category-top { flex-wrap: wrap; row-gap: .4rem; }
+.art-category-kicker { text-align: start; }
+@media (max-width: 860px) {
+  /* Wrap the row of links, not the words inside the labels. */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(.35rem, 1.2vw, .7rem);
+  }
+  .site-nav a {
+    flex-direction: row;
+    min-height: 44px;
+    padding-inline: .33rem;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+  html { scroll-padding-top: calc(10.2rem + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 380px) {
+  html { scroll-padding-top: calc(12.5rem + env(safe-area-inset-top, 0px)); }
+}
+
+/* Shared card frame: the same shape, with accents keyed to the existing surface.
+   The decoration stays inside the card without clipping links or focus outlines. */
+:is(.art-category, .event-card, .project, .people article, .press-list > li,
+    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation) {
+  --frame-rail: color-mix(in srgb, var(--plum) 63%, #c4a9ca);
+  --frame-ring: rgb(92 49 94 / .16);
+  --frame-halo: rgb(92 49 94 / .045);
+  position: relative;
+  min-inline-size: 0;
+  border-radius: 10px;
+}
+:is(.event-card, .art-category--1, .art-category--2, .art-category--3) {
+  --frame-rail: color-mix(in srgb, var(--turquoise) 70%, #52796f);
+  --frame-ring: rgb(63 104 94 / .16);
+  --frame-halo: rgb(63 104 94 / .045);
+}
+.profile-participation {
+  --frame-rail: var(--line-on-turquoise);
+  padding-inline-start: max(var(--space-card), 1.05rem);
+}
+:is(.art-category, .event-card, .project, .people article, .press-list > li,
+    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 10px 0 0 10px;
+  background: linear-gradient(180deg, var(--frame-rail), transparent 92%);
+  pointer-events: none;
+}
+:is(.art-category, .event-card, .project, .people article, .press-list > li,
+    .archive-teasers article, .gallery-reference, .mission-quote, .profile-participation)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(7rem, 40%);
+  height: 5.2rem;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0 10px 0 0;
+  box-shadow: none;
+  background: radial-gradient(circle at 100% -15%, transparent 51px,
+    var(--frame-ring) 52px, var(--frame-halo) 53px 61px, transparent 62px 68px,
+    var(--frame-halo) 69px 72px, transparent 73px);
+  pointer-events: none;
+}
