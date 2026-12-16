@@ -276,15 +276,15 @@ def brand_metadata(code, canonical, title, description, archive=False):
         'name': 'UKKV Wien', 'inLanguage': [l for _,l,_ in langs.values()], 'about': {'@id': identity}}
     data = json.dumps({'@context': 'https://schema.org', '@graph': [organization, website, page]},
                       ensure_ascii=False).replace('<', '\\u003c')
-    og = origin + 'assets/ukkv-social.jpg'
+    og = origin + 'assets/ukkv-social-16x9.jpg'
     others = "".join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k != code)
     return f'''<meta property="og:type" content="website">
 <meta property="og:site_name" content="UKKV Wien">
 <meta property="og:title" content="{href(title)}"><meta property="og:description" content="{href(description)}">
 <meta property="og:url" content="{href(canonical)}"><meta property="og:locale" content="{locales[code]}">
-{others}<meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+{others}<meta property="og:image" content="{og}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{href(name)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{href(name)}">
 <script type="application/ld+json">{data}</script>'''
 
 reading_labels = {
@@ -347,9 +347,10 @@ def expanded_profile(code):
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
 <header class="profile-opening">
 <h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
-<div class="profile-copy">{intro}</div>
-</header>
+<div class="profile-copy">{intro}
 {reading_fold(reading_labels[code][0], detail)}
+</div>
+</header>
 <div class="profile-participation">
 <h3>{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
@@ -610,7 +611,9 @@ def make(code):
 <link rel="canonical" href="{href(canonical)}">
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 {brand_metadata(code, canonical, profiles[code]["title"], profiles[code]["description"])}
-<link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/ukkv-favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="{prefix}assets/ukkv-favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
@@ -697,7 +700,9 @@ def make_archive(code):
 <link rel="canonical" href="{href(canonical)}">
 {alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+archive_paths["hu"])}">
 {brand_metadata(code, canonical, ar[0] + " | UKKV Wien", pr[3], archive=True)}
-<link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/ukkv-favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="{prefix}assets/ukkv-favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>

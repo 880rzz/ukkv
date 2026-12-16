@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="name">
+<title id="name">Ungarischer Kunst und Kultur Verein • Wien (UKKV)</title>
+<defs><linearGradient id="plum" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4e3559"/><stop offset=".57" stop-color="#654e70"/><stop offset="1" stop-color="#594063"/></linearGradient><radialGradient id="light" cx=".68" cy=".22" r=".7"><stop stop-color="#aa93b4" stop-opacity=".2"/><stop offset="1" stop-color="#aa93b4" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="url(#plum)"/>
+<rect width="1600" height="900" fill="url(#light)"/>
+<g fill="none" stroke="#eadff0" stroke-opacity=".053" stroke-width="3"><circle cx="1590" cy="-48" r="40"/><circle cx="1590" cy="-48" r="121"/><circle cx="1590" cy="-48" r="202"/><circle cx="1590" cy="-48" r="283"/><circle cx="1590" cy="-48" r="364"/><circle cx="1590" cy="-48" r="445"/><circle cx="1590" cy="-48" r="526"/><circle cx="1590" cy="-48" r="607"/><circle cx="1590" cy="-48" r="688"/><circle cx="1590" cy="-48" r="769"/><circle cx="1590" cy="-48" r="850"/><circle cx="1590" cy="-48" r="931"/><circle cx="1590" cy="-48" r="1012"/><circle cx="1590" cy="-48" r="1093"/><circle cx="1590" cy="-48" r="1174"/><circle cx="1590" cy="-48" r="1255"/><circle cx="1590" cy="-48" r="1336"/><circle cx="1590" cy="-48" r="1417"/><circle cx="1590" cy="-48" r="1498"/><circle cx="1590" cy="-48" r="1579"/><circle cx="1590" cy="-48" r="1660"/><circle cx="1590" cy="-48" r="1741"/><circle cx="1590" cy="-48" r="1822"/></g>
+<svg x="403" y="216" width="794" height="486" viewBox="0 0 1520 930"><g transform="translate(-269 -560)" fill="none" stroke="#fff" stroke-width="17.5" stroke-linecap="butt" stroke-linejoin="miter">
+  <path d="M739 1062 V636 H882 V1062 C882 1139 945 1201 1024 1201 V636 C945 636 882 699 882 777"/>
+  <path d="M739 1062 C739 1139 803 1201 881 1201 C959 1201 1024 1139 1024 1062"/>
+  <circle cx="882" cy="918" r="143"/>
+  <circle cx="1024" cy="918" r="143"/>
+  <path d="M1172 775 C1248 778 1309 841 1309 918 C1309 995 1248 1058 1172 1061"/>
+  <path d="M1024 777 L1165 636 H1307 L1024 918 L1307 1201 H1165 L1024 1060"/>
+</g>
+<g fill="#fff" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, system-ui, sans-serif" font-weight="600">
+  <text x="760" y="753" font-size="54" letter-spacing="3.2" textLength="1400" lengthAdjust="spacingAndGlyphs">UNGARISCHER KUNST UND KULTUR VEREIN</text>
+  <text x="760" y="829" font-size="48" letter-spacing="7">UKKV • WIEN</text>
+</g></svg>
+</svg>
