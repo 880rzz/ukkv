@@ -99,3 +99,14 @@ footer { background: var(--ink); color: var(--paper) }
   .languages a { font-size: .74rem }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.project-year { display: block; margin-top: .48rem; color: var(--accent); font-size: .73rem; font-weight: 720; line-height: 1.4; letter-spacing: .025em }
+.people article .portrait { width: clamp(7.5rem, 18vw, 11rem); height: auto; margin-block: .4rem .8rem; border-radius: 50%; }
+.press-section { background: #f4f1eb; border-top: 1px solid var(--line) }
+.press-note { color: var(--muted); font-size: .86rem; margin-bottom: 1rem }
+.press-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2.1rem); }
+.press-list li { min-width: 0; padding: 1.05rem 1.15rem .65rem; background: var(--paper); border-top: 1px solid var(--ink) }
+.press-meta { display: flex; flex-wrap: wrap; column-gap: .85rem; row-gap: .1rem; color: var(--accent); font-size: .73rem; font-weight: 710; margin-bottom: .48rem }
+.press-list h3 { font-size: clamp(1.25rem, 2.2vw, 1.78rem); }
+.press-names { color: var(--muted); margin-top: .4rem; font-size: .83rem; font-weight: 640 }
+.press-summary { max-width: 58ch; margin-top: .32rem; color: var(--muted); font-size: .934rem }
+@media (max-width: 640px) { .press-list { grid-template-columns: 1fr } }

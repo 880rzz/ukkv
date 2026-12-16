@@ -116,13 +116,46 @@ def href(value):
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
+press_ui={
+ 'hu': ('Sajtó', '04 / Sajtóarchívum','Sajtómegjelenések','A Rólunk.at, a Bécsi Napló és az ORF Magyarok ellenőrzött cikkei, amelyekben legalább az egyik alapító neve szerepel. A fotójóváírásokat külön jelöljük. A lista a legfrissebbtől a legrégebbi felé halad.', 'Fotójóváírás', 'Eredeti cikk', 'Az eredeti címeket a megjelenés nyelvén közöljük.'),
+ 'de': ('Presse', '04 / Pressearchiv','In den Medien','Geprüfte Beiträge von Rólunk.at, Bécsi Napló und ORF Magyarok, in denen mindestens ein Mitglied des Gründungsteams namentlich vorkommt. Reine Bildnachweise sind gesondert gekennzeichnet. Die neuesten Beiträge stehen zuerst.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'),
+ 'en': ('Press', '04 / Press archive','In the press','Verified articles from Rólunk.at, Bécsi Napló and ORF Magyarok that name at least one of the founders. Photo-credit-only entries are marked separately. The newest articles are listed first.', 'Photo credit', 'Original article', 'Headlines are shown in the language in which they were published.'),
+}
+years={
+ 'hu': ('Alapítva: 2024', 'Fotóklubként indult: 2024', 'Alapítva: 2023', 'Nyilvános fejlesztés: 2026', 'A program indulása: 2026', 'Tervezett projekt · még nem indult'),
+ 'de': ('Gegründet 2024', 'Als Fotoklub gestartet: 2024', 'Gegründet 2023', 'Öffentliche Entwicklung seit 2026', 'Programmstart 2026', 'In Planung · noch nicht gestartet'),
+ 'en': ('Founded in 2024', 'Started as a photo club in 2024', 'Founded in 2023', 'Public development began in 2026', 'Programme launched in 2026', 'Planned · not yet launched'),
+}
+vipach_note={
+ 'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
+}
+sources={'rolunk':'Rólunk.at','naplo':'Bécsi Napló','orf':'ORF Magyarok'}
+people_names={'hu':{'anna':'Hierholcz Anna','norbert':'Bánhalmi Norbert'},'de':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'},'en':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'}}
+press=json.loads((root/'press.json').read_text(encoding='utf-8'))
+
+def press_cards(code):
+    out=[]
+    for row in sorted(press, key=lambda x:(x['date'],x['title']), reverse=True):
+        date=row['date']
+        pretty=row.get('label',{}).get(code)
+        if not pretty:
+            y,m,*days=date.split('-')
+            pretty = (f'{y}. {m}. {days[0]}.' if code=='hu' else f'{days[0]}.{m}.{y}' if code=='de' else f'{int(days[0])} '+('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(m)-1])+f' {y}') if days else date
+        names=' · '.join(people_names[code][x] for x in row['people'])
+        label=f" · {E(press_ui[code][4])}" if row.get('credit') else ''
+        title_lang=E(row.get('lang','hu'))
+        source=E(sources[row['source']])
+        url=href(row['url'])
+        out.append(f'<li><article><p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
+    return ''.join(out)
+
 def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','projects','people']
-    navigation = ''.join(f'<a href="#{key}">{E(label)}</a>' for key,label in zip(navanchors,d['nav']))
+    navanchors = ['purpose','projects','people','press']
+    navigation = ''.join(f'<a href="#{key}">{E(label)}</a>' for key,label in zip(navanchors,d['nav']+[press_ui[code][0]]))
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
@@ -151,7 +184,8 @@ def make(code):
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
         if i==1:
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
-        projects.append(f'<article class="project"><div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)}</h3><p>{E(note)}</p>{link}</article>')
+        if i==1: note += ' '+vipach_note[code]
+        projects.append(f'<article class="project"><div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{E(note)}</p>{link}</article>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -191,9 +225,15 @@ def make(code):
 <section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{E(d['team_title'])}</h2><p>{E(d['team_text'])}</p></div>
 <div class="people">
-<article id="hierholcz-anna"><p class="tag">{E(d['anna_role'])}</p><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert"><p class="tag">{E(d['norbi_role'])}</p><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna"><p class="tag">{E(d['anna_role'])}</p><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert"><p class="tag">{E(d['norbi_role'])}</p><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
+<section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
+<p class="eyebrow">{E(press_ui[code][1])}</p>
+<div class="split"><h2 id="press-heading">{E(press_ui[code][2])}</h2><p>{E(press_ui[code][3])}</p></div>
+<p class="press-note">{E(press_ui[code][6])}</p>
+<ol class="press-list">{press_cards(code)}</ol>
+</div></section>
 </main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
 </body></html>'''
