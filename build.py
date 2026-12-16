@@ -521,10 +521,9 @@ def make(code):
     norbi_source=config.get('vipach_team',{}).get(slug,'https://www.vipach.at/')
     event_labels = {'hu': ('Színház', 'Fotózás', 'Képzőművészet', 'Közösségi programok'), 'de': ('Theater', 'Fotografie', 'Bildende Kunst', 'Gemeinschaft & Begegnung'), 'en': ('Theatre', 'Photography', 'Visual arts', 'Community events')}[code]
     event_keys = ('theatre', 'photo', 'visual', 'community')
-    event_images = {"theatre":"https://konzerthaus.at/media/thumbnails/pixxio/1782367116/Igor_Ripak_DSC_6570.JPG.786x590_q85_crop_upscale.webp","photo":"https://www.torinoggi.it/fileadmin/archivio/torinoggi/2026/03/Liquida_Photofestival_2024_-_ph_Vincenzo_Parlati..jpg","visual":"https://www.belvedere.at/sites/default/files/2024-10/2408_TJ_MC_Belvedere_4088_Lowres.jpg","community":"https://theviifoundation.org/app/uploads/2024/10/smcpost5.png"}
     event_categories = ''.join(
-        f'<article class="event-card event-card--{key}"><img class="event-card-image" src="{{event_images[key]}}" alt="{{E(label)}}" loading="lazy" decoding="async"><div class="event-card-content"><p class="event-type">{E(label)}</p><h3>{E({"hu":"Új eseményünk","de":"Unsere nächste Veranstaltung","en":"Our next event"}[code])}</h3><div class="event-card-meta"><p class="event-meta-item"><span>{E({"hu":"MIKOR","de":"WANN","en":"WHEN"}[code])}</span>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</p><p class="event-meta-item"><span>{E({"hu":"HOL","de":"WO","en":"WHERE"}[code])}</span>{E({"hu":"Helyszín hamarosan","de":"Ort folgt","en":"Venue to be announced"}[code])}</p></div><a class="event-action" href="#events">{E({"hu":"Részletek","de":"Details","en":"Discover"})}<span aria-hidden="true">↗</span></a></div></article>'
-        for key, label in zip(event_keys, event_labels)
+        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><h3>{E(label)}</h3><span class="event-category-arrow" aria-hidden="true">↗</span></div><p class="event-empty">{E({"hu":"Új időpont hamarosan","de":"Neue Termine in Kürze","en":"New dates coming soon"}[code])}</p><div class="event-meta"><span><b>{E({"hu":"DÁTUM","de":"DATUM","en":"DATE"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"IDŐPONT","de":"UHRZEIT","en":"TIME"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"HELYSZÍN","de":"ORT","en":"VENUE"}[code])}</b>{E({"hu":"Egyeztetés alatt","de":"Wird bekannt gegeben","en":"To be announced"}[code])}</span></div></article>'
+        for i, (key, label) in enumerate(zip(event_keys, event_labels), 1)
     )
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
@@ -535,7 +534,7 @@ def make(code):
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 {brand_metadata(code, canonical, profiles[code]["title"], profiles[code]["description"])}
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
-<meta name="theme-color" content="#80658c">
+<meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
@@ -545,34 +544,24 @@ def make(code):
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
-<section class="hero hero--film" aria-label="{E({'hu':'UKKV – művészet és kultúra','de':'UKKV – Kunst und Kultur','en':'UKKV – art and culture'}[code])}">
-<div class="hero-film" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/qQky2lfDrd8?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=qQky2lfDrd8&amp;controls=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0" title="Theatrical stage atmosphere" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<div class="hero-film-shade" aria-hidden="true"></div>
-<div class="shell hero-grid"><div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
+<section class="hero"><div class="shell hero-grid">
+<div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
 <h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
 <p class="intro">{emphasis(d['lead'],code)}</p>
-<a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div></div>
-<a class="hero-film-credit" href="https://www.youtube.com/watch?v=qQky2lfDrd8" target="_blank" rel="noopener noreferrer">Film: Free Dream Vault</a>
-</section>
+<a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
+<figure class="hero-art">
+<svg class="hero-ornament hero-ornament--spark" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11V5h6m10 0h6v6m0 10v6h-6m-10 0H5v-6m6-5h10m-5-5v10"/></svg>
+<svg class="hero-ornament hero-ornament--orbit" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="13" ry="5"/><path d="M10 15a6 6 0 1 1 12 0"/></g><circle cx="23" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
+<img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
+</div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro events-intro"><p class="eyebrow events-eyebrow">{E({'hu':'UKKV / KULTURÁLIS NAPTÁR','de':'UKKV / KULTURKALENDER','en':'UKKV / CULTURAL CALENDAR'}[code])}</p><h2 id="events-heading">{section_label({'hu':'Eseményeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2><p class="events-intro-note">{E({'hu':'Találkozások, képek, történetek — hamarosan újra együtt.','de':'Begegnungen, Bilder, Geschichten — bald wieder gemeinsam.','en':'Encounters, images, stories — together again soon.'}[code])}</p></div>
-<div class="events-category-list">{event_categories}</div>
-</div></section>
-<section class="logo-marquee" aria-label="Logósor"><div class="logo-marquee-viewport"><div class="logo-marquee-track">
-<div class="logo-marquee-set" aria-hidden="true">
-<span class="placeholder-logo"><b class="logo-mark logo-mark--orbit">✳</b><strong>ATELIER</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--frame">◈</b><strong>CULTURA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--leaf">✦</b><strong>NOVA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--circle">◉</b><strong>FORMA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--star">✣</b><strong>ARTS</strong></span>
-</div><div class="logo-marquee-set">
-<span class="placeholder-logo"><b class="logo-mark logo-mark--orbit">✳</b><strong>ATELIER</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--frame">◈</b><strong>CULTURA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--leaf">✦</b><strong>NOVA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--circle">◉</b><strong>FORMA</strong></span>
-<span class="placeholder-logo"><b class="logo-mark logo-mark--star">✣</b><strong>ARTS</strong></span>
-</div></div></div></section>
+<div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
+<h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
+<div class="events-calendar"><div class="events-category-list">
+{event_categories}
+</div>
+</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
