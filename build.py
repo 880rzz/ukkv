@@ -523,7 +523,7 @@ def make(code):
     event_keys = ('theatre', 'photo', 'visual', 'community')
     event_images = {"theatre":"https://konzerthaus.at/media/thumbnails/pixxio/1782367116/Igor_Ripak_DSC_6570.JPG.786x590_q85_crop_upscale.webp","photo":"https://www.torinoggi.it/fileadmin/archivio/torinoggi/2026/03/Liquida_Photofestival_2024_-_ph_Vincenzo_Parlati..jpg","visual":"https://www.belvedere.at/sites/default/files/2024-10/2408_TJ_MC_Belvedere_4088_Lowres.jpg","community":"https://theviifoundation.org/app/uploads/2024/10/smcpost5.png"}
     event_categories = ''.join(
-        f'<article class="event-card event-card--{key}"><img class="event-card-image" src="{{event_images[key]}}" alt="{{E(label)}}" loading="lazy" decoding="async"><p class="event-type">{E(label)}</p><h3>{E({"hu":"Új eseményünk","de":"Unsere nächste Veranstaltung","en":"Our next event"}[code])}</h3><div class="event-card-bottom"><p class="event-date"><span>{E({"hu":"IDŐPONT","de":"TERMIN","en":"DATE & TIME"}[code])}</span>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</p><span class="event-link">{E({"hu":"Részletek hamarosan","de":"Details folgen","en":"Details soon"}[code])}<b aria-hidden="true">↗</b></span></div></article>'
+        f'<article class="event-card event-card--{key}"><img class="event-card-image" src="{{event_images[key]}}" alt="{{E(label)}}" loading="lazy" decoding="async"><div class="event-card-content"><p class="event-type">{E(label)}</p><h3>{E({"hu":"Új eseményünk","de":"Unsere nächste Veranstaltung","en":"Our next event"}[code])}</h3><div class="event-card-meta"><p class="event-meta-item"><span>{E({"hu":"MIKOR","de":"WANN","en":"WHEN"}[code])}</span>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</p><p class="event-meta-item"><span>{E({"hu":"HOL","de":"WO","en":"WHERE"}[code])}</span>{E({"hu":"Helyszín hamarosan","de":"Ort folgt","en":"Venue to be announced"}[code])}</p></div><a class="event-action" href="#events">{E({"hu":"Részletek","de":"Details","en":"Discover"})}<span aria-hidden="true">↗</span></a></div></article>'
         for key, label in zip(event_keys, event_labels)
     )
     html=f'''<!doctype html>
@@ -557,7 +557,7 @@ def make(code):
 </div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro events-intro"><h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
+<div class="section-intro events-intro"><h2 id="events-heading">{section_label({'hu':'Eseményeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2></div>
 <div class="events-category-list">{event_categories}</div>
 </div></section>
 <section class="logo-marquee" aria-label="Logósor"><div class="logo-marquee-viewport"><div class="logo-marquee-track">
