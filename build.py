@@ -519,6 +519,12 @@ def make(code):
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
     norbi_source=config.get('vipach_team',{}).get(slug,'https://www.vipach.at/')
+    event_labels = {'hu': ('Színház', 'Fotózás', 'Képzőművészet', 'Közösségi programok'), 'de': ('Theater', 'Fotografie', 'Bildende Kunst', 'Gemeinschaft & Begegnung'), 'en': ('Theatre', 'Photography', 'Visual arts', 'Community events')}[code]
+    event_keys = ('theatre', 'photo', 'visual', 'community')
+    event_categories = ''.join(
+        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><div><span class="event-category-kicker">UKKV / {E({"hu":"ESEMÉNYKATEGÓRIA","de":"VERANSTALTUNGSKATEGORIE","en":"EVENT CATEGORY"}[code])}</span><h3>{E(label)}</h3></div><span class="event-category-arrow" aria-hidden="true">↗</span></div><div class="event-empty"><span class="event-empty-mark">—</span><div><strong>{E({"hu":"Hamarosan új eseményekkel jelentkezünk","de":"Neue Termine folgen in Kürze","en":"New events coming soon"}[code])}</strong><p>{E({"hu":"Dátum, időpont és helyszín itt jelenik majd meg.","de":"Datum, Uhrzeit und Veranstaltungsort erscheinen hier.","en":"Date, time and venue will be listed here."}[code])}</p></div></div><div class="event-meta"><span><b>{E({"hu":"MIKOR","de":"WANN","en":"WHEN"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"HOL","de":"WO","en":"WHERE"}[code])}</b>{E({"hu":"Helyszín egyeztetés alatt","de":"Veranstaltungsort folgt","en":"Venue to be announced"}[code])}</span></div></article>'
+        for i, (key, label) in enumerate(zip(event_keys, event_labels), 1)
+    )
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -572,7 +578,7 @@ def make(code):
 <div class="events-calendar">
 <div class="events-calendar-top"><span>UKKV / {E({'hu':'PROGRAMOK','de':'PROGRAMM','en':'PROGRAMME'}[code])}</span><span class="events-live"><i></i>{E({'hu':'Folyamatosan frissül','de':'Wird laufend aktualisiert','en':'Updated regularly'}[code])}</span></div>
 <div class="events-category-list">
-{[['theatre',{'hu':'Színház','de':'Theater','en':'Theatre'}[code],'01'],['photo',{'hu':'Fotózás','de':'Fotografie','en':'Photography'}[code],'02'],['visual',{'hu':'Képzőművészet','de':'Bildende Kunst','en':'Visual arts'}[code],'03'],['community',{'hu':'Közösségi programok','de':'Community & Begegnung','en':'Community events'}[code],'04']].map(([key,label,no]) => `<article class="event-category event-category--${key}"><div class="event-category-heading"><span class="event-category-no">${no}</span><div><span class="event-category-kicker">UKKV / ${E({'hu':'ESEMÉNYKATEGÓRIA','de':'VERANSTALTUNGSKATEGORIE','en':'EVENT CATEGORY'}[code])}</span><h3>${E(label)}</h3></div><span class="event-category-arrow" aria-hidden="true">↗</span></div><div class="event-empty"><span class="event-empty-mark">—</span><div><strong>${E({'hu':'Hamarosan új eseményekkel jelentkezünk','de':'Neue Termine folgen in Kürze','en':'New events coming soon'}[code])}</strong><p>${E({'hu':'Dátum, időpont és helyszín itt jelenik majd meg.','de':'Datum, Uhrzeit und Veranstaltungsort erscheinen hier.','en':'Date, time and venue will be listed here.'}[code])}</p></div></div><div class="event-meta"><span><b>${E({'hu':'MIKOR','de':'WANN','en':'WHEN'}[code])}</b>${E({'hu':'Hamarosan','de':'Demnächst','en':'Coming soon'}[code])}</span><span><b>${E({'hu':'HOL','de':'WO','en':'WHERE'}[code])}</b>${E({'hu':'Helyszín egyeztetés alatt','de':'Veranstaltungsort folgt','en':'Venue to be announced'}[code])}</span></div></article>`).join('')}
+{event_categories}
 </div><p class="events-calendar-note">{E({'hu':'A konkrét dátumok és helyszínek a programok meghirdetésekor kerülnek fel.','de':'Konkrete Termine und Orte werden mit der Veröffentlichung der Programme ergänzt.','en':'Confirmed dates and venues will be added as each event is announced.'}[code])}</p>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
