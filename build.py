@@ -105,7 +105,7 @@ countries = {
  'lead':'Wir verbinden die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und Wiens internationales Publikum. Auf der Bühne, in Ausstellungen und im Netz zeigen wir, wo Menschen gemeinsam gestalten, lernen und einander begegnen können.',
  'description':'UKKV verbindet die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und das internationale Kulturleben Wiens.',
  'nav':['Unser Anliegen', 'Projekte', 'Gründungsteam'], 'cta':'Projekte kennenlernen',
- 'about_tag':'01 / Wer wir sind', 'about_title':'Damit Menschen leichter zueinanderfinden.',
+ 'about_tag':'01 / Wer wir sind', 'about_title':'Wer wir sind',
  'about':'Ungarische Gemeinschaften im Burgenland, neu zugezogene Familien und Wiener Kunstschaffende bringen unterschiedliche Erfahrungen mit. UKKV arbeitet daran, daraus gemeinsame Vorhaben zu entwickeln.',
  'pillars':[('Familien wissen nicht, wo sie anfangen sollen.', 'Auf der DÖR-Karte finden sie nach Ort ungarische Gemeinschaften, Bildungsangebote und Veranstaltungen. Das Magazin Bécsi Szelet bietet Orientierung mit Geschichten und Kulturhinweisen aus Wien.'), ('Kinder verstehen Ungarisch, sprechen es aber selten.', 'Bei maMUT gehört die Sprache zum gemeinsamen Theaterspiel. Der Be Smart Kids Club verbindet digitale Fertigkeiten mit konkreten Aufgaben, über die Jugendliche in Diasporavereinen mitwirken können.'), ('Kunstschaffende erreichen schwer ein neues Publikum.', 'VIPACH zeigt mit seinen Ausstellungen, wie Kunstschaffende und Publikum zusammenkommen. Art Without Borders Vienna soll im nächsten Schritt Kunstschaffende und Kulturvertretungen mehrerer Länder einladen.')],
  'projects_tag':'02 / Was uns verbindet', 'projects_title':'Wo Sie mitmachen können',
