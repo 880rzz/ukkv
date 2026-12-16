@@ -1463,7 +1463,7 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   padding:.48rem .7rem;border:1px solid rgb(60 234 216 / .40);border-radius:var(--radius);
   background:var(--editorial-menu);color:#fff;box-shadow:0 12px 26px rgb(64 34 68 / .17);
 }
-.menu-ready .site-nav.is-open { display:grid;grid-template-columns:minmax(0,1fr);gap:0; }
+.menu-ready .site-nav.is-open { display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:0; }
 .menu-ready .site-nav a {
   display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:.65rem;min-height:44px;
   padding:.45rem .68rem;white-space:normal;text-align:start;color:#fff;
@@ -1650,10 +1650,8 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
 @media (max-width:640px) {
   .hero .hero-art { width:min(52vw,13.4rem);margin-block-end:clamp(.8rem,4vw,1.35rem); }
 }
-@media (max-height:520px) {
-  .site-header { z-index:21; }
-  .skip { z-index:22; }
-}
+.site-header { z-index:22; }
+.skip { z-index:23; }
 
 /* Projects are a native disclosure, including when JavaScript is unavailable. */
 .nav-projects { min-width:0; }
