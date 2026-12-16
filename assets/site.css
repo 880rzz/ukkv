@@ -3126,3 +3126,78 @@ a:focus-visible { outline: 3px solid #43bd96 !important; outline-offset: 4px; }
     transition: none !important;
   }
 }
+
+
+/* Brand correction: vivid mint, and restore the dark original-purple header. */
+:root {
+  --uk-mint: #00CFA0;
+  --uk-mint-bright: #00DDAA;
+  --uk-purple: #5C315E;
+  --uk-purple-dark: #452348;
+}
+.site-header {
+  background: #5C315E !important;
+  color: #fff !important;
+}
+.site-header .shell {
+  background: transparent !important;
+  border-bottom: 1px solid rgb(255 255 255 / .28) !important;
+}
+.site-header a,
+.site-header .brand,
+.site-header .brand strong,
+.site-header .brand small,
+.site-header .site-nav a,
+.site-header .languages a {
+  color: #fff !important;
+}
+.site-header .site-nav a:hover,
+.site-header .languages a:hover,
+.site-header .languages a[aria-current="page"] {
+  color: #00DDAA !important;
+}
+.site-header a:focus-visible {
+  outline-color: #00DDAA !important;
+}
+.hero--film .hero-horizon,
+.hero--film .hero-copy .eyebrow,
+.events-section .events-intro .events-eyebrow,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section, .art-categories) .eyebrow,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section, .art-categories) .tag,
+.art-category-number, .art-category-kicker,
+.art-category-icon, .art-category-link, .section-icon,
+.events-section .event-card .event-type,
+.events-section .event-meta-item span {
+  color: #00A879 !important;
+}
+.hero--film .hero-horizon { color: #00DDAA !important; }
+.hero--film .hero-copy .eyebrow,
+.events-section .events-intro .events-eyebrow {
+  color: #8FFFE0 !important;
+}
+.art-category::before, .pillars article::before,
+.project::before, .people article::before,
+.archive-teasers article::before {
+  background: linear-gradient(90deg, #5C315E 0%, #00DDAA 100%) !important;
+}
+.events-section .event-action {
+  background: linear-gradient(180deg, #38F0C1 0%, #00DDAA 52%, #00A879 100%) !important;
+  border-color: #00A879 !important;
+  color: #26332f !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .65),
+              0 4px 0 #007b59,
+              0 7px 14px rgb(0 80 57 / .25) !important;
+}
+.events-section .event-action:hover {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7),
+              0 6px 0 #007b59,
+              0 11px 18px rgb(0 80 57 / .28) !important;
+}
+.events-section .event-action:active {
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .18),
+              0 1px 0 #007b59,
+              0 2px 5px rgb(0 80 57 / .2) !important;
+}
+a:focus-visible { outline-color: #00DDAA !important; }
