@@ -33,24 +33,30 @@ def section_navigation(items, destinations=None):
 
 def art_categories(code):
     labels = {
-      'hu': ('Művészeti területeink', 'Fedezze fel, mivel foglalkozik az UKKV.', 'Művészet és közösség', [
-        ('Színház','maMUT · Bécsi Magyar Musical Társulat','Zenés színházi alkotómunka, próbák és előadások. Ismerje meg a társulatot és a színpadi projektet.','#project-1','Megnézem a projektet'),
-        ('Fotózás','VIPACH · Vienna Photo Art & Creative Hub','Kortárs fotográfia, kiállítások és alkotói találkozások Bécsben.','#project-2','Megnézem a projektet'),
-        ('Képzőművészet','Art Without Borders Vienna','Tervezett kiállítási és digitális galériaprojekt, amely különböző országok művészeit kapcsolná össze.','#project-6','A projekt bemutatása'),
-        ('Közösségi és digitális projektek','Bécsi Szelet · DÖR · Be Smart Kids Club','Magazin, közösségi tájékozódás és digitális készségfejlesztés – a meglévő kezdeményezések bemutatása.','#project-3','További kezdeményezések')]),
-      'de': ('Unsere Kunstbereiche', 'Entdecken Sie die Tätigkeitsfelder von UKKV.', 'Kunst und Gemeinschaft', [
-        ('Theater','maMUT · Ungarisches Musicalensemble Wien','Musiktheater, Proben und Aufführungen. Lernen Sie das Ensemble und seine Bühnenarbeit kennen.','#project-1','Projekt ansehen'),
-        ('Fotografie','VIPACH · Vienna Photo Art & Creative Hub','Zeitgenössische Fotografie, Ausstellungen und Begegnungen mit Kunstschaffenden in Wien.','#project-2','Projekt ansehen'),
-        ('Bildende Kunst','Art Without Borders Vienna','Ein geplantes Ausstellungs- und Digitalgalerieprojekt, das Kunstschaffende aus verschiedenen Ländern zusammenbringen soll.','#project-6','Projektbeschreibung'),
-        ('Gemeinschaft & digitale Projekte','Bécsi Szelet · DÖR · Be Smart Kids Club','Magazin, Orientierung in der Community und digitale Kompetenzen – entdecken Sie die bestehenden Initiativen.','#project-3','Weitere Initiativen')]),
-      'en': ('Our artistic fields', 'Discover the areas of UKKV’s work.', 'Art and community', [
-        ('Theatre','maMUT · Hungarian Musical Theatre Company Vienna','Musical theatre, rehearsals and performances. Discover the company and its stage work.','#project-1','Explore the project'),
-        ('Photography','VIPACH · Vienna Photo Art & Creative Hub','Contemporary photography, exhibitions and encounters between artists and audiences in Vienna.','#project-2','Explore the project'),
-        ('Visual arts','Art Without Borders Vienna','A planned exhibition and digital gallery project connecting artists from different countries.','#project-6','Project overview'),
-        ('Community & digital projects','Bécsi Szelet · DÖR · Be Smart Kids Club','A magazine, community information and digital skills initiatives – discover the existing projects.','#project-3','More initiatives')])
+      'hu': ('Művészeti területeink', 'Négy terület. Közös kulturális horizont.', 'Művészet és közösség', [
+        ('Színház','maMUT · Bécsi Magyar Musical Társulat','Zenés színház, közös alkotás, élő történetek. A maMUT próbáin és előadásain a magyar nyelv a színpad természetes része. Ismerje meg a társulat munkáját.','#project-1','További információ'),
+        ('Fotózás','VIPACH · Vienna Photo Art & Creative Hub','Kortárs fotográfia Bécsben. Kiállítások, képek és találkozások alkotók és közönség között.','#project-2','További információ'),
+        ('Képzőművészet','Art Without Borders Vienna','Nemzetközi művészeket összekapcsoló, tervezett kiállítási és digitális galériaprojekt.','#project-6','További információ'),
+        ('Közösség és digitális projektek','Bécsi Szelet · DÖR · Be Smart Kids Club','Közösségi magazin, digitális tájékozódás és fiatalokat támogató készségfejlesztés.','#project-3','További információ')]),
+      'de': ('Unsere Kunstbereiche', 'Vier Bereiche. Ein gemeinsamer kultureller Horizont.', 'Kunst und Gemeinschaft', [
+        ('Theater','maMUT · Ungarisches Musicalensemble Wien','Musiktheater, gemeinsames Gestalten und lebendige Geschichten. Bei Proben und Aufführungen wird Ungarisch ganz selbstverständlich zur Bühnensprache. Entdecken Sie die Arbeit des Ensembles.','#project-1','Mehr erfahren'),
+        ('Fotografie','VIPACH · Vienna Photo Art & Creative Hub','Zeitgenössische Fotografie in Wien. Ausstellungen, Bilder und Begegnungen zwischen Kunstschaffenden und Publikum.','#project-2','Mehr erfahren'),
+        ('Bildende Kunst','Art Without Borders Vienna','Ein geplantes Ausstellungs- und Digitalgalerieprojekt, das internationale Kunstschaffende verbindet.','#project-6','Mehr erfahren'),
+        ('Gemeinschaft & digitale Projekte','Bécsi Szelet · DÖR · Be Smart Kids Club','Community-Magazin, digitale Orientierung und Kompetenzförderung für junge Menschen.','#project-3','Mehr erfahren')]),
+      'en': ('Our artistic fields', 'Four disciplines. One shared cultural horizon.', 'Art and community', [
+        ('Theatre','maMUT · Hungarian Musical Theatre Company Vienna','Musical theatre, creative collaboration and live storytelling. At maMUT rehearsals and performances, Hungarian becomes a natural part of the stage. Discover the company’s work.','#project-1','Discover more'),
+        ('Photography','VIPACH · Vienna Photo Art & Creative Hub','Contemporary photography in Vienna. Exhibitions, images and encounters between artists and audiences.','#project-2','Discover more'),
+        ('Visual arts','Art Without Borders Vienna','A planned exhibition and digital gallery project connecting artists internationally.','#project-6','Discover more'),
+        ('Community & digital projects','Bécsi Szelet · DÖR · Be Smart Kids Club','A community magazine, digital orientation and skills initiatives for young people.','#project-3','Discover more')])
     }
     title, subtitle, eyebrow, items = labels[code]
-    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
+    icons = [
+      '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M25 35c0-12 10-21 22-21 6 0 10 3 13 8 3-5 8-8 14-8 12 0 21 9 21 21 0 20-18 37-35 52C43 72 25 55 25 35Z"/><path d="M37 39c7-5 14-5 23 0 9-5 16-5 23 0M43 52l9 4m25-4-9 4M48 68l12 7 12-7"/></svg>',
+      '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M20 39h80v54H20z"/><path d="M35 39l7-13h36l7 13M44 66a16 16 0 1 0 32 0 16 16 0 0 0-32 0Z"/><path d="M87 49h4"/></svg>',
+      '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 17c24 0 43 18 43 41 0 19-14 34-32 34h-8c-5 0-8-4-6-9l4-9c2-5-2-9-7-8-17 2-37-8-37-26 0-13 18-23 43-23Z"/><circle cx="39" cy="43" r="4"/><circle cx="59" cy="33" r="4"/><circle cx="79" cy="44" r="4"/></svg>',
+      '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="44" cy="42" r="14"/><circle cx="82" cy="47" r="11"/><path d="M17 96c2-20 12-30 27-30s25 10 27 30M70 72c17-5 30 5 33 23"/></svg>'
+    ]
+    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><div class="art-category-visual">{icons[i-1]}</div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
     return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
