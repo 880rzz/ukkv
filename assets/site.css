@@ -3360,3 +3360,58 @@ a:focus-visible { outline-color: #00DDAA !important; }
 @media (prefers-reduced-motion: reduce) {
   .hero--film .hero-button { transition: none !important; }
 }
+
+
+/* Explicit hero overrides: high-specificity selectors ensure the mint
+   headline and mint 3D primary CTA win over all earlier theme rules. */
+html body #content .hero.hero--film .hero-copy h1 .hero-horizon,
+html body #content .hero.hero--film .hero-copy h1 span.hero-horizon {
+  color: #00DDAA !important;
+  -webkit-text-fill-color: #00DDAA !important;
+  background: none !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 14px rgb(0 0 0 / .24) !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button,
+html body #content .hero.hero--film .hero-copy a.hero-button:link,
+html body #content .hero.hero--film .hero-copy a.hero-button:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .75rem !important;
+  min-height: 3.5rem !important;
+  padding: .85rem 1.55rem !important;
+  color: #452348 !important;
+  -webkit-text-fill-color: #452348 !important;
+  background: linear-gradient(180deg, #7dffe0 0%, #00DDAA 54%, #00b98d 100%) !important;
+  border: 1px solid #00a87f !important;
+  border-radius: 7px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .82),
+              0 5px 0 #007b5d,
+              0 9px 18px rgb(0 0 0 / .3) !important;
+  text-shadow: none !important;
+  transform: translateY(0) !important;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button span {
+  color: #452348 !important;
+  -webkit-text-fill-color: #452348 !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.06) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .88),
+              0 8px 0 #007b5d,
+              0 14px 22px rgb(0 0 0 / .32) !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button:active {
+  transform: translateY(4px) !important;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .18),
+              0 1px 0 #007b5d,
+              0 3px 7px rgb(0 0 0 / .22) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #content .hero.hero--film .hero-copy > a.hero-button {
+    transition: none !important;
+  }
+}
