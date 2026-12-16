@@ -2511,3 +2511,156 @@ a:focus-visible { outline-color: var(--uk-purple) !important; }
 @media (prefers-reduced-motion: reduce) {
   .events-section .event-card { transition: none !important; }
 }
+
+
+/* Final light-lilac refinement: airy spacing, straight event cards,
+   fine rules and strong readable contrast on every pale surface. */
+:root {
+  --uk-purple: #80658c;
+  --uk-purple-dark: #594363;
+  --uk-purple-light: #eee8f1;
+  --uk-lilac-paper: #fbf9fc;
+  --uk-body-ink: #403747;
+  --uk-body-muted: #5d5362;
+  --uk-line-fine: #ded5e2;
+  --uk-sage-accent: #527a68;
+  --plum: var(--uk-purple);
+  --ink: var(--uk-body-ink);
+  --muted: var(--uk-body-muted);
+  --accent: var(--uk-purple-dark);
+  --paper: var(--uk-lilac-paper);
+  --white: #fff;
+  --turquoise: var(--uk-sage-accent);
+}
+html, body { background: var(--uk-lilac-paper) !important; color: var(--uk-body-ink) !important; }
+.site-header, .hero, footer {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+}
+.site-header .shell { border-bottom: 1px solid rgb(255 255 255 / .3) !important; }
+.hero h1, .hero h2, .hero h3, .hero p, .hero .eyebrow,
+.site-header a, footer, footer p, footer a { color: #fff !important; }
+.hero .hero-horizon { color: #f0e9f3 !important; }
+.hero-button {
+  background: #fff !important;
+  color: var(--uk-purple-dark) !important;
+  border: 1px solid rgb(255 255 255 / .8) !important;
+}
+.section, .documentation, .archive-page, .gallery-reference,
+.press-section, .section-projects {
+  background-color: var(--uk-lilac-paper);
+  color: var(--uk-body-ink) !important;
+}
+.section h1, .section h2, .section h3, .section h4,
+.documentation h1, .documentation h2, .documentation h3,
+.archive-page h1, .archive-page h2, .archive-page h3,
+.gallery-reference h1, .gallery-reference h2, .gallery-reference h3 {
+  color: var(--uk-purple-dark) !important;
+}
+.section p, .documentation p, .archive-page p,
+.gallery-reference p, .press-list p {
+  color: var(--uk-body-ink) !important;
+}
+.section .eyebrow, .section .tag, .documentation .eyebrow,
+.documentation .tag, .archive-page .eyebrow, .archive-page .tag {
+  color: var(--uk-purple-dark) !important;
+}
+/* Hairline separators replace heavy frames and decorative blocks. */
+:where(.section, .documentation, .archive-page, .gallery-reference) {
+  border-color: var(--uk-line-fine) !important;
+}
+.pillars article, .project, .people article,
+.press-list > li, .archive-teasers article,
+.events-section .event-card {
+  border: 1px solid var(--uk-line-fine) !important;
+  box-shadow: none !important;
+}
+.pillars article { border-top: 1px solid var(--uk-purple) !important; }
+.section .split { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.section .split > p { color: var(--uk-body-ink) !important; }
+.section-icon { color: var(--uk-purple) !important; }
+.business, .project-top, .founder-profile,
+.events-section .event-card-meta {
+  border-color: var(--uk-line-fine) !important;
+}
+.events-section {
+  background: #f5f1f7 !important;
+  color: var(--uk-body-ink) !important;
+  border-block: 1px solid var(--uk-line-fine) !important;
+  padding-block: clamp(5rem, 9vw, 8.5rem) !important;
+}
+.events-section .events-intro {
+  text-align: left !important;
+  margin: 0 0 clamp(3rem, 6vw, 5.5rem) !important;
+}
+.events-section .events-intro h2 {
+  color: var(--uk-purple-dark) !important;
+}
+.events-section .events-intro .events-eyebrow,
+.events-section .event-card .event-type,
+.events-section .event-meta-item span {
+  color: var(--uk-purple-dark) !important;
+}
+.events-section .events-intro .events-intro-note {
+  color: var(--uk-body-ink) !important;
+}
+.events-section .events-category-list {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  column-gap: clamp(1.25rem, 3vw, 2.8rem) !important;
+  row-gap: clamp(2.5rem, 5vw, 4.5rem) !important;
+  align-items: start;
+}
+.events-section .event-card,
+.events-section .event-card:nth-child(n) {
+  transform: none !important;
+  margin: 0 !important;
+  grid-column: span 6;
+  background: #fff !important;
+  border: 1px solid var(--uk-line-fine) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.events-section .event-card:nth-child(2) { grid-column: 8 / span 5; }
+.events-section .event-card:nth-child(3) { grid-column: 2 / span 5; }
+.events-section .event-card:nth-child(4) { grid-column: 7 / span 6; }
+.events-section .event-card:hover { transform: translateY(-3px) !important; }
+.events-section .event-card::before { display: none !important; }
+.events-section .event-card-image {
+  border-radius: 0 !important;
+  height: clamp(12rem, 22vw, 19rem);
+}
+.events-section .event-card-content {
+  padding: clamp(1.5rem, 3vw, 2.6rem) !important;
+}
+.events-section .event-card h3 {
+  color: var(--uk-purple-dark) !important;
+}
+.events-section .event-meta-item {
+  color: var(--uk-body-ink) !important;
+}
+.events-section .event-card-meta {
+  border-top: 1px solid var(--uk-line-fine) !important;
+}
+.events-section .event-action {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+  border: 1px solid var(--uk-purple) !important;
+  border-radius: 999px !important;
+}
+.events-section .event-action:hover,
+.events-section .event-action:focus-visible {
+  background: var(--uk-purple-dark) !important;
+  color: #fff !important;
+}
+.logo-ribbon, .logo-strip, .partner-logos { background: #fff !important; }
+.logo-ribbon *, .logo-strip *, .partner-logos * { color: var(--uk-purple-dark); }
+a:focus-visible { outline: 2px solid var(--uk-purple-dark) !important; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .events-section .events-category-list { grid-template-columns: 1fr !important; }
+  .events-section .event-card:nth-child(n) {
+    grid-column: 1 !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
