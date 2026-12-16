@@ -38,6 +38,7 @@ menu_labels = {'hu':('Menü megnyitása','Menü bezárása'),
                'en':('Open navigation menu','Close navigation menu')}
 nav_titles = {'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}
 upcoming_titles = {'hu':'Közelgő események','de':'Kommende Veranstaltungen','en':'Upcoming events'}
+founder_titles = {'hu':'Alapítók','de':'Gründungsteam','en':'Founders'}
 
 def language_switch(code, routes, prefix):
     return ''.join(f'<a lang="{locale}" hreflang="{locale}" href="{href(prefix+routes[key])}" aria-label="{key.upper()} · {E(label)}"'
@@ -86,10 +87,6 @@ def upcoming_event(code, prefix):
 
 
 def art_summary(description, code):
-    parts = re.split(r'(?<=[.!?])\s+', description, maxsplit=1)
-    if len(description) > 140 and len(parts) == 2:
-        label = {'hu':'Bővebben','de':'Mehr dazu','en':'Read more'}[code]
-        return f'<p class="art-category-description">{emphasis(parts[0],code,profile=True)}</p>'+reading_fold(label, f'<p>{emphasis(parts[1],code,profile=True)}</p>')
     return f'<p class="art-category-description">{emphasis(description,code,profile=True)}</p>'
 
 def art_categories(code):
@@ -539,11 +536,11 @@ def make(code):
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','what-we-do','events','projects','press']
+    navanchors = ['purpose','what-we-do','events','projects','people','press']
     navlabels = {
-        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', 'Projektjeink', 'Sajtómegjelenéseink'],
-        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', 'Unsere Projekte', 'Presseberichte'],
-        'en': ['Who we are', 'Artistic fields', 'Upcoming events', 'Our projects', 'Press coverage'],
+        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', 'Projektjeink', founder_titles[code], 'Sajtómegjelenéseink'],
+        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', 'Unsere Projekte', founder_titles[code], 'Presseberichte'],
+        'en': ['Who we are', 'Artistic fields', 'Upcoming events', 'Our projects', founder_titles[code], 'Press coverage'],
     }[code]
     navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
     switch = language_switch(code, {k: v[0] for k,v in langs.items()}, prefix)
@@ -596,8 +593,8 @@ def make(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-{site_navigation(code,navigation)}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
+{site_navigation(code,navigation)}
 </div></header>
 <main id="content">
 <section class="hero"><div class="shell hero-grid">
@@ -612,7 +609,7 @@ def make(code):
 </div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
+<div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'ESEMÉNYEK','de':'VERANSTALTUNGEN','en':'EVENTS'}[code])}</p>
 <h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
 <div class="events-calendar">{upcoming_event(code,prefix)}</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
@@ -683,8 +680,8 @@ def make_archive(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-{site_navigation(code,section_navigation([('home', home_label), ('events', upcoming_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events'}))}
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
+{site_navigation(code,section_navigation([('home', home_label), ('events', upcoming_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'people': prefix+path+'#people'}))}
 </div></header>
 <main id="content">
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
