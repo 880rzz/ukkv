@@ -1,0 +1,12 @@
+{
+  "base": "https://880rzz.github.io/ukkv/",
+  "projects": {
+    "0":{"hu":["https://www.musicaltarsulat.at/",false],"de":["https://www.musicaltarsulat.at/de",false],"en":["https://www.musicaltarsulat.at/",true]},
+    "1":{"hu":["https://modell.vipach.at/hu/",false],"de":["https://modell.vipach.at/de/",false],"en":["https://modell.vipach.at/en/",false]},
+    "2":{"hu":["https://www.becsiszelet.at/",false],"de":["https://www.becsiszelet.at/de",false],"en":["https://www.becsiszelet.at/",true]},
+    "3":{"hu":["https://www.diaszporaterkep.hu/",false],"de":["https://www.diaszporaterkep.hu/",false],"en":["https://www.diaszporaterkep.hu/",false]},
+    "4":{"hu":["https://www.diaszporaterkep.hu/impresszum.html",false],"de":["https://www.diaszporaterkep.hu/impresszum.html",true],"en":["https://www.diaszporaterkep.hu/impresszum.html",true]}
+  },
+  "team":{"hu":"https://www.musicaltarsulat.at/tarsulat","de":"https://www.musicaltarsulat.at/de","en":"https://www.musicaltarsulat.at/tarsulat"},
+  "vipach_team":{"hu":"https://www.vipach.at/bemutatkozas","de":"https://www.banhalmiphotography.com/de-at/","en":"https://www.banhalmiphotography.com/"}
+}
