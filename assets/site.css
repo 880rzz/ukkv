@@ -692,3 +692,105 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 @media (prefers-reduced-motion: reduce) {
   .project-fold .project-media img, .pillar-toggle { transition:none; }
 }
+
+
+/* Quiet luxury art direction: warm ivory, deep botanical green and restrained sage. */
+:root {
+  --plum: #263a32;
+  --turquoise: #a4ad91;
+  --paper: #f5f2e9;
+  --wash: #eeece2;
+  --white: #fbfaf6;
+  --panel: #eeece2;
+  --ink: #26332d;
+  --muted: #69736a;
+  --accent: #687b69;
+  --line: #deddd1;
+  --line-on-turquoise: #c5c9b8;
+  --radius: 3px;
+  --font-ui: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+body { background: var(--paper); color: var(--ink); }
+.site-header {
+  background: linear-gradient(105deg, rgb(34 53 45 / .985), rgb(43 62 52 / .96));
+  color: #f8f5ed;
+  box-shadow: 0 8px 28px rgb(24 39 31 / .10);
+}
+.site-header .shell { border-bottom-color: rgb(196 204 181 / .32); }
+.site-nav .nav-icon { color: #c2c9b2; }
+.site-nav a:hover, .languages a:hover, .languages [aria-current=page] {
+  text-decoration-color: #c2c9b2;
+}
+.site-nav a, .languages a { letter-spacing: .025em; font-weight: 560; }
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(119 139 116 / .20), transparent 38%),
+    linear-gradient(118deg, #263a32 0%, #31483b 58%, #263a32 100%);
+  border-bottom: 1px solid #a4ad91;
+}
+.hero-horizon { color: #c3cbb5; }
+.hero .eyebrow::before { background: #b7c1a6; }
+.hero-button {
+  background: #d7d9c9;
+  color: #263a32;
+  border: 1px solid rgb(226 227 213 / .6);
+  border-radius: 2px;
+  letter-spacing: .025em;
+}
+.hero-button:hover { background: #fbfaf6; }
+.section, .art-categories { background-color: var(--paper); }
+.section-projects, .press-section {
+  background-color: #eeece2;
+  border-color: #c5c9b8;
+}
+.pillars article, .project, .people article, .press-list > li,
+.archive-teasers article, .gallery-reference {
+  background: #fbfaf6;
+  border-color: #deddd1;
+  border-radius: 3px;
+  box-shadow: 0 9px 28px rgb(43 51 42 / .035);
+}
+.pillars article { border-top: 1px solid #a4ad91; }
+.project-fold, .pillar-fold, .reading-fold, .art-category {
+  border-radius: 3px;
+}
+.project-fold:hover, .pillar-fold:hover, .art-category:hover {
+  border-color: #a4ad91;
+}
+.project-no, .eyebrow, .tag, .project-no, .press-meta { color: #687b69; }
+.section-icon, .line-motif { color: #78866f; }
+.mission-quote {
+  background: #fbfaf6;
+  border-color: #deddd1;
+  border-inline-start-color: #a4ad91;
+}
+.quote-mark { color: #78866f; }
+.art-categories {
+  background: #f0eee5;
+  border-bottom: 1px solid #deddd1;
+}
+.art-category summary { border-color: #d8d9cd; }
+.art-category-number { color: #7d8973; }
+.art-category-arrow { color: #687b69; }
+.art-category-panel { background: #fbfaf6; }
+footer {
+  background: #263a32;
+  color: #f5f2e9;
+  border-top: 1px solid #a4ad91;
+}
+.quick-links summary {
+  background: #263a32;
+  border-color: #a4ad91;
+  color: #f5f2e9;
+  border-radius: 2px;
+}
+.quick-links summary > svg { color: #c3cbb5; }
+.quick-panel {
+  background: #fbfaf6;
+  border-color: #deddd1;
+  border-radius: 3px;
+}
+.archive-teasers article { border-inline-start-color: #a4ad91; }
+@media (max-width: 860px) {
+  .site-header .shell { border-bottom-color: rgb(196 204 181 / .32); }
+}
