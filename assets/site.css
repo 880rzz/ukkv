@@ -502,3 +502,37 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
   .hero-art { min-height: 7rem; padding: .45rem .7rem; }
   .hero-art img { width: min(62vw, 11.5rem); max-height: 7.2rem; }
 }
+
+/* Read the overview first, then open the full editorial or biographical text. */
+.reading-fold { margin-block: .85rem 0; min-inline-size: 0; }
+.reading-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem .82rem;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wash);
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  font-weight: 680;
+  cursor: pointer;
+  list-style: none;
+}
+.reading-fold summary::-webkit-details-marker { display: none; }
+.reading-fold summary svg { color: var(--plum); flex: none; }
+.reading-fold[open] > summary svg { transform: rotate(180deg); }
+.reading-fold summary:hover { border-color: var(--plum); }
+.reading-fold summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+.reading-fold-content { padding-block-start: .72rem; }
+.profile-overview > .reading-fold .reading-fold-content > p {
+  max-width: 67ch;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-block: 0 .45rem;
+}
+.people .reading-fold-content > p { margin-block-start: 0; }
+.people .reading-fold { margin-block-end: .65rem; }

@@ -17,6 +17,7 @@ langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('e
 
 # Meaningful labels are always visible; line icons are decorative.
 nav_paths = {
+ 'home': '<path d="m3.5 10 8.5-6.5 8.5 6.5M6 9v11h12V9m-8 11v-6h4v6"/>',
  'purpose': '<circle cx="12" cy="12" r="8"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/>',
  'projects': '<rect x="3.5" y="6" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 6V4m8 2V4m-7 11 2 2 4-4"/>',
  'people': '<circle cx="10" cy="8" r="3"/><path d="M4 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m.5-13a3 3 0 0 1 0 6m4.5 7v-1a4 4 0 0 0-3-3.9"/>',
@@ -175,18 +176,34 @@ def brand_metadata(code, canonical, title, description, archive=False):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{data}</script>'''
 
+reading_labels = {
+    'hu': ('Részletesen a küldetésünkről', 'Bővebben a szakmai háttérről'),
+    'de': ('Mehr über unser Anliegen', 'Mehr zum beruflichen Werdegang'),
+    'en': ('More about our mission', 'More on professional background'),
+}
+
+def reading_fold(label, content):
+    return f'''<details class="reading-fold">
+<summary><span>{E(label)}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="reading-fold-content">{content}</div>
+</details>'''
+
+def founder_background(code, text):
+    return reading_fold(reading_labels[code][1], f'<p>{emphasis(text, code, profile=True)}</p>')
+
 def expanded_profile(code):
     p = profiles[code]
-    intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
+    intro, *more = [f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro']]
     work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
                    for icon,(title,body) in zip(('stage','compass','people','frame','spark'), p['work'], strict=True))
+    detail = ''.join(more) + f'<div class="profile-work">{work}</div>'
     audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{emphasis(body, code, profile=True)}</dd></div>' for title,body in p['audiences'])
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
 <header class="profile-opening">
 <h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
 <div class="profile-copy">{intro}</div>
 </header>
-<div class="profile-work">{work}</div>
+{reading_fold(reading_labels[code][0], detail)}
 <div class="profile-participation">
 <h3>{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
@@ -472,8 +489,8 @@ def make(code):
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
-<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p><p>{emphasis(d['anna_more'], code, profile=True)}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p><p>{emphasis(d['norbi_more'], code, profile=True)}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{emphasis(d['anna'], code, profile=True)}</p>{founder_background(code, d['anna_more'])}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{emphasis(d['norbi'], code, profile=True)}</p>{founder_background(code, d['norbi_more'])}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
@@ -498,6 +515,7 @@ def make_archive(code):
     canonical = origin+archive
     d= countries[code]
     pr,refs,ar=press_ui[code],references_ui[code],archive_ui[code]
+    home_label = {'hu': 'Főoldal', 'de': 'Startseite', 'en': 'Home'}[code]
     gallery_tag, album_list, gallery_cta = {
         'hu': ('Fotóarchívum', 'Válogatás az albumokból', 'Összes album a Flickrön'),
         'de': ('Fotoarchiv', 'Ausgewählte Alben', 'Alle Alben auf Flickr'),
@@ -524,7 +542,7 @@ def make_archive(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{section_navigation([('articles', pr[0]), ('documentation', refs['jump'])])}</nav>
+<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{section_navigation([('home', home_label), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path})}</nav>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
