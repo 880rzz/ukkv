@@ -1435,3 +1435,84 @@ h2,
     var(--frame-halo) 69px 72px, transparent 73px);
   pointer-events: none;
 }
+
+/* A compact mobile disclosure; full-width sites keep the same icon vocabulary. */
+.site-menu-toggle { display:none; }
+@media (max-width:860px) {
+  html.menu-ready { scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px)); }
+  .menu-ready .site-header .shell {
+    position:relative;grid-template-columns:minmax(0,1fr) auto auto;
+    gap:0 clamp(.32rem,1.3vw,.7rem);min-height:3.88rem;
+  }
+  .menu-ready .brand { min-width:0; }
+  .menu-ready .languages { grid-column:2;grid-row:1;column-gap:clamp(.24rem,1.18vw,.72rem); }
+  .menu-ready .site-menu-toggle {
+    display:grid;place-items:center;grid-column:3;grid-row:1;
+    width:44px;height:44px;padding:0;border:1px solid rgb(96 218 207 / .60);
+    border-radius:10px;background:transparent;color:var(--turquoise);cursor:pointer;
+  }
+  .site-menu-toggle svg { width:21px;height:21px; }
+  .site-menu-toggle[aria-expanded="true"] { background:var(--turquoise);color:#402244; }
+  .site-menu-toggle:focus-visible { outline:2px solid currentColor;outline-offset:3px; }
+  .menu-ready .site-nav {
+    display:none;position:absolute;inset:auto 0 auto auto;top:calc(100% + .35rem);
+    grid-column:auto;grid-row:auto;width:min(23.5rem,100%);max-height:calc(100dvh - 5.2rem);
+    overflow-y:auto;overscroll-behavior:contain;
+    padding:.48rem .7rem;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--paper);color:var(--plum);box-shadow:0 12px 26px rgb(64 34 68 / .17);
+  }
+  .menu-ready .site-nav.is-open { display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;gap:0; }
+  .menu-ready .site-nav a {
+    display:flex;align-items:center;justify-content:flex-start;gap:.65rem;min-height:44px;
+    padding:.45rem .68rem;white-space:normal;text-align:start;color:var(--plum);
+    font-size:clamp(.85rem,2.1vw,.94rem);border-radius:6px;outline-offset:-2px;
+  }
+  .menu-ready .site-nav a+a { border-top:1px solid var(--line); }
+  .menu-ready .site-nav a:is(:hover,:focus-visible) {
+    background:color-mix(in srgb,var(--turquoise) 27%,var(--paper));color:var(--plum);
+  }
+  .menu-ready .site-nav .nav-icon { color:var(--plum);width:1.16rem;height:1.16rem; }
+}
+@media (max-width:410px) {
+  .menu-ready .brand small { display:none; }
+  .menu-ready .brand img { width:27px; }
+  .menu-ready .brand strong { font-size:1.06rem; }
+  .menu-ready .languages a { font-size:.69rem;padding-inline:.06rem; }
+}
+
+/* Reuse the site's barely visible contour motif; don't obscure text or links. */
+:is(.art-category,.project,.people article,.press-list>li,.archive-teasers article,
+    .gallery-reference,.mission-quote,.profile-participation,.next-event)::after {
+  border-radius:0 10px 0 0;
+  background: url("paper-contours.svg") right top / 190% auto no-repeat;
+  opacity:.75;
+  pointer-events:none;
+}
+.events-calendar .next-event {
+  position:relative;min-width:0;padding:clamp(1.15rem,3.8vw,2.65rem);
+  border:1px solid var(--line);border-inline-start:3px solid var(--plum);
+  border-radius:10px;background:var(--paper);color:var(--plum);
+}
+.events-calendar .next-event h3 {
+  font:650 clamp(1.42rem,1.15rem + 1vw,2rem)/1.2 var(--font-ui);margin:.36rem 0 .58rem;
+  color:var(--plum);
+}
+.next-event .event-brief { max-width:67ch; }
+.next-event .event-facts {
+  display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;
+  padding:.75rem 0;margin:.8rem 0;border-block:1px solid var(--line);
+  font-size:.92rem;color:var(--plum);
+}
+.next-event .reading-fold { max-width:67ch; }
+.next-event .event-registration {
+  display:inline-flex;align-items:center;gap:.52rem;min-height:44px;margin-top:1rem;
+  padding:.45rem .85rem;border-radius:10px;background:var(--turquoise);color:#402244;
+  font-weight:700;text-decoration:none;
+}
+.next-event .event-registration:hover { text-decoration:underline;text-underline-offset:.2em; }
+.next-event .event-registration svg { width:1rem;height:1rem; }
+
+.next-event::after {
+  content:"";position:absolute;inset:0 0 auto auto;
+  width:min(18rem,65%);height:9rem;
+}
