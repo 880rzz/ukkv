@@ -477,11 +477,11 @@ def make(code):
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','what-we-do','projects','events','press']
+    navanchors = ['purpose','what-we-do','events','projects','press']
     navlabels = {
-        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Projektjeink', 'Eseményeink', 'Sajtómegjelenéseink'],
-        'de': ['Wer wir sind', 'Kunstbereiche', 'Unsere Projekte', 'Veranstaltungen', 'Presseberichte'],
-        'en': ['Who we are', 'Artistic fields', 'Our projects', 'Events', 'Press coverage'],
+        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', 'Projektjeink', 'Sajtómegjelenéseink'],
+        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', 'Unsere Projekte', 'Presseberichte'],
+        'en': ['Who we are', 'Artistic fields', 'Upcoming events', 'Our projects', 'Press coverage'],
     }[code]
     navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
@@ -522,7 +522,7 @@ def make(code):
     event_labels = {'hu': ('Színház', 'Fotózás', 'Képzőművészet', 'Közösségi programok'), 'de': ('Theater', 'Fotografie', 'Bildende Kunst', 'Gemeinschaft & Begegnung'), 'en': ('Theatre', 'Photography', 'Visual arts', 'Community events')}[code]
     event_keys = ('theatre', 'photo', 'visual', 'community')
     event_categories = ''.join(
-        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><div><span class="event-category-kicker">UKKV / {E({"hu":"ESEMÉNYKATEGÓRIA","de":"VERANSTALTUNGSKATEGORIE","en":"EVENT CATEGORY"}[code])}</span><h3>{E(label)}</h3></div><span class="event-category-arrow" aria-hidden="true">↗</span></div><div class="event-empty"><span class="event-empty-mark">—</span><div><strong>{E({"hu":"Hamarosan új eseményekkel jelentkezünk","de":"Neue Termine folgen in Kürze","en":"New events coming soon"}[code])}</strong><p>{E({"hu":"Dátum, időpont és helyszín itt jelenik majd meg.","de":"Datum, Uhrzeit und Veranstaltungsort erscheinen hier.","en":"Date, time and venue will be listed here."}[code])}</p></div></div><div class="event-meta"><span><b>{E({"hu":"DÁTUM","de":"DATUM","en":"DATE"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"IDŐPONT","de":"UHRZEIT","en":"TIME"}[code])}</b>{E({"hu":"Hamarosan","de":"Demnächst","en":"Coming soon"}[code])}</span><span><b>{E({"hu":"HELYSZÍN","de":"ORT","en":"VENUE"}[code])}</b>{E({"hu":"Egyeztetés alatt","de":"Wird bekannt gegeben","en":"To be announced"}[code])}</span></div></article>'
+        f'<article class="event-category event-category--{key}"><div class="event-category-heading"><span class="event-category-no">0{i}</span><h3>{E(label)}</h3><span class="event-category-arrow" aria-hidden="true">↗</span></div><p class="event-empty">{E({"hu":"Új időpont hamarosan","de":"Neue Termine in Kürze","en":"New dates coming soon"}[code])}</p><div class="event-meta"><span><b>{E({"hu":"DÁTUM","de":"DATUM","en":"DATE"}[code])}</b>—</span><span><b>{E({"hu":"IDŐPONT","de":"UHRZEIT","en":"TIME"}[code])}</b>—</span><span><b>{E({"hu":"HELYSZÍN","de":"ORT","en":"VENUE"}[code])}</b>—</span></div></article>'
         for i, (key, label) in enumerate(zip(event_keys, event_labels), 1)
     )
     html=f'''<!doctype html>
@@ -555,6 +555,13 @@ def make(code):
 <img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 {art_categories(code)}
+<section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
+<div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYEK','de':'03 / VERANSTALTUNGEN','en':'03 / EVENTS'}[code])}</p>
+<h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
+<div class="events-calendar"><div class="events-category-list">
+{event_categories}
+</div>
+</div></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
@@ -572,15 +579,7 @@ def make(code):
 <article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div>{founder_bio(code, d['anna'])}{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
 <article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div>{founder_bio(code, d['norbi'])}{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
-<section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro"><p class="eyebrow">{E({'hu':'03 / ESEMÉNYNAPTÁR','de':'03 / VERANSTALTUNGSKALENDER','en':'03 / EVENT CALENDAR'}[code])}</p>
-<div class="split"><h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2><p>{E({'hu':'Találkozzunk a színpad előtt, a kiállítótérben és a közösségi programokon. Válasszon művészeti területet, és tervezze meg velünk a következő találkozást.','de':'Begegnen wir uns auf der Bühne, im Ausstellungsraum und bei unseren Community-Programmen. Entdecken Sie die Bereiche und planen Sie das nächste Treffen mit uns.','en':'Meet us on stage, in the gallery and at community events. Explore the disciplines and plan your next encounter with us.'}[code])}</p></div></div>
-<div class="events-calendar">
-<div class="events-calendar-top"><span>UKKV / {E({'hu':'PROGRAMOK','de':'PROGRAMM','en':'PROGRAMME'}[code])}</span><span class="events-live"><i></i>{E({'hu':'Folyamatosan frissül','de':'Wird laufend aktualisiert','en':'Updated regularly'}[code])}</span></div>
-<div class="events-category-list">
-{event_categories}
-</div><p class="events-calendar-note">{E({'hu':'A konkrét dátumok és helyszínek a programok meghirdetésekor kerülnek fel.','de':'Konkrete Termine und Orte werden mit der Veröffentlichung der Programme ergänzt.','en':'Confirmed dates and venues will be added as each event is announced.'}[code])}</p>
-</div></div></section>
+
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
 <div class="split"><h2 id="press-heading">{section_label({'hu':'Sajtómegjelenéseink','de':'Presseberichte','en':'Press coverage'}[code], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
