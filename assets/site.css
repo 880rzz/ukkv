@@ -139,3 +139,10 @@ footer { background: var(--ink); color: var(--paper) }
 .business { display: grid; grid-template-columns: minmax(0, 10.25rem) minmax(0, 1fr); column-gap: 1.15rem; align-items: center; }
 .business .project-media { margin: 0; }
 @media (max-width: 480px) { .business { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); } }
+/* Quiet original pencil illustration, isolated to the homepage hero. */
+.hero-art { position: relative; align-content: start; padding-top: clamp(1.3rem, 3.2vw, 2.8rem); padding-bottom: 0; min-height: clamp(16rem, 32vw, 26rem); background: #f0eee6 url("community-pencil.svg") center bottom / 100% auto no-repeat; }
+.hero-art img { position: relative; max-width: min(60%, 15.5rem); margin-inline: auto; }
+@media (max-width: 640px) {
+  .hero-art { min-height: clamp(12.8rem, 58vw, 19rem); }
+  .hero-art img { max-width: min(51%, 12.5rem); }
+}

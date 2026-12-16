@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" aria-hidden="true">
+ <!-- One sage pigment, open paper and irregular diagonal hatching. -->
+ <defs>
+  <pattern id="lean" width="9" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+   <path d="M1 0v11M4 3v5M7 1v6" stroke="#698071" stroke-width=".58" opacity=".58"/>
+  </pattern>
+  <pattern id="shade" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+   <path d="M1 0v8M4 2v3M8 1v5" stroke="#698071" stroke-width=".65" opacity=".46"/>
+  </pattern>
+  <linearGradient id="fade" x2="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+   <stop offset=".23" stop-color="#fff" stop-opacity=".85"/>
+   <stop offset=".72" stop-color="#fff"/>
+   <stop offset="1" stop-color="#fff" stop-opacity=".2"/>
+  </linearGradient>
+  <mask id="paper" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="550"><path fill="url(#fade)" d="M0 0h1000v550H0z"/></mask>
+ </defs>
+ <g mask="url(#paper)" transform="translate(7 -1)" fill="none" stroke="#698071" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A few lightly drawn frames and the lines of a shared room. -->
+  <g stroke-width="1.25" opacity=".3">
+   <path d="M122 280V124c0-51 44-81 101-83m14 2c54 4 91 40 91 84v54M135 274V128c0-42 33-73 77-77m35 4c43 6 69 38 70 76v48"/>
+   <path d="m391 114 92-8 3 82-91 8zm7 7 78-7 3 65-77 8m5-18 25-27 21 17 20-20m-19-9c-9 2-7 14 2 14 8 0 8-15-2-14Z"/>
+   <path d="m526 93 71 4-2 68-72-4zm8 7 55 4-1 51-57-3m5-8 15-18 9 10 20-13"/>
+   <path d="M780 200v-87l71 11 2 100m-63-25v-75l49 9 2 78m-47-19 38-41m-24 13 13 31"/>
+   <path d="M74 401c91 13 131 15 213 19m437 8 163-15m-802 16 70 6m668-6 69-8"/>
+  </g>
+  <!-- Hand-worked pencil fills underneath the line art. -->
+  <g stroke="none" opacity=".51" fill="url(#lean)">
+   <path d="M153 348q-4-70 34-103l33 4q27 21 38 49l-14 40-20-4 5-44-13-14q-15 24-19 66Z"/>
+   <path d="M292 306q-10-44 19-86l45-5q24 16 36 42l-12 25-25-37-23 45Z"/>
+   <path d="M428 300q-4-37 25-72l48-10q26 2 38 43l-18 19-14-31-16 29Z"/>
+   <path d="M571 313q-12-43 20-78l39-13q36 8 52 54l-14 24-19-43-15-7-8 48Z"/>
+   <path d="M717 330q-6-43 18-68l38-18q31 19 39 61l-11 45-30-13 12-36-14-16-11 45Z"/>
+   <path d="M326 434q-10-43 8-69l26-17q29 8 44 31l-11 36-15-26-17 1-13 44Z"/>
+  </g>
+  <g stroke="none" opacity=".43" fill="url(#shade)">
+   <path d="m188 358 565-4 50 24-273 44-342-35Z"/>
+   <path d="m197 385 610-7-2 15-275 47-334-39Z"/>
+   <path d="m230 403 14 2-18 81-13-3Zm511 3 17-3 15 77-13 2Z"/>
+  </g>
+  <g stroke-width="2.15">
+   <!-- Person at left, leaning in with a sheet of paper. -->
+   <path d="M183 219q-2-22 8-32 15-13 31-4 11 8 10 23l-4 7 1 5-10 3-6 13-16 0-5-8-7-2m10-34q18-15 34 3m-37 31q2-9-3-10m27-4 4 1m-21 25-5 12m21-15 6 14"/>
+   <path d="M152 351c1-45 7-89 41-105l23 1c16 10 29 30 39 48l19 15 26-9 12 3 3 7-32 14q-13 7-25 1l-28-15-16-29m-36 11 4 44-11 16m24-76-5 43-9 29"/>
+   <!-- Artist standing beside the left wall. -->
+   <path d="M315 195q-5-24 11-35 22-13 38 7 7 10 4 29l-7 2-3 10-13 4-12-6m-15-12-6-11m2-7q13-19 37-13l9 8m-23 25 3 1m-8 11-7 12m25-10 8 6"/>
+   <path d="M293 302q0-60 28-80l32-9q29 15 39 40l14 17 30-7 13 4 2 6-37 14q-12 5-20-1l-23-18-14-23m-28 9q-7 22-4 37"/>
+   <!-- Centre figure: accepting a shared print. -->
+   <path d="M466 209q-7-18 5-33 10-14 32-10 19 3 22 17l-3 16-8 5-3 12-13 4-12-8-5-9m-17-13q3-25 31-29 17-1 23 10m-5 24 6 0m-36 17-6 13m26-7 5 7"/>
+   <path d="M442 306q2-46 25-73l29-10 24 9q14 15 19 37m-55-23-15 32-16 14-28 11-15-1-8 5-1 7 25 2q23-6 44-14l26-25 15 20"/>
+   <!-- Older participant with glasses, working from the opposite edge. -->
+   <path d="M600 212q-4-17 4-29 11-16 35-11 16 4 17 22l-4 11-6 1-2 12-14 6-12-2-7-11-8-1m1-24q10-17 30-17m-4 25 16 1m-18 2-9-1m8 2q0 8-6 7m8-18 7 0m-18 31-7 12m23-8 8 7"/>
+   <path d="M577 308q-1-57 30-76l23-7 17 7q35 12 43 53m-68-39-22 41-29 13-17-1-8 6 5 9 20 2q24-4 47-18l23-37 14 20"/>
+   <!-- Person at right, turning toward the group. -->
+   <path d="M749 239q-14-10-12-26 5-20 23-25 20-4 35 15l4 14-9 5-3 14-17 9-12-5m-18-27q5-23 26-26m-21 9 4 20m28-3 7 0m-10 26 5 9"/>
+   <path d="M719 342q-2-48 21-74l16-18 22-4q31 16 36 55m-70-19-15 30-31 16-15-1-12 6 6 8 21-1 38-13 21-19 8-23m47 6q0 29-8 53"/>
+   <!-- A younger maker and the table with clearly readable papers. -->
+   <path d="M328 344q-2-15 10-24 15-12 32-2 11 8 9 22l-8 6-1 9-10 7-13-5-5-9m-6-19q13-12 28-11m-4 24 6 1"/>
+   <path d="M319 436q-8-47 15-66l20-13q26 3 45 29l26 5 15-5 9 2 1 7-21 12q-19 3-40-7l-9-6m-34 7-3 35m31-44-7 25"/>
+   <path d="m179 347 551-4 77 25-279 51-349-42Zm0 30 1 13 348 44 279-50v-16m-278 50-1 16m-305-38-16 82 12 4 24-83m493 2 19 79 11-4-13-77"/>
+   <path d="m239 350 77-12 36 12-81 14Zm105 8 91-14 56 13-100 16Zm151 24 79-16 49 12-83 20Zm94-33 52-9 61 12-68 14Zm86 18 42-7 22 6-44 10m-111-53 34-9 16 7-28 10"/>
+   <path d="m362 360 32 6 21-14m-24 10 52-8m79 28 16-10 24 8 11-8m40-20 28 5 21-7m-405 1 46-9m-94 24 48-8"/>
+   <path d="M99 490q92-16 151-12m-98 17 85-9m460 10q56-14 132-9m-91 10 92-5m-588-29q43-6 72-1m292-14 75-5"/>
+  </g>
+  <!-- Subtle second strokes make the drawing feel like an actual sketch. -->
+  <g opacity=".37" stroke-width=".92">
+   <path d="M149 338q3-51 27-77m-23 56 1-11m35-82q10 3 19 0m75 105 13-6m13-30q2-31 12-51m12 38 13-30m42 15 12 13m61-51 18-8m-42 58 22-18m47 10 14 17m60 9 18-15m40-26 11 11m19 51 24-13m34-48 9 9m25 33-2 16m-493 17 14-4m53 39 11 22m-193-46 108 12m264 29 155-27m-264 31 9 43m112-54-7 33m-394 20 189 4m111 5 266-10"/>
+   <path d="m160 333 10 14m-8-22 9 14m-7-21 9 13m5-69 6 5m121 17 6 10m-4-19 7 12m0-31 8 13m118 0 12 11m-9-26 12 12m112 18 10 7m-7-18 11 10m127 2 13 9m-10-21 11 9m-8-21 13 11"/>
+  </g>
+ </g>
+</svg>
