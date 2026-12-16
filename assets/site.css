@@ -1599,15 +1599,30 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
   aspect-ratio:1;align-self:center;justify-self:center;width:min(100%,28rem);min-height:0;
   padding:clamp(.65rem,2.4vw,2.15rem);border:0;border-radius:var(--radius);
   background:
-    repeating-radial-gradient(circle at 100% 0,transparent 0 17px,rgb(246 247 248 / .038) 18px 19px,transparent 20px 34px),
     radial-gradient(ellipse at 29% 78%,rgb(var(--turquoise-rgb) / .067),transparent 65%),
     linear-gradient(137deg,rgb(246 247 248 / .062),rgb(208 174 224 / .027));
-  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  overflow:hidden;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
-.hero .hero-art::before,.hero .hero-art::after { content:none; }
+.hero .hero-art::before {
+  content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;
+  background:
+    repeating-radial-gradient(circle at 96% 8%,transparent 0 17px,rgb(246 247 248 / .038) 18px 19px,transparent 20px 34px),
+    radial-gradient(ellipse at 68% 32%,rgb(var(--turquoise-rgb) / .068),transparent 49%);
+}
+.hero .hero-art::after { content:none; }
+@keyframes ukkv-logo-drift {
+  0%,100% { transform:translate(0,0) scale(1);opacity:.84; }
+  52% { transform:translate(-3%,4%) scale(1.06);opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero .hero-art::before { animation:ukkv-logo-drift 4.4s ease-in-out both; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero .hero-art::before { animation:none; }
+}
 .hero .hero-art img { width:96%;max-height:none;filter:brightness(0) invert(1); }
 @media (max-width:640px) {
-  .hero .hero-grid { padding-block-start:clamp(1.9rem,8vw,2.85rem); }
+  .hero .hero-grid { padding-block-start:clamp(2.45rem,10.6vw,3.55rem); }
   .hero .hero-art { width:min(63vw,15.75rem);margin-block-end:clamp(1.6rem,7.7vw,2.7rem); }
 }
 .site-header { z-index:22; }
@@ -1637,3 +1652,30 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
 .nav-project-list strong { font-weight:690; }
 .nav-project-list small { font-size:.77rem;line-height:1.43;font-weight:450;color:var(--editorial-soft); }
 html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
+
+
+/* Mission disclosures: keep the full click target, but use quieter labels. */
+.profile-overview > .reading-fold > summary,
+.pillars > .pillar-fold > summary {
+  position:relative;z-index:1;min-height:44px;
+  background:var(--editorial-menu);color:var(--editorial-on-dark);
+  border:1px solid rgb(var(--turquoise-rgb) / .48);border-radius:10px;
+  padding:.55rem .78rem;
+}
+.profile-overview > .reading-fold > summary { font-size:.8rem; }
+.pillars > .pillar-fold { border:0; }
+.pillars > .pillar-fold > summary {
+  grid-template-columns:1.55rem minmax(0,1fr) 1rem;gap:.62rem;
+}
+.pillars > .pillar-fold > summary .pillar-title {
+  color:inherit;font-size:clamp(.97rem,.91rem + .24vw,1.14rem);line-height:1.32;
+}
+.pillars > .pillar-fold > summary .pillar-number { color:var(--editorial-soft);font-size:.68rem; }
+.pillars > .pillar-fold > summary .pillar-toggle,
+.profile-overview > .reading-fold > summary svg { color:var(--turquoise); }
+.pillars > .pillar-fold > summary .pillar-toggle { font-size:1.12rem; }
+.profile-overview > .reading-fold > summary:is(:hover,:focus-visible),
+.pillars > .pillar-fold > summary:is(:hover,:focus-visible) { border-color:var(--turquoise); }
+.profile-overview > .reading-fold > summary:focus-visible,
+.pillars > .pillar-fold > summary:focus-visible { outline:2px solid var(--turquoise);outline-offset:2px; }
+.pillars > .pillar-fold > .pillar-detail { padding: .8rem 1rem 1rem 2.95rem; }
