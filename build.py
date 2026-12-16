@@ -14,7 +14,7 @@ urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://ww
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
 
-# Meaningful labels are always visible; line icons are mobile-only and decorative.
+# Meaningful labels are always visible; line icons are decorative.
 nav_paths = {
  'purpose': '<circle cx="12" cy="12" r="8"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/>',
  'projects': '<rect x="3.5" y="6" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 6V4m8 2V4m-7 11 2 2 4-4"/>',
@@ -29,6 +29,7 @@ def section_navigation(items):
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
+profiles = json.loads((root / 'profile.json').read_text(encoding='utf-8'))
 countries = {
 'hu': {
  'tag':'Bécs · Művészet és közösség',
@@ -136,6 +137,64 @@ def href(value):
     return E(value, quote=True)
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def brand_metadata(code, canonical, title, description, archive=False):
+    locale = langs[code][1]
+    locales = {'hu': 'hu_HU', 'de': 'de_AT', 'en': 'en_GB'}
+    identity = origin + '#ukkv'
+    organization = {
+        '@type': 'Organization', '@id': identity, 'name': name,
+        'alternateName': ['UKKV Wien', 'UKKV'],
+        'url': origin, 'description': profiles[code]['description'],
+        'logo': {'@type': 'ImageObject', 'url': origin + 'assets/ukkv-logo.svg'},
+        'sameAs': ['https://www.linkedin.com/company/ukkv/'],
+        'location': {'@type': 'Place', 'name': profiles[code]['location'],
+            'address': {'@type': 'PostalAddress', 'streetAddress': 'Schwedenplatz 2 / Laurenzerberg 5, Top 8–9',
+                'postalCode': '1010', 'addressCountry': 'AT', 'addressLocality': 'Wien'}},
+    }
+    page = {
+        '@type': 'CollectionPage' if archive else 'AboutPage', '@id': canonical + '#page',
+        'url': canonical, 'name': title, 'description': description, 'inLanguage': locale,
+        'isPartOf': {'@id': origin + '#website'},
+        'about' if archive else 'mainEntity': {'@id': identity},
+    }
+    website = {'@type': 'WebSite', '@id': origin + '#website', 'url': origin,
+        'name': 'UKKV Wien', 'inLanguage': [l for _,l,_ in langs.values()], 'about': {'@id': identity}}
+    data = json.dumps({'@context': 'https://schema.org', '@graph': [organization, website, page]},
+                      ensure_ascii=False).replace('<', '\\u003c')
+    og = origin + 'assets/ukkv-social.jpg'
+    others = "".join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k != code)
+    return f'''<meta property="og:type" content="website">
+<meta property="og:site_name" content="UKKV Wien">
+<meta property="og:title" content="{href(title)}"><meta property="og:description" content="{href(description)}">
+<meta property="og:url" content="{href(canonical)}"><meta property="og:locale" content="{locales[code]}">
+{others}<meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{href(name)}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{data}</script>'''
+
+def expanded_profile(code):
+    p = profiles[code]
+    intro = ''.join(f'<p>{E(paragraph)}</p>' for paragraph in p['intro'])
+    work = ''.join(f'<div class="profile-chapter"><h3>{E(title)}</h3><p>{E(body)}</p></div>' for title,body in p['work'])
+    audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{E(body)}</dd></div>' for title,body in p['audiences'])
+    return f'''<div class="profile-overview" aria-labelledby="profile-heading">
+<header class="profile-opening">
+<h3 id="profile-heading">{E(p['heading'])}</h3>
+<div class="profile-copy">{intro}</div>
+</header>
+<div class="profile-work">{work}</div>
+<div class="profile-participation">
+<h3>{E(p['join'])}</h3>
+<dl>{audiences}</dl>
+</div>
+<p class="profile-status">{E(p['status'])}</p>
+<nav class="profile-links" aria-label="{E(p['join'])}">
+<a class="source" href="#projects">{E(p['project_link'])}<span aria-hidden="true">↓</span></a>
+<a class="source" href="#people">{E(p['founder_link'])}<span aria-hidden="true">↓</span></a>
+<a class="source" href="#press">{E(p['press_link'])}<span aria-hidden="true">↓</span></a>
+</nav>
+</div>'''
 
 press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Sajtóválogatás Hierholcz Anna és Bánhalmi Norbert bécsi munkásságáról. Külön gyűjtöttük azokat az írásokat, amelyekhez fotóval vagy videóval járultak hozzá.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Eine Auswahl an Medienbeiträgen über das Wirken von Anna Hierholcz und Norbert Bánhalmi in Wien. Beiträge, zu denen sie Fotos oder Videos beigesteuert haben, sind gesondert angeführt.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'Selected coverage of Anna Hierholcz and Norbert Bánhalmi’s work in Vienna. Articles they contributed photography or video to are listed separately.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
 references_ui={
@@ -357,11 +416,11 @@ def make(code):
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(name)} | {E(d["title"][0].rstrip("."))}</title>
-<meta name="description" content="{href(d["description"])}">
+<title>{E(profiles[code]["title"])}</title>
+<meta name="description" content="{href(profiles[code]["description"])}">
 <link rel="canonical" href="{href(canonical)}">
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(name)}"><meta property="og:description" content="{href(d["description"])}"><meta property="og:url" content="{href(canonical)}">
+{brand_metadata(code, canonical, profiles[code]["title"], profiles[code]["description"])}
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
@@ -384,7 +443,9 @@ def make(code):
 <img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
-<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div></div><div class="pillars">{pillars}</div>
+<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div></div>
+{expanded_profile(code)}
+<div class="pillars">{pillars}</div>
 <figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
 </div></section>
 <section class="section section-projects" id="projects"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
@@ -439,7 +500,7 @@ def make_archive(code):
 <meta name="description" content="{href(pr[3])}">
 <link rel="canonical" href="{href(canonical)}">
 {alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+archive_paths["hu"])}">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(ar[0])} | {E(name)}"><meta property="og:description" content="{href(pr[3])}"><meta property="og:url" content="{href(canonical)}">
+{brand_metadata(code, canonical, ar[0] + " | UKKV Wien", pr[3], archive=True)}
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
@@ -485,3 +546,17 @@ def make_archive(code):
 for code in langs:
     make(code)
     make_archive(code)
+
+site_paths = (
+    {k: p for k, (p, _, _) in langs.items()},
+    archive_paths,
+)
+sitemap_rows = []
+for group in site_paths:
+    for path in group.values():
+        alternates = ''.join(f'<xhtml:link rel="alternate" hreflang="{locale}" href="{href(origin+group[k])}"/>' for k, (_,locale,_) in langs.items())
+        alternates += f'<xhtml:link rel="alternate" hreflang="x-default" href="{href(origin+group["hu"])}"/>'
+        sitemap_rows.append(f'<url><loc>{href(origin+path)}</loc>{alternates}</url>')
+sitemap_header = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+(root / 'sitemap.xml').write_text(sitemap_header + '\n' + '\n'.join(sitemap_rows) + '\n</urlset>\n', encoding='utf-8')
+(root / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {origin}sitemap.xml\n', encoding='utf-8')
