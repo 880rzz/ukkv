@@ -315,3 +315,58 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
   .section-intro .split > p { padding: .8rem 0 0; border-inline-start: 0; border-block-start: 1px solid var(--line); }
 }
 .press-image-vfn img { object-fit: contain; }
+
+/* Motion follows the reading order. Content never depends on it to appear. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ukkv-arrive {
+    from { opacity: .73; transform: translateY(11px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ukkv-writing {
+    from { opacity: .77; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ukkv-rule {
+    from { transform: scaleX(.24); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes ukkv-panel-open {
+    from { opacity: .75; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-copy > :is(.eyebrow,h1,.intro,.hero-button),
+  .hero-art {
+    animation: ukkv-writing .48s cubic-bezier(.18,.68,.25,1) both;
+  }
+  .hero-copy h1 { animation-delay: .055s; }
+  .hero-copy .intro { animation-delay: .12s; }
+  .hero-copy .hero-button { animation-delay: .18s; }
+  .hero-art { animation-name: ukkv-arrive; animation-duration: .62s; }
+  .hero-art::before { animation: ukkv-writing .52s .11s both; }
+
+  .motion-in { animation: ukkv-arrive .48s cubic-bezier(.18,.68,.25,1) both; }
+  .motion-in.section-intro::before {
+    transform-origin: left center;
+    animation: ukkv-rule .63s cubic-bezier(.18,.68,.25,1) both;
+  }
+  .motion-in :is(.split > h1,.split > h2,.split > p,.press-summary,.project > h3,.gallery-album-list) {
+    animation: ukkv-writing .44s .055s cubic-bezier(.18,.68,.25,1) both;
+  }
+  .motion-in .split > p { animation-delay: .115s; }
+  .motion-in:focus-within, .motion-in:focus-within * { animation: none; }
+
+  :is(.source,.quick-panel a,.hero-button) > :last-child { transition: transform .18s ease; }
+  :is(.source,.quick-panel a,.hero-button):is(:hover,:focus-visible) > :last-child:is(svg,span[aria-hidden="true"]) { transform: translate(2px,-2px); }
+  .quick-chevron { transition: transform .2s ease; }
+  .quick-links[open] .quick-panel { animation: ukkv-panel-open .23s ease-out both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.project,.press-list > li,.archive-teasers > article) {
+    transition: border-color .2s ease, box-shadow .22s ease;
+  }
+  :is(.project,.press-list > li,.archive-teasers > article):hover {
+    border-color: #9baa9f;
+    box-shadow: 0 7px 22px rgb(27 49 37 / .07);
+  }
+}

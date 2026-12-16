@@ -287,7 +287,8 @@ def quick_links(code, prefix):
 <p>{E(contact)}</p>
 <ul>{links}</ul>
 </div></details>
-<script defer src="{prefix}assets/quick-links.js"></script>"""
+<script defer src="{prefix}assets/quick-links.js"></script>
+<script defer src="{prefix}assets/motion.js"></script>"""
 
 def make(code):
     path, locale, langname = langs[code]
