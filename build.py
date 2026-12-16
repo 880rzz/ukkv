@@ -6,7 +6,7 @@ root = Path(__file__).parent
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
-origin = config.get('base', 'https://880rzz.github.io/ukkv/').rstrip('/')+'/'
+origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
 countries = {
 'hu': {

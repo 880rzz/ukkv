@@ -9,4 +9,4 @@ python3 build.py
 python3 -m http.server 8113
 ```
 
-The generated HTML is committed for static hosting. If the deployment URL differs from the GitHub Pages project URL, update `base` in `links.json`, then regenerate the canonical, Open Graph and hreflang metadata. No runtime scripts, tracking, cookies, external fonts, form submissions, addresses or private dossier records. The decorative vector artwork is local. No deployment configuration is included.
+The generated HTML is committed for static hosting. The intended canonical origin is `https://ukkv.vipach.at/`. The one-line `CNAME` records the intended GitHub Pages custom domain; the repository file alone does not establish DNS ownership, HTTPS availability or a live deployment. If the canonical domain changes, update `base` in `links.json` and the fallback in `build.py`, then regenerate the canonical, Open Graph and hreflang metadata. No runtime scripts, tracking, cookies, external fonts, form submissions, addresses or private dossier records. The decorative vector artwork is local. No deployment workflow or DNS credentials are included.
