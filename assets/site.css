@@ -2664,3 +2664,105 @@ a:focus-visible { outline: 2px solid var(--uk-purple-dark) !important; outline-o
     transform: none !important;
   }
 }
+
+
+/* Cinematic full-bleed opening inspired by Burgtheater's moving-image-led
+   presentation; retain UKKV's lilac identity and original content. */
+.hero.hero--film {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(78vh, 780px);
+  overflow: hidden;
+  padding-block: clamp(5rem, 10vw, 9rem) !important;
+  background: #80658c !important;
+  color: #fff !important;
+}
+.hero--film .hero-film {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  background: #80658c url("ukkv-social.jpg") center / cover no-repeat;
+}
+.hero--film .hero-film iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(56.25vw, 100vh);
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+.hero--film .hero-film-shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(55 34 64 / .72) 0%, rgb(77 53 88 / .44) 48%, rgb(73 47 82 / .18) 100%),
+    linear-gradient(0deg, rgb(58 39 66 / .35), transparent 58%);
+}
+.hero--film .hero-grid {
+  display: block;
+  width: min(100% - 3.5rem, 78rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+.hero--film .hero-copy {
+  max-width: 52rem;
+  padding-block: clamp(1rem, 3vw, 2rem);
+}
+.hero--film .hero-copy .eyebrow {
+  color: #f2eaf5 !important;
+  letter-spacing: .18em;
+}
+.hero--film h1 {
+  max-width: 13ch;
+  color: #fff !important;
+  font-size: clamp(2.8rem, 6.3vw, 6rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.045em !important;
+}
+.hero--film .hero-horizon { color: #e7d8ed !important; }
+.hero--film .intro {
+  max-width: 43rem;
+  margin-top: 1.7rem;
+  color: #fff !important;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.75;
+}
+.hero--film .hero-button {
+  margin-top: 2rem;
+  background: #fff !important;
+  color: #594363 !important;
+  border: 1px solid rgb(255 255 255 / .85) !important;
+  border-radius: 999px !important;
+  padding-inline: 1.5rem;
+  min-height: 3.25rem;
+}
+.hero--film .hero-film-credit {
+  position: absolute;
+  right: max(1.5rem, calc((100vw - 78rem) / 2));
+  bottom: 1.25rem;
+  color: rgb(255 255 255 / .78);
+  font-size: .68rem;
+  text-decoration: none;
+  letter-spacing: .04em;
+}
+.hero--film .hero-film-credit:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 680px) {
+  .hero.hero--film { min-height: 72svh; padding-block: 4.5rem !important; }
+  .hero--film .hero-grid { width: min(100% - 2rem, 78rem); }
+  .hero--film .hero-film-shade {
+    background: linear-gradient(90deg, rgb(55 34 64 / .76), rgb(77 53 88 / .48));
+  }
+  .hero--film .hero-film-credit { right: 1rem; bottom: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--film .hero-film iframe { display: none; }
+  .hero--film .hero-film { background-image: url("ukkv-social.jpg"); }
+}
