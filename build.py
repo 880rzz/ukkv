@@ -50,7 +50,7 @@ def art_categories(code):
         ('Community & digital projects','Bécsi Szelet · DÖR · Be Smart Kids Club','A magazine, community information and digital skills initiatives – discover the existing projects.','#project-3','More initiatives')])
     }
     title, subtitle, eyebrow, items = labels[code]
-    cards = ''.join(f'<details class="art-category"><summary><span class="art-category-number">0{i}</span><span class="art-category-title">{E(item[0])}</span><span class="art-category-arrow" aria-hidden="true">↗</span></summary><div class="art-category-panel"><p class="art-category-project">{E(item[1])}</p><p>{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">→</span></a></div></details>' for i, item in enumerate(items, 1))
+    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
     return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
