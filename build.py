@@ -10,22 +10,19 @@ origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
 countries = {
 'hu': {
- 'tag':'Bécs · Ausztria · Alakuló egyesület',
- 'title':['Magyar gyökerek.','Közös horizont.'],
- 'lead':'A magyar művészetből, kultúrából és közösségi tapasztalatból indulunk. Bécsben olyan teret szeretnénk teremteni, ahol különböző korosztályok, nyelvek és alkotói nézőpontok találkoznak.',
- 'description':'Bécsben alakuló kulturális egyesület. Magyar művészet, közösségi tanulás és nemzetközi együttműködés.',
- 'nav':['Küldetés','Projektek','Akik építik'],
+ 'tag':'Bécs · Művészet és közösség',
+ 'title':['Magyar gyökerek.', 'Közös horizont.'],
+ 'lead':'Ausztria őshonos magyar közösségét, a magyar diaszpórát és Bécs nemzetközi közönségét kötjük össze. Színpadon, kiállításokon és online is utat mutatunk azokhoz a helyekhez, ahol alkotni, tanulni és találkozni lehet.',
+ 'description':'Az UKKV küldetése: összekötni Ausztria őshonos magyar közösségét, a magyar diaszpórát és Bécs nemzetközi kulturális életét.',
+ 'nav':['Küldetés', 'Projektek', 'Alapítók'],
  'cta':'Ismerje meg a projekteket',
- 'about_tag':'01 / Miért jövünk létre?',
- 'about_title':'Kultúra, amit együtt élünk meg.',
- 'about':'Ausztria őshonos magyar népcsoportja és a magyar diaszpóra más-más közösségi tapasztalatokat hoz. Az UKKV célja, hogy ezek kapcsolódhassanak egymáshoz és Bécs nemzetközi kulturális életéhez. A magyar háttér a kiindulópontunk, nem a részvétel feltétele.',
- 'pillars':[
- ('Művészet és tanulás','A zene, tánc, ének, fotográfia, grafika, művészettörténet és a digitális, köztük AI-val támogatott művészet gyerekeknek és felnőtteknek is nyithat új utakat.'),
- ('Közösségek összekötése','A Bécsi Magyar Iskolával és a Központi Szövetséggel való együttműködésben kulturális és oktatási programokat, valamint online kommunikációt és digitális felületeket szeretnénk támogatni.'),
- ('Önálló működés','Az egyesület saját programokat is tervez. A feltételek teljesülése esetén önállóan is pályázhat; a terv nem jelent megítélt támogatást vagy hivatalos közhasznúsági elismerést.')],
+ 'about_tag':'01 / Küldetésünk',
+ 'about_title':'Hogy könnyebb legyen egymásra találni.',
+ 'about':'A burgenlandi magyar közösségek, az újonnan érkező családok és a bécsi alkotók különböző tapasztalatokat hoznak. Az UKKV azért dolgozik, hogy ezekből közös programok és együttműködések szülessenek. A részvételhez nem kell magyarul beszélni.',
+ 'pillars':[('A család nem tudja, hol kezdje.', 'A DÖR térképén település szerint kereshet magyar közösségeket, oktatást és programokat. A Bécsi Szelet helyi történetekkel és kulturális hírekkel segít eligazodni.'), ('A gyerek érti a magyart, de ritkán használja.', 'A maMUT próbáin a nyelv a közös alkotás része. A Be Smart Kids Club a digitális készségeket közösségi feladatokhoz köti, hogy a fiatalok szerepet vállalhassanak a diaszpóra szervezeteiben.'), ('Az alkotó nehezen jut el új közönséghez.', 'A VIPACH kiállításai példát adnak arra, hogyan találkozhatnak művészek és nézők. Az Art Without Borders Vienna következő lépésként több országból hívna alkotókat és kulturális képviseleteket.')],
  'projects_tag':'02 / A közös munka',
- 'projects_title':'Kapcsolódások és kezdeményezések',
- 'projects_intro':'A már működő, önálló projektek mellett olyan kezdeményezéseket is bemutatunk, amelyek még alakulnak. A saját oldalukon mindig az adott projekt közzétett információi az irányadók.',
+ 'projects_title':'Hol lehet bekapcsolódni?',
+ 'projects_intro':'A már elérhető, önálló projektek és a következő lépések egy helyen. Az aktuális programokat és a részvételi feltételeket az adott projekt oldalán találja.',
  'project_info':[
  ('Színpad','maMUT · Bécsi Magyar Musical Társulat','Zenés színház, ahol a magyar nyelv és a közös alkotás élő gyakorlattá válik. A próbától az előadásig a történetmesélés, az ének és a színpadi jelenlét kap teret.'),
  ('Fotográfia és kiállítás','VIPACH · Vienna Photo Art & Creative Hub','Kortárs fotográfiai és vizuális művészeti közeg Bécsben. Kiállítások és alkotói találkozások, amelyek párbeszédet indítanak kép, művész és közönség között.'),
@@ -33,32 +30,32 @@ countries = {
  ('Digitális térkép','DÖR · Diaszpóra Ökoszisztéma Rendszer','A magyar közösségek, programok és tanulási lehetőségek kereshető térképe. A cél, hogy egy család vagy szervezet gyorsan megtalálja a neki fontos hivatalos forrást.'),
  ('Ifjúság','Be Smart Kids Club','Olyan fiataloknak szóló kezdeményezés, amely a digitális készségeket közösségi feladatokkal köti össze. A résztvevők kipróbálhatják, hogyan vihető tovább a diaszpóra egyesületeinek munkája.'),
  ('Kiállítási terv','Art Without Borders Vienna','Tervezett bécsi kiállítássorozat és digitális galéria. Különböző országok Bécsben működő művészeit és kulturális, diplomáciai szereplőit hívná párbeszédre. Az önálló weboldal később készül.')],
- 'team_tag':'03 / Felelősség',
- 'team_title':'Akik építik',
- 'team_text':'Az alakuló egyesületben a tisztségek az alapítási tervezet szerint szerepelnek. Az egyesületi feladatok elkülönülnek az önálló szakmai és kereskedelmi tevékenységektől.',
- 'anna_role':'A tervezet szerinti elnök',
- 'anna':'Hierholcz Anna 2024-ben alapította a maMUT társulatot, amelynek művészeti vezetője. A bécsi Art Rotation képzésein musicalénekléssel és színpadi, illetve filmes szerepformálással foglalkozott. A Bécsi Magyar Iskolában musicalfoglalkozást is vezet.',
- 'norbi_role':'A tervezet szerinti pénztáros',
- 'norbi':'Bánhalmi Norbert fotográfus és a VIPACH alapítója. A tervezet szerint az egyesület pénzügyi nyilvántartásáért és beszámolási feladataiért felel.',
+ 'team_tag':'03 / Alapítói portrék',
+ 'team_title':'Két pálya, közös ügy.',
+ 'team_text':'Anna a színpad és a művészeti nevelés, Norbert a fotográfia és a közösségi technológia felől érkezik. Az alapítói szerepek mellett megmutatjuk azt a munkát is, amelyre az UKKV épít.',
+ 'anna_role':'Alapító · elnöki feladatkör',
+ 'anna':'Hierholcz Anna a budapesti Balett Intézet növendékeként kezdett, első színpadi fellépése az Erkel Színházban volt. A bécsi Art Rotation műhelyben musicaléneklést és színpadi, illetve filmes szerepformálást tanult. Játszott a Svung Bécsi Magyar Színházban, és az improvizáció felé is nyitott a bécsi Flash Theaterben.',
+ 'norbi_role':'Alapító · pénztárosi feladatkör',
+ 'norbi':'Bánhalmi Norbert 1999 óta foglalkozik fotográfiával. Informatikai háttérrel indult, 2006-ban létrehozta a HIPStudiót, később a New York Institute of Photography képzésén tanult. Bécs és Budapest között dolgozik; portréiban és dokumentarista munkáiban az identitás és a közösségi emlékezet foglalkoztatja.',
  'learn':'A projektről', 'elsewhere':'Megnyitás más nyelven', 'hungarian':'Megnyitás magyarul', 'soon':'Önálló oldal később',
  'first':'maMUT · Társulat', 'second':'Bécsi Magyar Iskola · Tanárok',
- 'footer':'Alakuló kulturális kezdeményezés. Ez a bemutatkozás nem nyilvántartási igazolás és nem támogatási felhívás.',
+ 'footer':'UKKV Wien · Magyar művészet, közösségi tanulás és nemzetközi párbeszéd.',
+ 'anna_more':'2024-ben létrehozta a maMUT-ot, amelynek művészeti vezetője. A Bécsi Magyar Iskolában musicalfoglalkozást vezet; a Lola álomképei rendezőjeként a gyerekekkel végzett színpadi munka is megismerhető. A Bécsi Egyetemen szerzett közgazdasági végzettsége a szervezési és kommunikációs munkáját is segíti.',
+ 'norbi_more':'A VIPACH alapítójaként kortárs fotográfiai kiállításoknak teremt teret. A Bécsi Magyar Iskolában gyerekekkel és felnőttekkel dolgozik: azt tanítja, hogyan lesz a technikából saját látásmód és a képből történet. Az UKKV pénztárosi feladatköre a pénzügyi nyilvántartás és a beszámolás.',
+ 'legal':'Az egyesület nyilvántartásba vételét ez az oldal nem igazolja.',
  'privacy':'Az oldal nem használ analitikát vagy hirdetési sütit. A külső oldalakon azok saját adatvédelmi feltételei érvényesek.',
  'skip':'Ugrás a tartalomra'},
 'de': {
- 'tag':'Wien · Österreich · Verein in Gründung',
- 'title':['Ungarische Wurzeln.','Ein gemeinsamer Horizont.'],
- 'lead':'Wir gehen von ungarischer Kunst, Kultur und Gemeinschaftserfahrung aus. In Wien wollen wir einen Ort schaffen, an dem Generationen, Sprachen und künstlerische Perspektiven zusammenkommen.',
- 'description':'Ein Kulturverein in Gründung in Wien. Ungarische Kunst, gemeinsames Lernen und internationaler Austausch.',
- 'nav':['Unser Anliegen','Projekte','Verantwortung'], 'cta':'Projekte kennenlernen',
- 'about_tag':'01 / Warum es uns braucht', 'about_title':'Kultur, die wir gemeinsam erleben.',
- 'about':'Die autochthone ungarische Volksgruppe und die ungarische Diaspora in Österreich bringen unterschiedliche Erfahrungen mit. UKKV möchte sie untereinander und mit dem internationalen Kulturleben Wiens verbinden. Unser ungarischer Hintergrund ist Ausgangspunkt, keine Voraussetzung für die Teilnahme.',
- 'pillars':[
- ('Kunst und Vermittlung','Musik, Tanz, Gesang, Fotografie, Grafik, Kunstgeschichte und digitale, auch KI-gestützte Kunst eröffnen Kindern und Erwachsenen neue Zugänge.'),
- ('Gemeinschaften verbinden','Wir möchten mit der Ungarischen Schule in Wien und dem Zentralverband ungarischer Vereine zusammenarbeiten: bei Bildungs- und Kulturprojekten ebenso wie bei Kommunikation, digitalen Angeboten und deren Betreuung.'),
- ('Eigenständig arbeiten','Der Verein plant eigene Vorhaben und kann, sobald die Voraussetzungen erfüllt sind, selbst Förderanträge stellen. Das Konzept bedeutet weder eine Förderzusage noch eine behördliche Anerkennung als gemeinnützig.')],
- 'projects_tag':'02 / Was uns verbindet', 'projects_title':'Projekte und Initiativen',
- 'projects_intro':'Bestehende eigenständige Projekte stehen hier neben geplanten Vorhaben. Maßgeblich für Veranstaltungen und Angebote sind die Informationen auf den jeweiligen Projektseiten.',
+ 'tag':'Wien · Kunst und Gemeinschaft',
+ 'title':['Ungarische Wurzeln.', 'Ein gemeinsamer Horizont.'],
+ 'lead':'Wir verbinden die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und Wiens internationales Publikum. Auf der Bühne, in Ausstellungen und im Netz zeigen wir, wo Menschen gemeinsam gestalten, lernen und einander begegnen können.',
+ 'description':'UKKV verbindet die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und das internationale Kulturleben Wiens.',
+ 'nav':['Unser Anliegen', 'Projekte', 'Gründungsteam'], 'cta':'Projekte kennenlernen',
+ 'about_tag':'01 / Unser Anliegen', 'about_title':'Damit Menschen leichter zueinanderfinden.',
+ 'about':'Ungarische Gemeinschaften im Burgenland, neu zugezogene Familien und Wiener Kunstschaffende bringen unterschiedliche Erfahrungen mit. UKKV arbeitet daran, daraus gemeinsame Vorhaben zu entwickeln. Ungarischkenntnisse sind keine Voraussetzung für die Teilnahme.',
+ 'pillars':[('Familien wissen nicht, wo sie anfangen sollen.', 'Auf der DÖR-Karte finden sie nach Ort ungarische Gemeinschaften, Bildungsangebote und Veranstaltungen. Das Magazin Bécsi Szelet bietet Orientierung mit Geschichten und Kulturhinweisen aus Wien.'), ('Kinder verstehen Ungarisch, sprechen es aber selten.', 'Bei maMUT gehört die Sprache zum gemeinsamen Theaterspiel. Der Be Smart Kids Club verbindet digitale Fertigkeiten mit konkreten Aufgaben, über die Jugendliche in Diasporavereinen mitwirken können.'), ('Kunstschaffende erreichen schwer ein neues Publikum.', 'VIPACH zeigt mit seinen Ausstellungen, wie Kunstschaffende und Publikum zusammenkommen. Art Without Borders Vienna soll im nächsten Schritt Kunstschaffende und Kulturvertretungen mehrerer Länder einladen.')],
+ 'projects_tag':'02 / Was uns verbindet', 'projects_title':'Wo Sie mitmachen können',
+ 'projects_intro':'Hier finden Sie eigenständige, bereits zugängliche Projekte und geplante Vorhaben. Aktuelle Termine und Teilnahmebedingungen stehen auf den jeweiligen Projektseiten.',
  'project_info':[
  ('Bühne','maMUT · Ungarische Musicalgruppe in Wien','Musiktheater als gemeinsamer, lebendiger Zugang zur ungarischen Sprache. Von der Probe bis zur Aufführung geht es um Geschichten, Gesang und Präsenz auf der Bühne.'),
  ('Fotografie und Ausstellung','VIPACH · Vienna Photo Art & Creative Hub','Ein Wiener Raum für zeitgenössische Fotografie und visuelle Kunst. Ausstellungen und Begegnungen bringen Werke, Kunstschaffende und Publikum miteinander ins Gespräch.'),
@@ -66,31 +63,31 @@ countries = {
  ('Digitale Karte','DÖR · Diaszpóra Ökoszisztéma Rendszer','Eine durchsuchbare Karte zu ungarischen Gemeinschaften, Veranstaltungen und Bildungsangeboten. Familien und Organisationen sollen die jeweils passende offizielle Quelle schnell finden.'),
  ('Jugend','Be Smart Kids Club','Die Initiative verbindet digitale Kompetenzen junger Menschen mit Aufgaben für die Gemeinschaft. So können Jugendliche erproben, wie sie die Arbeit von Vereinen in der Diaspora mitgestalten und weiterführen.'),
  ('Ausstellungsprojekt in Planung','Art Without Borders Vienna','Eine geplante Wiener Ausstellungsreihe und digitale Galerie. Sie soll hier tätige Kunstschaffende sowie Kultur- und Diplomatievertretungen aus verschiedenen Ländern zum Austausch einladen. Eine eigene Website ist vorgesehen.')],
- 'team_tag':'03 / Wer Verantwortung übernimmt', 'team_title':'Wer den Verein aufbaut',
- 'team_text':'Die Funktionen entsprechen dem Gründungsentwurf. Vereinsaufgaben bleiben von eigenständiger beruflicher oder gewerblicher Tätigkeit getrennt.',
- 'anna_role':'Vorgesehene Obfrau',
- 'anna':'Anna Hierholcz gründete 2024 die Musicalgruppe maMUT und leitet sie künstlerisch. Bei Art Rotation Wien absolvierte sie Kurse in Musicalgesang sowie in Rollenentwicklung für Bühne und Film. Sie leitet auch eine Musicalgruppe an der Ungarischen Schule in Wien.',
- 'norbi_role':'Vorgesehener Kassier',
- 'norbi':'Norbert Bánhalmi ist Fotograf und Gründer von VIPACH. Laut Entwurf soll er im Verein die Finanzaufzeichnungen und die Berichterstattung übernehmen.',
+ 'team_tag':'03 / Gründungsteam', 'team_title':'Zwei Wege, ein gemeinsames Anliegen.',
+ 'team_text':'Anna bringt Erfahrung von der Bühne und aus der Kunstvermittlung mit; Norbert verbindet Fotografie und digitale Gemeinschaftsprojekte. Ihre bisherige Arbeit zeigt, worauf UKKV aufbaut.',
+ 'anna_role':'Mitgründerin · Aufgaben der Obfrau',
+ 'anna':'Anna Hierholcz begann am Budapester Ballettinstitut und trat erstmals im Erkel-Theater auf. Bei Art Rotation Wien vertiefte sie Musicalgesang und Rollengestaltung für Bühne und Film. Sie spielte am ungarischen Theater Svung in Wien und widmete sich am Flash Theater auch der Improvisation.',
+ 'norbi_role':'Mitgründer · Aufgaben des Kassiers',
+ 'norbi':'Norbert Bánhalmi arbeitet seit 1999 mit Fotografie. Er kommt aus der Informatik, gründete 2006 HIPStúdió und absolvierte später eine Ausbildung am New York Institute of Photography. Er arbeitet zwischen Wien und Budapest und beschäftigt sich in Porträts und dokumentarischen Arbeiten mit Identität und gemeinschaftlicher Erinnerung.',
  'learn':'Zum Projekt', 'elsewhere':'In anderer Sprache öffnen', 'hungarian':'Auf Ungarisch öffnen', 'soon':'Eigene Seite in Planung',
  'first':'maMUT · Ensemble', 'second':'Ungarische Schule in Wien · Lehrkräfte',
- 'footer':'Kulturinitiative in Gründung. Diese Vorstellung ist weder ein Registerauszug noch ein Förderaufruf.',
+ 'footer':'UKKV Wien · Ungarische Kunst, gemeinsames Lernen und internationaler Dialog.',
+ 'anna_more':'2024 gründete sie die Musicalgruppe maMUT, die sie künstlerisch leitet. An der Ungarischen Schule in Wien betreut sie eine Musicalgruppe; ihre Arbeit mit Kindern auf der Bühne zeigt sich etwa in der Regie von Lola álomképei. Ihr wirtschaftswissenschaftlicher Abschluss an der Universität Wien ergänzt ihre künstlerische Erfahrung um Organisation und Kommunikation.',
+ 'norbi_more':'Als Gründer von VIPACH schafft er Raum für zeitgenössische Fotoausstellungen. An der Ungarischen Schule in Wien arbeitet er mit Kindern und Erwachsenen und vermittelt, wie aus Technik ein eigener Blick und aus Bildern Geschichten werden. Zur Aufgabe des Kassiers gehören Finanzaufzeichnungen und Berichterstattung.',
+ 'legal':'Diese Website ist kein Nachweis der Vereinseintragung.',
  'privacy':'Diese Website setzt keine Analyse- oder Werbe-Cookies ein. Für externe Seiten gelten deren eigene Datenschutzinformationen.',
  'skip':'Zum Inhalt springen'},
 'en': {
- 'tag':'Vienna · Austria · Association in formation',
- 'title':['Hungarian roots.','A shared horizon.'],
- 'lead':'We start with Hungarian art, culture and community experience. In Vienna, we want to create a place where generations, languages and artistic perspectives meet.',
- 'description':'A Vienna cultural association in formation, bringing Hungarian art, shared learning and international exchange together.',
- 'nav':['Our purpose','Projects','People'], 'cta':'Explore the projects',
- 'about_tag':'01 / Why we are forming', 'about_title':'Culture we experience together.',
- 'about':'Austria’s autochthonous Hungarian minority and the Hungarian diaspora bring different experiences of community life. UKKV aims to connect them with one another and with Vienna’s international cultural life. Our Hungarian background is the starting point, not a condition for taking part.',
- 'pillars':[
- ('Arts and learning','Music, dance, singing, photography, graphic art, art history and digital practice, including AI-assisted art, can open new doors for children and adults.'),
- ('Connecting communities','We aim to support the Hungarian School in Vienna and the Central Association of Hungarian Organisations with cultural and educational projects, online communication and digital platforms.'),
- ('Working independently','The association plans its own programmes and may apply independently for grants when it meets the relevant conditions. The proposal does not imply funding or official recognition as a charity.')],
- 'projects_tag':'02 / What brings us together', 'projects_title':'Projects and initiatives',
- 'projects_intro':'Established independent projects sit alongside work still in development. Each project’s own site remains the source for its programmes and event information.',
+ 'tag':'Vienna · Art and community',
+ 'title':['Hungarian roots.', 'A shared horizon.'],
+ 'lead':'We bring Austria’s historic Hungarian minority, the Hungarian diaspora and Vienna’s international public together. On stage, in galleries and online, we help people find places to make art, learn and meet.',
+ 'description':'UKKV connects Austria’s historic Hungarian minority and the Hungarian diaspora with Vienna’s international cultural life.',
+ 'nav':['Mission', 'Projects', 'Founders'], 'cta':'Explore the projects',
+ 'about_tag':'01 / Our mission', 'about_title':'Making it easier to find one another.',
+ 'about':'Hungarian communities in Burgenland, newly arrived families and artists in Vienna bring different experiences. UKKV works to turn those experiences into shared projects. You do not have to speak Hungarian to take part.',
+ 'pillars':[('Families don’t know where to start.', 'On the DÖR map, they can search by location for Hungarian communities, learning opportunities and events. Bécsi Szelet helps readers find their way through Vienna with local stories and cultural news.'), ('Children understand Hungarian but rarely use it.', 'At maMUT rehearsals, the language is part of making theatre together. Be Smart Kids Club connects digital skills with practical tasks that help young people take a role in diaspora organisations.'), ('Artists struggle to reach new audiences.', 'VIPACH exhibitions show how artists can meet new audiences. The next step, Art Without Borders Vienna, would invite artists and cultural representatives from several countries to take part.')],
+ 'projects_tag':'02 / What brings us together', 'projects_title':'Where to get involved',
+ 'projects_intro':'Explore independent projects already open to the public and see what is planned next. Visit each project’s own site for dates and ways to take part.',
  'project_info':[
  ('On stage','maMUT · Hungarian Musical Theatre in Vienna','Music theatre gives the Hungarian language a place in shared creative practice. Rehearsals and performances bring together storytelling, singing and stagecraft.'),
  ('Photography and exhibitions','VIPACH · Vienna Photo Art & Creative Hub','A Vienna space for contemporary photography and visual art. Exhibitions and encounters invite conversation between artists, their work and the people who come to see it.'),
@@ -98,15 +95,18 @@ countries = {
  ('Digital map','DÖR · Hungarian Diaspora Map','A searchable map of Hungarian communities, events and learning opportunities. It helps families and organisations find the right official source quickly.'),
  ('Young people','Be Smart Kids Club','The initiative connects young people’s digital skills with practical community work. Participants can explore how to carry forward the work of diaspora associations.'),
  ('Proposed exhibition series','Art Without Borders Vienna','A planned Vienna exhibition series and digital gallery. It would bring together artists based in Vienna and cultural and diplomatic representatives of different countries. A dedicated website is planned.')],
- 'team_tag':'03 / Who takes responsibility', 'team_title':'The people building it',
- 'team_text':'The roles shown reflect the founding proposal. Work for the association is kept separate from independent professional or commercial activity.',
- 'anna_role':'Proposed chair',
- 'anna':'Anna Hierholcz founded the maMUT musical theatre group in 2024 and serves as its artistic director. At Art Rotation Vienna she took courses in musical theatre singing and role development for stage and screen. She also leads a musical theatre group at the Hungarian School in Vienna.',
- 'norbi_role':'Proposed treasurer',
- 'norbi':'Norbert Bánhalmi is a photographer and the founder of VIPACH. Under the proposal, he would be responsible for the association’s financial records and reporting.',
+ 'team_tag':'03 / Founders', 'team_title':'Two paths, one shared purpose.',
+ 'team_text':'Anna comes from theatre and arts education. Norbert combines photography with digital community work. Their track records show what UKKV is building on.',
+ 'anna_role':'Co-founder · chair responsibilities',
+ 'anna':'Anna Hierholcz began at the Budapest Ballet Institute and first performed at the Erkel Theatre. At Art Rotation Vienna she studied musical theatre singing and role development for stage and screen. She performed with Vienna’s Hungarian theatre company Svung and explored improvisation with Flash Theater.',
+ 'norbi_role':'Co-founder · treasurer responsibilities',
+ 'norbi':'Norbert Bánhalmi has worked in photography since 1999. He began in information technology, founded HIPStúdió in 2006 and later trained at the New York Institute of Photography. He works between Vienna and Budapest. His portrait and documentary work explores identity and collective memory.',
  'learn':'Visit project', 'elsewhere':'Open in another language', 'hungarian':'Open in Hungarian', 'soon':'Dedicated website planned',
  'first':'maMUT · Ensemble', 'second':'Hungarian School in Vienna · Teachers',
- 'footer':'A cultural initiative in formation. This overview is not a registration certificate or a call for funding.',
+ 'footer':'UKKV Wien · Hungarian art, shared learning and international dialogue.',
+ 'anna_more':'In 2024 she founded maMUT, where she is artistic director. She leads a musical theatre group at the Hungarian School in Vienna; her direction of Lola álomképei is an example of her work with children on stage. Her economics degree from the University of Vienna complements her artistic experience with skills in organisation and communication.',
+ 'norbi_more':'As the founder of VIPACH, he creates space for contemporary photography exhibitions. At the Hungarian School in Vienna, he teaches children and adults how to turn technical skills into a point of view and images into stories. The treasurer’s remit covers financial records and reporting.',
+ 'legal':'This website does not confirm registration of the association.',
  'privacy':'This site does not use advertising or analytics cookies. External sites have their own privacy information.',
  'skip':'Skip to content'}
 }
@@ -125,7 +125,8 @@ def make(code):
     navigation = ''.join(f'<a href="#{key}">{E(label)}</a>' for key,label in zip(navanchors,d['nav']))
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
-    pillars = ''.join(f'<article><h3>{E(title)}</h3><p>{E(desc)}</p></article>' for title,desc in d['pillars'])
+    label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
+    pillars = ''.join(f'<article><p class="eyebrow">{i:02d} / {E(label)}</p><h3>{E(title)}</h3><p class="solution">{E(desc)}</p></article>' for i,(title,desc) in enumerate(d['pillars'],1))
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
@@ -138,6 +139,7 @@ def make(code):
       'en':'An independently operated commercial service, not a UKKV programme.',
     }[code]
     school_href={'hu':'https://tanarok.magyariskola.at/#hierholcz-anna','de':'https://tanarok.magyariskola.at/de/#hierholcz-anna','en':'https://tanarok.magyariskola.at/en/#hierholcz-anna'}[code]
+    norbi_school_href=school_href.replace('#hierholcz-anna','#banhalmi-norbert')
     for i, (kind, title, note) in enumerate(d['project_info']):
         selected=config.get('projects',{}).get(str(i),{}).get(slug)
         url, other=selected if selected else defaults[i]
@@ -177,7 +179,7 @@ def make(code):
 <h1>{E(d['title'][0])}<br><em>{E(d['title'][1])}</em></h1>
 <p class="intro">{E(d['lead'])}</p>
 <a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
-<div class="hero-art" aria-hidden="true"><img src="{prefix}assets/horizon.svg" width="500" height="530" alt=""><span>UKKV / WIEN</span></div>
+<figure class="hero-art"><img src="{prefix}assets/ukkv-logo.svg" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 <section class="section" id="purpose"><div class="shell"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{E(d['about_title'])}</h2><p>{E(d['about'])}</p></div><div class="pillars">{pillars}</div></div></section>
@@ -189,11 +191,11 @@ def make(code):
 <section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{E(d['team_title'])}</h2><p>{E(d['team_text'])}</p></div>
 <div class="people">
-<article><p class="tag">{E(d['anna_role'])}</p><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article><p class="tag">{E(d['norbi_role'])}</p><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a></div></article>
+<article id="hierholcz-anna"><p class="tag">{E(d['anna_role'])}</p><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
+<article id="banhalmi-norbert"><p class="tag">{E(d['norbi_role'])}</p><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><p>{E(d['privacy'])}</p></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
