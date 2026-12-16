@@ -5,7 +5,11 @@ from hashlib import sha256
 from urllib.parse import urlsplit
 
 root = Path(__file__).parent
-style_version = sha256((root / 'assets/site.css').read_bytes()).hexdigest()[:10]
+def asset_version(name):
+    return sha256((root / 'assets' / name).read_bytes()).hexdigest()[:10]
+
+style_version = asset_version("site.css")
+logo_version = asset_version("ukkv-logo.svg")
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
@@ -359,6 +363,7 @@ def make(code):
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(name)}"><meta property="og:description" content="{href(d["description"])}"><meta property="og:url" content="{href(canonical)}">
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
@@ -373,7 +378,7 @@ def make(code):
 <h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
 <p class="intro">{emphasis(d['lead'],code)}</p>
 <a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
-<figure class="hero-art"><img src="{prefix}assets/ukkv-logo.svg" width="1520" height="930" alt="{E(name)}"></figure>
+<figure class="hero-art"><img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div></div><div class="pillars">{pillars}</div>
@@ -398,7 +403,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
@@ -433,6 +438,7 @@ def make_archive(code):
 {alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+archive_paths["hu"])}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(ar[0])} | {E(name)}"><meta property="og:description" content="{href(pr[3])}"><meta property="og:url" content="{href(canonical)}">
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
@@ -465,7 +471,7 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, prefix, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 <script defer src="{prefix}assets/press-previews.js"></script>
 </body></html>'''

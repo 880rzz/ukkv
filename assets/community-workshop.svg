@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1720" height="575" viewBox="0 0 1720 575" aria-hidden="true">
 <defs>
   <pattern id="lean" width="9" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-   <path d="M1 0v11M4 3v5M7 1v6" stroke="#698071" stroke-width=".58" opacity=".58"/>
+   <path d="M1 0v11M4 3v5M7 1v6" stroke="#5c315e" stroke-width=".58" opacity=".58"/>
   </pattern>
   <pattern id="shade" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-   <path d="M1 0v8M4 2v3M8 1v5" stroke="#698071" stroke-width=".65" opacity=".46"/>
+   <path d="M1 0v8M4 2v3M8 1v5" stroke="#5c315e" stroke-width=".65" opacity=".46"/>
   </pattern>
   <linearGradient id="fade" x2="0" y2="1" gradientUnits="objectBoundingBox">
    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
@@ -14,7 +14,7 @@
   </linearGradient>
   <mask id="paper" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="550"><path fill="url(#fade)" d="M0 0h1000v550H0z"/></mask>
  </defs>
-<g transform="translate(475 24) scale(.87)"><g mask="url(#paper)" transform="translate(7 -1)" fill="none" stroke="#698071" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(475 24) scale(.87)"><g mask="url(#paper)" transform="translate(7 -1)" fill="none" stroke="#5c315e" stroke-linecap="round" stroke-linejoin="round">
   <!-- A few lightly drawn frames and the lines of a shared room. -->
   <g stroke-width="1.25" opacity=".3">
    <path d="M122 280V124c0-51 44-81 101-83m14 2c54 4 91 40 91 84v54M135 274V128c0-42 33-73 77-77m35 4c43 6 69 38 70 76v48"/>
@@ -69,7 +69,7 @@
  </g>
 </g>
 <!-- Music, voice, dance and theatre are part of the same room. -->
-<g fill="none" stroke="#698071" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#5c315e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
  <g opacity=".39" stroke-width="1.25">
    <path d="M37 476 495 460M53 491l427-14m-404 31 353-11m-384-181V131q8-46 51-65m-41 248V139q9-42 45-60M400 240v-85q2-36 37-41m84 63v-25q-3-31-32-37m-78 102v-61q4-23 27-27m65 52v-23q-2-26-23-30"/>
    <path d="M159 124v66l54 1v-66zm7 7 39 1v50l-40-1m6-13 12-15 17 10m35-29 45 4v57l-46-4zm7 6 30 3v45l-31-3m4-16 12-14 11 7"/>
