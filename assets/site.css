@@ -1500,7 +1500,8 @@ main > section:is(.section,.art-categories,#purpose,#people) .section-intro :is(
 main > .art-categories .art-categories-heading :is(h2,p):not(.eyebrow) { color:var(--editorial-on-dark); }
 main > section:is(.section,.art-categories,#purpose,#people) :is(.section-intro,.art-categories-heading) .eyebrow { color:var(--editorial-soft); }
 :is(.section-intro,.art-categories-heading) :is(h1,h2) { font-family:var(--font-ui);font-weight:680;line-height:1.19; }
-:is(.section-intro,.art-categories-heading) h2 { font-size:var(--editorial-title); }
+:is(.section-intro,.art-categories-heading) h2,
+.section-intro .split h2 { font-size:var(--editorial-title); }
 :is(.section-intro,.art-categories-heading) p:not(.eyebrow) { font-size:var(--editorial-description);line-height:1.62; }
 .section-intro .section-icon { color:var(--turquoise); }
 .events-intro h2 { display:flex;align-items:baseline;gap:.62rem; }
