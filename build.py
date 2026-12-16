@@ -383,6 +383,8 @@ quick_links_ui = {
 
 def quick_links(code, prefix):
     label, news, news_note, contact = quick_links_ui[code]
+    map_label = {'hu': 'Cím és térkép', 'de': 'Adresse und Karte', 'en': 'Address and map'}[code]
+    map_pin = '<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>'
     bubble = '<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.9 7.9 0 0 1-8 7.8 8.3 8.3 0 0 1-3.2-.6L4 20l1.2-4.1A7.6 7.6 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M9 11.5h6"/></svg>'
     chevron = '<svg class="quick-chevron" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>'
     people = (('Bánhalmi Norbert', '4367761655592'), ('Hierholcz Anna', '4367761950337'))
@@ -395,7 +397,9 @@ def quick_links(code, prefix):
 <div class="quick-panel">
 <a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
 <p>{E(contact)}</p>
-<ul>{links}</ul>
+<ul>{links}
+<li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer">{map_pin}<span>{E(map_label)}<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span>{arrow}</a></li>
+</ul>
 </div></details>
 <script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js"></script>"""

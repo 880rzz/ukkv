@@ -59,6 +59,13 @@ h1 { font-size: var(--heading-1); line-height: 1.14; letter-spacing: -.031em }
 .hero-button:focus-visible { outline-color: var(--paper) }
 .hero-button:hover { background: var(--paper) }
 .section { padding-block: clamp(2.65rem, 5.65vw, 5.2rem) }
+/* Pale contour lines sit behind the content, never over cards or photos. */
+main > .section {
+  background-image: url("paper-contours.svg");
+  background-position: right top;
+  background-repeat: no-repeat;
+  background-size: clamp(42rem, 100vw, 102rem) auto;
+}
 .section .eyebrow { margin-bottom: .8rem }
 .split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr); gap: clamp(1.4rem, 5vw, 5rem); align-items: start; margin-bottom: 2.45rem }
 .split > p { max-width: 56ch; color: var(--muted); font-size: 1.02rem }
@@ -73,7 +80,7 @@ h3 { font-size: clamp(1.1rem, 1rem + .42vw, 1.3rem); line-height: 1.22; letter-s
 .pillars, .projects, .people { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2.5vw, 2.1rem) }
 .pillars article { background: var(--white); border: 1px solid var(--line); border-top: 1px solid var(--turquoise); border-radius: var(--radius); padding: var(--space-card); }
 .pillars .solution, .project p, .people article p:not(.tag) { color: var(--muted); margin-top: var(--space-copy); line-height: 1.78 }
-.section-projects { background: var(--panel); border-block: 1px solid var(--line) }
+.section-projects { background-color: var(--panel); border-block: 1px solid var(--line) }
 .project { display: flex; flex-direction: column; align-items: flex-start; padding: var(--space-card); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius) }
 .project-top { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; margin-bottom: .8rem; padding-bottom: .52rem; border-bottom: 1px solid var(--line) }
 .project-no { color: var(--muted) }

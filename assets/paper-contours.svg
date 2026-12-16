@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" fill="none">
+  <defs>
+    <linearGradient id="plum" x1="1440" y1="30" x2="525" y2="527" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5c315e" stop-opacity=".14"/>
+      <stop offset=".58" stop-color="#5c315e" stop-opacity=".058"/>
+      <stop offset="1" stop-color="#5c315e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="1440" y1="90" x2="615" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#187a72" stop-opacity=".10"/>
+      <stop offset=".63" stop-color="#187a72" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#187a72" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#plum)" stroke-width="1">
+    <path d="M1500 4c-156 30-209 82-275 161-87 105-239 173-397 214-119 31-209 64-327 132"/>
+    <path d="M1506 29c-150 27-203 74-268 151-89 105-236 175-403 218-129 33-213 69-325 135"/>
+    <path d="M1512 55c-146 23-193 67-261 144-90 102-237 180-410 220-121 28-210 65-324 140"/>
+    <path d="M1519 82c-142 18-189 59-256 136-88 101-236 181-413 225-125 31-211 69-327 140"/>
+    <path d="M1525 112c-140 15-182 51-249 125-93 102-239 185-421 229-132 31-215 71-325 142"/>
+  </g>
+  <g stroke="url(#aqua)" stroke-width="1">
+    <path d="M1490 153c-163 14-181 178-304 248-141 79-336 49-499 133-99 52-153 113-199 181"/>
+    <path d="M1495 180c-161 14-176 162-301 243-136 89-330 60-493 140-92 45-151 104-193 162"/>
+    <path d="M1500 207c-159 13-171 142-296 226-138 93-327 72-487 153-93 47-142 92-189 154"/>
+  </g>
+</svg>
