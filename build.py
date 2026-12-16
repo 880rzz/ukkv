@@ -51,7 +51,7 @@ def art_categories(code):
     }
     title, subtitle, eyebrow, items = labels[code]
     cards = ''.join(f'<details class="art-category"><summary><span class="art-category-number">0{i}</span><span class="art-category-title">{E(item[0])}</span><span class="art-category-arrow" aria-hidden="true">↗</span></summary><div class="art-category-panel"><p class="art-category-project">{E(item[1])}</p><p>{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">→</span></a></div></details>' for i, item in enumerate(items, 1))
-    return f'<section class="art-categories" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
+    return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
@@ -471,8 +471,13 @@ def make(code):
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','projects','people','press']
-    navigation = section_navigation(zip(navanchors,d['nav']+[press_ui[code][0]]), {'press': prefix+archive})
+    navanchors = ['purpose','what-we-do','projects','project-6','press']
+    navlabels = {
+        'hu': ['Kik vagyunk', 'Mit csinálunk', 'Projektjeink', 'Terveink', 'Hírek és események'],
+        'de': ['Wer wir sind', 'Was wir tun', 'Unsere Projekte', 'Unsere Vorhaben', 'Neuigkeiten & Events'],
+        'en': ['Who we are', 'What we do', 'Our projects', 'What’s ahead', 'News & events'],
+    }[code]
+    navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
