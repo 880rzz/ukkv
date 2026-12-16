@@ -9,6 +9,20 @@ style_version = sha256((root / 'assets/site.css').read_bytes()).hexdigest()[:10]
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
+
+# Meaningful labels are always visible; line icons are mobile-only and decorative.
+nav_paths = {
+ 'purpose': '<circle cx="12" cy="12" r="8"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/>',
+ 'projects': '<rect x="3.5" y="6" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 6V4m8 2V4m-7 11 2 2 4-4"/>',
+ 'people': '<circle cx="10" cy="8" r="3"/><path d="M4 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m.5-13a3 3 0 0 1 0 6m4.5 7v-1a4 4 0 0 0-3-3.9"/>',
+ 'press': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h3m-3 4h8m-2-4h2"/>',
+ 'articles': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h3m-3 4h8m-2-4h2"/>',
+ 'documentation': '<path d="M8 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-2H8Z"/><path d="M8 12h8m-8 4h5"/>'
+}
+
+def section_navigation(items):
+    return ''.join(f'<a href="#{key}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
+
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
 countries = {
@@ -300,7 +314,7 @@ def make(code):
     prefix = '../' if path else './'
     canonical = origin+path
     navanchors = ['purpose','projects','people','press']
-    navigation = ''.join(f'<a href="#{key}">{E(label)}</a>' for key,label in zip(navanchors,d['nav']+[press_ui[code][0]]))
+    navigation = section_navigation(zip(navanchors,d['nav']+[press_ui[code][0]]))
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
@@ -348,8 +362,8 @@ def make(code):
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
-<header><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<header class="site-header"><div class="shell head">
+<a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{navigation}</nav>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
@@ -422,9 +436,9 @@ def make_archive(code):
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
-<header><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}"><a href="#articles">{E(pr[0])}</a><a href="#documentation">{E(refs['jump'])}</a></nav>
+<header class="site-header"><div class="shell head">
+<a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{section_navigation([('articles', pr[0]), ('documentation', refs['jump'])])}</nav>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
