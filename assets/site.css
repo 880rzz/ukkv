@@ -95,11 +95,10 @@ footer { background: var(--plum); color: var(--paper); border-top: 4px solid var
   html { scroll-padding-top: calc(8.35rem + env(safe-area-inset-top, 0px)) }
   .site-header .shell { grid-template-columns: minmax(0,1fr) auto; gap: .18rem .6rem; padding-block: .4rem .42rem }
   .site-nav { grid-row: 2; grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); gap: .26rem }
-  .site-nav a { min-inline-size: 0; min-height: 48px; gap: .25rem; justify-content: center; padding: .3rem .24rem; border: 1px solid rgb(248 246 240 / .38); border-radius: var(--radius); background: rgb(248 246 240 / .09); line-height: 1.17; white-space: normal; text-align: center; hyphens: auto; overflow-wrap: anywhere }
-  .site-nav a:hover, .site-nav a:focus-visible { color: var(--ink); background: var(--panel); text-decoration: none }
+  .site-nav a { min-inline-size: 0; min-height: 48px; gap: .25rem; justify-content: center; padding: .3rem .24rem; line-height: 1.17; white-space: normal; text-align: center; hyphens: auto; overflow-wrap: anywhere }
+  .site-nav a:is(:hover,:focus-visible) { color: var(--turquoise); text-decoration: underline; text-decoration-thickness: 1px }
   .site-nav a:focus-visible { outline-offset: -2px }
   .site-nav .nav-icon { display: block; flex: none; width: 1.12rem; height: 1.12rem; color: var(--turquoise) }
-  .site-nav a:is(:hover,:focus-visible) .nav-icon { color: var(--plum); }
   .hero-grid { gap: 1.7rem }
   .projects { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
