@@ -2766,3 +2766,91 @@ a:focus-visible { outline: 2px solid var(--uk-purple-dark) !important; outline-o
   .hero--film .hero-film iframe { display: none; }
   .hero--film .hero-film { background-image: url("ukkv-social.jpg"); }
 }
+
+
+/* Burgtheater-inspired colour blocking, translated into UKKV lilac.
+   Soft theatrical gradients add depth without replacing the lilac base. */
+:root {
+  --uk-gradient-lilac: linear-gradient(135deg, #eee5f3 0%, #f8f3fa 54%, #fff8f4 100%);
+  --uk-gradient-rose: linear-gradient(135deg, #f5e4eb 0%, #fbf3f5 52%, #f7edf8 100%);
+  --uk-gradient-peach: linear-gradient(135deg, #f7e8df 0%, #fbf4ef 52%, #f1e8f4 100%);
+  --uk-gradient-blue: linear-gradient(135deg, #e6eaf4 0%, #f4f2f8 56%, #f9edf0 100%);
+  --uk-gradient-plum: linear-gradient(135deg, #80658c 0%, #a184aa 52%, #c18d9c 100%);
+}
+/* The lilac remains the signature; warmer theatre tones appear as quiet
+   secondary colour fields, never as a competing full-page background. */
+.art-categories {
+  background: linear-gradient(180deg, #f4eff6 0%, #fbf9fc 100%) !important;
+  padding-block: clamp(5rem, 9vw, 8rem) !important;
+}
+.art-category-grid { gap: clamp(1rem, 2.2vw, 2rem) !important; }
+.art-category {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--uk-gradient-lilac) !important;
+  border: 1px solid #ded2e4 !important;
+  border-radius: 3px !important;
+  padding: clamp(1.5rem, 2.8vw, 2.5rem) !important;
+  box-shadow: none !important;
+}
+.art-category:nth-child(2) { background: var(--uk-gradient-rose) !important; border-color: #ead5df !important; }
+.art-category:nth-child(3) { background: var(--uk-gradient-peach) !important; border-color: #eadbd2 !important; }
+.art-category:nth-child(4) { background: var(--uk-gradient-blue) !important; border-color: #d9dce9 !important; }
+.art-category::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--uk-gradient-plum);
+}
+.art-category:nth-child(2)::before { background: linear-gradient(90deg, #a56d86, #d6a0a9, #80658c); }
+.art-category:nth-child(3)::before { background: linear-gradient(90deg, #b97860, #e1b39b, #9b7a9e); }
+.art-category:nth-child(4)::before { background: linear-gradient(90deg, #7182a8, #b49bbd, #c18d9c); }
+.art-category-title, .art-category-project, .art-category-description,
+.art-category-link, .art-category-number, .art-category-kicker {
+  color: #403747 !important;
+}
+.art-category-title { color: #594363 !important; }
+.art-category-icon { color: #80658c !important; }
+.art-category-link { border-bottom-color: #80658c !important; }
+.pillars article, .project, .people article, .archive-teasers article {
+  position: relative;
+  overflow: hidden;
+  background: var(--uk-gradient-lilac) !important;
+  border: 1px solid #ded2e4 !important;
+  border-radius: 3px !important;
+}
+.pillars article:nth-child(3n + 2), .project:nth-child(3n + 2),
+.people article:nth-child(3n + 2), .archive-teasers article:nth-child(3n + 2) {
+  background: var(--uk-gradient-rose) !important;
+}
+.pillars article:nth-child(3n), .project:nth-child(3n),
+.people article:nth-child(3n), .archive-teasers article:nth-child(3n) {
+  background: var(--uk-gradient-peach) !important;
+}
+.pillars article::before, .project::before, .people article::before,
+.archive-teasers article::before {
+  content: "";
+  display: block;
+  height: 4px;
+  margin: calc(clamp(1rem, 2vw, 1.75rem) * -1) calc(clamp(1rem, 2vw, 1.75rem) * -1) clamp(1rem, 2vw, 1.75rem);
+  background: var(--uk-gradient-plum);
+}
+.events-section .event-card {
+  background: linear-gradient(145deg, #fff 0%, #fbf8fc 70%, #f7eff8 100%) !important;
+  border-color: #ded2e4 !important;
+}
+.events-section .event-card-content { background: transparent !important; }
+.events-section .event-card h3 { color: #594363 !important; }
+.events-section .event-card-meta { border-color: #ded2e4 !important; }
+.section-projects {
+  background: linear-gradient(180deg, #f7f2f8 0%, #fbf9fc 100%) !important;
+}
+.logo-ribbon, .logo-strip, .partner-logos {
+  background: linear-gradient(90deg, #fff 0%, #f8f3fa 50%, #fff8f5 100%) !important;
+}
+@media (max-width: 760px) {
+  .art-category { padding: 1.4rem !important; }
+}
