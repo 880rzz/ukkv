@@ -252,7 +252,7 @@ def href(value):
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-def brand_metadata(code, canonical, title, description, archive=False):
+def brand_metadata(code, canonical, title, description, archive=False, founder=None):
     locale = langs[code][1]
     locales = {'hu': 'hu_HU', 'de': 'de_AT', 'en': 'en_GB'}
     identity = origin + '#ukkv'
@@ -274,7 +274,17 @@ def brand_metadata(code, canonical, title, description, archive=False):
     }
     website = {'@type': 'WebSite', '@id': origin + '#website', 'url': origin,
         'name': 'UKKV Wien', 'inLanguage': [l for _,l,_ in langs.values()], 'about': {'@id': identity}}
-    data = json.dumps({'@context': 'https://schema.org', '@graph': [organization, website, page]},
+    graph = [organization, website, page]
+    if founder:
+        record = founder_records[founder]
+        main_id = origin + founder_routes[founder]['hu'] + '#person'
+        person = {'@type':'Person', '@id':main_id, 'name':record['name'],
+                  'url':canonical, 'image':origin + 'assets/' + founder + '.webp',
+                  'description':description}
+        page.update({'@type':'ProfilePage','mainEntity':{'@id':main_id},
+                     'citation':[source[1] for source in record['sources'].values()]})
+        graph.append(person)
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                       ensure_ascii=False).replace('<', '\\u003c')
     og = origin + 'assets/ukkv-social-16x9.jpg'
     others = "".join(f'<meta property="og:locale:alternate" content="{v}">' for k,v in locales.items() if k != code)
@@ -383,6 +393,17 @@ references_ui={
 }
 flickr_examples=('72177720336845983','72177720336826772','72177720336906215','72177720337275719')
 archive_paths={'hu':'sajto/','de':'de-at/presse/','en':'en/press/'}
+founder_routes = {
+    'anna': {'hu':'alapitok/hierholcz-anna/', 'de':'de-at/gruendung/anna-hierholcz/', 'en':'en/founders/anna-hierholcz/'},
+    'norbert': {'hu':'alapitok/banhalmi-norbert/', 'de':'de-at/gruendung/norbert-banhalmi/', 'en':'en/founders/norbert-banhalmi/'},
+}
+founder_records = json.loads((root / 'founders.json').read_text(encoding='utf-8'))
+founder_ui = {
+    'hu': ('Részletes adatlap','Vissza az alapítókhoz','Az adatlapon','Források és további olvasnivaló','A másik alapító','Sajtóarchívum','Alapítói portré','Közvetlenül a forrásokhoz','A főoldalra'),
+    'de': ('Ausführliches Profil','Zurück zum Gründungsteam','Auf dieser Seite','Quellen und weiterführende Links','Das andere Gründungsprofil','Pressearchiv','Gründungsporträt','Zu den Quellen','Zur Startseite'),
+    'en': ('Read the full profile','Back to the founders','On this page','Sources and further reading','The other founder','Press archive','Founder profile','Jump to sources','Back to home'),
+}
+
 archive_ui={
  'hu': ('Sajtóarchívum','Megnyitom a sajtóarchívumot','Megnézem a fotós referenciákat','Vissza a főoldalra','cikk és beszámoló','fotós referencia'),
  'de': ('Pressearchiv','Pressearchiv öffnen','Fotoreferenzen ansehen','Zur Startseite','Beiträge und Berichte','Fotoreferenzen'),
@@ -393,6 +414,8 @@ years={
  'de': ('Gegründet 2024', 'Als Fotoklub gestartet: 2024', 'Gegründet 2023', 'Öffentliche Entwicklung seit 2026', 'Programmstart 2026', 'In Planung · noch nicht gestartet'),
  'en': ('Founded in 2024', 'Started as a photo club in 2024', 'Founded in 2023', 'Public development began in 2026', 'Programme launched in 2026', 'Planned · not yet launched'),
 }
+project_details=json.loads((root/'project-details.json').read_text(encoding='utf-8'))
+
 project_images={
  'hu': ('mamut','vipach-hero','becsi-hu','dor','besmart','awb-hu'),
  'de': ('mamut','vipach-hero','becsi-de','dor','besmart','awb-de'),
@@ -424,23 +447,19 @@ def mamut_stage(prefix, code):
 
 def vipach_film(prefix, code):
     locales = {
-        'hu': ('VIPACH bemutatkozó film', 'A videó betöltése', 'A lejátszó betöltésekor adatok kerülnek a YouTube-hoz (Google).', 'Lejátszó bezárása', 'Megnézem a YouTube-on', 'hu'),
-        'de': ('VIPACH: der Clubfilm', 'Video laden', 'Beim Laden des Players werden Daten an YouTube (Google) übertragen.', 'Player schließen', 'Auf YouTube ansehen', 'de'),
-        'en': ('VIPACH club film', 'Load video', 'Loading the player shares data with YouTube (Google).', 'Close player', 'Watch on YouTube', 'en'),
+        'hu': ('VIPACH bemutatkozó film', 'Videó betöltése (YouTube)', 'Lejátszó bezárása', 'hu'),
+        'de': ('VIPACH: der Clubfilm', 'Video laden (YouTube)', 'Player schließen', 'de'),
+        'en': ('VIPACH club film', 'Load video (YouTube)', 'Close player', 'en'),
     }
-    title,load,notice,close,external,lang=locales[code]
+    title,load,close,lang=locales[code]
     embed=f'https://www.youtube-nocookie.com/embed/Yl-cWe3HSBM?playsinline=1&rel=0&hl={lang}'
-    watch='https://www.youtube.com/watch?v=Yl-cWe3HSBM'
     return f"""<figure class="vipach-project-film" data-vipach-film data-embed="{href(embed)}" aria-label="{E(title)}">
 <div class="vipach-film-frame" data-film-frame>
 <img src="{prefix}assets/projects/vipach-hero.webp" width="960" height="536" alt="" loading="lazy" decoding="async" data-film-poster>
-<button type="button" class="vipach-film-load" aria-describedby="vipach-film-notice" data-film-load hidden>
+<button type="button" class="vipach-film-load" data-film-load hidden>
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m7 4 9 6-9 6z" fill="currentColor"/></svg>{E(load)}</button>
 </div>
-<figcaption><p id="vipach-film-notice">{E(notice)}</p><div class="vipach-film-actions">
-<a class="source" href="{href(watch)}" rel="noopener noreferrer">{E(external)}{arrow}</a>
-<button type="button" class="vipach-film-close" data-film-close hidden>{E(close)}</button>
-</div></figcaption>
+<div class="vipach-film-actions"><button type="button" class="vipach-film-close" data-film-close hidden>{E(close)}</button></div>
 <template><iframe title="{E(title)}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>
 </figure>"""
 
@@ -548,6 +567,15 @@ def emphasis(value, code, *, profile=False):
             return safe.replace(escaped,f'<strong>{escaped}</strong>',1)
     return safe
 
+def video_privacy(code):
+    label, copy = {
+        'hu':('Külső videók','A YouTube-lejátszó csak külön kérésre töltődik be. Ilyenkor a kapcsolat a YouTube (Google) szolgáltatásához jön létre, amelyre a szolgáltató adatkezelési szabályai vonatkoznak.'),
+        'de':('Externe Videos','Der YouTube-Player wird erst auf Wunsch geladen. Dann wird eine Verbindung zum Dienst YouTube (Google) hergestellt; es gelten die Datenschutzbestimmungen des Anbieters.'),
+        'en':('External videos','The YouTube player loads only when requested. This connects to YouTube (Google), whose privacy terms apply.'),
+    }[code]
+    return f'<details class="footer-video-privacy"><summary>{E(label)}</summary><p>{E(copy)}</p></details>'
+
+
 def office_address(code):
     label={
      'hu':'Székhely és kézbesítési cím',
@@ -632,13 +660,13 @@ def make(code):
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
         if i==1:
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
-        if i==1: note += ' '+vipach_note[code]
+        paragraphs = ''.join(f'<p>{emphasis(text,code,profile=True)}</p>' for text in project_details[code][i])
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
         fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}">{vipach_film(prefix,code)}<details data-project-details>' if i==1
                      else f'<details class="project project-fold" id="project-{i+1}">')
         fold_end = '</details></article>' if i==1 else '</details>'
-        projects.append(f'{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p>{emphasis(note,code)}</p><div class="project-actions">{link}</div></div>{fold_end}')
+        projects.append(f'{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p class="project-detail-lead">{emphasis(note,code)}</p>{paragraphs}<div class="project-actions">{link}</div></div>{fold_end}')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -693,8 +721,8 @@ def make(code):
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
-<article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div>{founder_bio(code, d['anna'])}{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
-<article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div>{founder_bio(code, d['norbi'])}{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
+{founder_card(code, 'anna', prefix)}
+{founder_card(code, 'norbert', prefix)}
 </div></div></section>
 
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
@@ -705,7 +733,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
@@ -784,13 +812,100 @@ def make_archive(code):
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(html+'\n',encoding='utf-8')
 
+def founder_name(code, key):
+    return founder_records[key]['name_hu' if code == 'hu' else 'name']
+
+
+def founder_card(code, key, prefix):
+    record = founder_records[key]
+    local = record[code]
+    anchor = record['anchor']
+    details_label = founder_ui[code][0]
+    return (f'<article id="{anchor}" aria-labelledby="{anchor}-heading"><div class="founder-profile">'
+            f'<img class="portrait" src="{prefix}assets/{key}.webp" width="432" height="434" alt="" loading="lazy" decoding="async">'
+            f'<h3 id="{anchor}-heading">{E(founder_name(code,key))}</h3><p class="tag">{E(local["role"])}</p></div>'
+            f'<p class="founder-lead">{emphasis(local["intro"], code, profile=True)}</p>'
+            f'<p class="founder-card-note">{emphasis(local["contribution"], code, profile=True)}</p>'
+            f'<div class="references"><a class="source" href="{prefix}{founder_routes[key][code]}">{E(details_label)}{arrow}</a></div></article>')
+
+
+def make_founder(code, key):
+    route = founder_routes[key][code]
+    path, locale, _ = langs[code]
+    prefix = '../' * route.count('/')
+    canonical = origin+route
+    record = founder_records[key]
+    local = record[code]
+    ui = founder_ui[code]
+    d = countries[code]
+    other = 'norbert' if key == 'anna' else 'anna'
+    full_name = founder_name(code,key)
+    title = f'{full_name} | {ui[6]} | UKKV Wien'
+    summary = local['intro']
+    alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{href(origin+founder_routes[key][k])}">\n' for k,(_,lang,_) in langs.items())
+    switch = language_switch(code, founder_routes[key], prefix)
+    navigation = section_navigation(code, [('home',ui[8]), ('people',founder_titles[code]), ('press',ui[5])],
+      {'home':prefix+path,'people':prefix+path+'#people','press':prefix+archive_paths[code]})
+    numbers = {skey: i for i,skey in enumerate(record['sources'],1)}
+    toc = ''.join(f'<li><a href="#{cid}">{E(heading)}</a></li>' for cid,heading,_,_ in local['chapters'])
+    def chapter(row):
+        cid,heading,paras,refs = row
+        body = ''.join(f'<p>{emphasis(paragraph,code,profile=True)}</p>' for paragraph in paras)
+        source_label = {'hu':'Forrás','de':'Quelle','en':'Source'}[code]
+        sources = ''.join(f'<a href="#source-{n}" aria-label="[{n}] {source_label}: {E(record["sources"][r][0])}">[{n}]</a>' for r in refs for n in [numbers[r]])
+        return f'<section class="founder-chapter" id="{cid}" aria-labelledby="{cid}-title"><h2 id="{cid}-title">{E(heading)}</h2>{body}<p class="founder-chapter-sources">{sources}</p></section>'
+    chapters = ''.join(map(chapter,local['chapters']))
+    sources = ''.join(f'<li id="source-{numbers[r]}"><a class="source" href="{href(link)}">{E(short)}{arrow}</a><p>{E(local["source_notes"][r])}</p></li>' for r,(short,link) in record['sources'].items())
+    html=f"""<!doctype html>
+<html lang="{locale}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{href(summary)}">
+<link rel="canonical" href="{href(canonical)}">
+{alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+founder_routes[key]['hu'])}">
+{brand_metadata(code,canonical,title,summary,founder=key)}
+<link rel="icon" href="{prefix}assets/ukkv-favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="{prefix}assets/ukkv-favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
+<meta name="theme-color" content="#5c315e"><link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+</head><body>
+<a class="skip" href="#content">{E(d['skip'])}</a>
+<header class="site-header"><div class="shell head">
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
+{site_navigation(code,navigation)}</div></header>
+<main id="content" class="founder-page">
+<header class="shell founder-page-hero">
+<div class="founder-page-copy">
+<a class="source founder-back" href="{prefix}{path}#people"><span aria-hidden="true">←</span> {E(ui[1])}</a>
+<p class="eyebrow">{E(local['role'])}</p><h1>{E(full_name)}</h1>
+<p class="founder-subheading">{E(local['subtitle'])}</p>
+<p class="founder-dek">{emphasis(summary,code,profile=True)}</p>
+</div><figure class="founder-page-portrait"><img src="{prefix}assets/{key}.webp" width="432" height="434" alt="{E(full_name)}" fetchpriority="high" decoding="async"></figure>
+</header>
+<div class="shell founder-page-body">
+<nav class="founder-toc" aria-label="{E(ui[2])}"><h2>{E(ui[2])}</h2><ol>{toc}</ol><a class="source" href="#sources">{E(ui[7])} <span aria-hidden="true">↓</span></a></nav>
+<div class="founder-narrative">{chapters}
+<section class="founder-source-list" id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
+<nav class="founder-related" aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
+</div></div></main>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+{quick_links(code,prefix)}
+</body></html>"""
+    target = root / route / 'index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(html+'\n',encoding='utf-8')
+
+
 for code in langs:
     make(code)
     make_archive(code)
+    for key in founder_routes:
+        make_founder(code,key)
 
 site_paths = (
     {k: p for k, (p, _, _) in langs.items()},
     archive_paths,
+    *founder_routes.values(),
 )
 sitemap_rows = []
 for group in site_paths:
