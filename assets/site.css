@@ -3415,3 +3415,82 @@ html body #content .hero.hero--film .hero-copy > a.hero-button:active {
     transition: none !important;
   }
 }
+
+
+/* Reference-preserving finish: keep the existing layout and purple identity;
+   use a fresher mint only for accents and restrained dimensional buttons. */
+:root {
+  --uk-mint: #42E8C4;
+  --uk-mint-bright: #42E8C4;
+  --uk-mint-strong: #42E8C4;
+  --uk-sage-accent: #42E8C4;
+  --accent: #42E8C4;
+  --mint: #42E8C4;
+  --green: #42E8C4;
+}
+.site-header { background: #5C315E !important; }
+.site-header .site-nav a:hover,
+.site-header .languages a:hover,
+.site-header .languages a[aria-current="page"] { color: #42E8C4 !important; }
+.hero--film .hero-horizon { color: #42E8C4 !important; -webkit-text-fill-color: #42E8C4 !important; }
+:where(.section, .documentation, .archive-page, .gallery-reference, .press-section, .art-categories) .eyebrow,
+:where(.section, .documentation, .archive-page, .gallery-reference, .press-section, .art-categories) .tag,
+.art-category-number, .art-category-kicker, .art-category-icon, .art-category-link,
+.section-icon, .events-section .event-card .event-type,
+.events-section .event-meta-item span { color: #42E8C4 !important; }
+.art-category::before, .pillars article::before, .project::before,
+.people article::before, .archive-teasers article::before {
+  background: linear-gradient(90deg, #5C315E 0%, #42E8C4 100%) !important;
+}
+a:focus-visible { outline-color: #42E8C4 !important; }
+
+/* Consistent, subtle 3D treatment for primary and secondary actions. */
+:where(.hero--film .hero-button, .event-action, .button, .btn,
+       button, input[type="submit"], a.button, a.btn, .cta a) {
+  border-radius: 7px !important;
+  border: 1px solid #20b995 !important;
+  background: linear-gradient(180deg, #9af5e1 0%, #42E8C4 54%, #20b995 100%) !important;
+  color: #35243a !important;
+  -webkit-text-fill-color: #35243a !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .82),
+              0 4px 0 #168d70,
+              0 7px 13px rgb(34 62 54 / .2) !important;
+  text-shadow: none !important;
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+:where(.hero--film .hero-button, .event-action, .button, .btn,
+       button, input[type="submit"], a.button, a.btn, .cta a):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.035);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .88),
+              0 6px 0 #168d70,
+              0 10px 17px rgb(34 62 54 / .23) !important;
+}
+:where(.hero--film .hero-button, .event-action, .button, .btn,
+       button, input[type="submit"], a.button, a.btn, .cta a):active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .15),
+              0 1px 0 #168d70,
+              0 2px 5px rgb(34 62 54 / .18) !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button,
+html body #content .hero.hero--film .hero-copy > a.hero-button:link,
+html body #content .hero.hero--film .hero-copy > a.hero-button:visited {
+  color: #35243a !important;
+  -webkit-text-fill-color: #35243a !important;
+  background: linear-gradient(180deg, #9af5e1 0%, #42E8C4 54%, #20b995 100%) !important;
+  border-color: #20b995 !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .82),
+              0 4px 0 #168d70,
+              0 7px 13px rgb(34 62 54 / .2) !important;
+}
+html body #content .hero.hero--film .hero-copy > a.hero-button span {
+  color: #35243a !important;
+  -webkit-text-fill-color: #35243a !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.hero--film .hero-button, .event-action, .button, .btn, button, a.button, a.btn, .cta a) {
+    transition: none !important;
+  }
+}
