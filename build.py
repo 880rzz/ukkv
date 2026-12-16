@@ -28,9 +28,32 @@ nav_paths = {
  'documentation': '<path d="M8 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-2H8Z"/><path d="M8 12h8m-8 4h5"/>'
 }
 
-def section_navigation(items, destinations=None):
+def nav_icon(key):
+    return f'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg>'
+
+
+project_nav_labels = {
+ 'hu': ('Zenés színház és magyar nyelvű előadások Bécsben.', 'Kortárs fotográfia és kiállítások Bécsben.', 'Bécsi történetek, kultúra és közösségi hírek.', 'Magyar közösségek, programok és tanulási lehetőségek térképe.', 'Digitális készségek és közösségi feladatok fiataloknak.', 'Tervezett nemzetközi kiállítássorozat és digitális galéria.'),
+ 'de': ('Musiktheater und ungarischsprachige Aufführungen in Wien.', 'Zeitgenössische Fotografie und Ausstellungen in Wien.', 'Wiener Geschichten, Kultur und Neuigkeiten aus der Gemeinschaft.', 'Karte ungarischer Gemeinschaften, Veranstaltungen und Bildungsangebote.', 'Digitale Kompetenzen und Gemeinschaftsarbeit für Jugendliche.', 'Geplante internationale Ausstellungsreihe und digitale Galerie.'),
+ 'en': ('Musical theatre and Hungarian-language performances in Vienna.', 'Contemporary photography and exhibitions in Vienna.', 'Vienna stories, culture and community news.', 'A map of Hungarian communities, events and learning opportunities.', 'Digital skills and community work for young people.', 'A planned international exhibition series and digital gallery.'),
+}
+
+
+def section_navigation(code, items, destinations=None, project_base=''):
     destinations = destinations or {}
-    return ''.join(f'<a href="{href(destinations.get(key, "#" + key))}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
+    links = []
+    for key, label in items:
+        icon = nav_icon(key)
+        if key == 'projects':
+            caret = '<svg class="nav-caret" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4 4.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            projects = ''.join(
+                f'<li><a href="{href(project_base+f"#project-{i}")}"><strong>{E(project[1])}</strong><small>{E(description)}</small></a></li>'
+                for i, (project, description) in enumerate(zip(countries[code]['project_info'], project_nav_labels[code]),1)
+            )
+            links.append(f'<details class="nav-projects"><summary>{icon}<span>{E(label)}</span>{caret}</summary><ul class="nav-project-list">{projects}</ul></details>')
+        else:
+            links.append(f'<a href="{href(destinations.get(key, "#" + key))}">{icon}<span>{E(label)}</span></a>')
+    return ''.join(links)
 
 
 menu_labels = {'hu':('Menü megnyitása','Menü bezárása'),
@@ -39,6 +62,7 @@ menu_labels = {'hu':('Menü megnyitása','Menü bezárása'),
 nav_titles = {'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}
 upcoming_titles = {'hu':'Közelgő események','de':'Kommende Veranstaltungen','en':'Upcoming events'}
 founder_titles = {'hu':'Alapítók','de':'Gründungsteam','en':'Founders'}
+project_titles = {'hu':'Projektjeink','de':'Unsere Projekte','en':'Our projects'}
 
 def language_switch(code, routes, prefix):
     return ''.join(f'<a lang="{locale}" hreflang="{locale}" href="{href(prefix+routes[key])}" aria-label="{key.upper()} · {E(label)}"'
@@ -538,11 +562,11 @@ def make(code):
     canonical = origin+path
     navanchors = ['purpose','what-we-do','events','projects','people','press']
     navlabels = {
-        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', 'Projektjeink', founder_titles[code], 'Sajtómegjelenéseink'],
-        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', 'Unsere Projekte', founder_titles[code], 'Presseberichte'],
-        'en': ['Who we are', 'Artistic fields', 'Upcoming events', 'Our projects', founder_titles[code], 'Press coverage'],
+        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', project_titles[code], founder_titles[code], 'Sajtómegjelenéseink'],
+        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', project_titles[code], founder_titles[code], 'Presseberichte'],
+        'en': ['Who we are', 'Artistic fields', 'Upcoming events', project_titles[code], founder_titles[code], 'Press coverage'],
     }[code]
-    navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
+    navigation = section_navigation(code,zip(navanchors,navlabels), {'press': prefix+archive})
     switch = language_switch(code, {k: v[0] for k,v in langs.items()}, prefix)
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
@@ -681,7 +705,7 @@ def make_archive(code):
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,section_navigation([('home', home_label), ('events', upcoming_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'people': prefix+path+'#people'}))}
+{site_navigation(code,section_navigation(code,[('home', home_label), ('events', upcoming_titles[code]), ('projects', project_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'people': prefix+path+'#people'}, project_base=prefix+path))}
 </div></header>
 <main id="content">
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
