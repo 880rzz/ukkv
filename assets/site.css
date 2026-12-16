@@ -436,7 +436,19 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
   border-block-end: 1px solid var(--line);
   padding-block: clamp(.85rem,2.2vw,1.55rem);
 }
-.profile-opening h3 { font-size: clamp(1.34rem,1.16rem + .78vw,1.78rem); }
+.profile-opening { grid-template-areas: "heading copy" "photo copy"; grid-template-rows: auto 1fr; }
+.profile-opening > h3 { grid-area: heading; font-size: clamp(1.34rem,1.16rem + .78vw,1.78rem); }
+.profile-opening > .profile-copy { grid-area: copy; }
+.profile-bridge-photo {
+  grid-area: photo;
+  inline-size: min(100%, 21rem);
+  margin: clamp(.35rem,1.2vw,1rem) 0 0;
+  padding: clamp(.22rem,.5vw,.38rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.profile-bridge-photo img { display: block; inline-size: 100%; block-size: auto; border-radius: 10px; }
 .profile-copy, .profile-chapter p, .profile-path dd { max-width: 67ch; color: var(--muted); line-height: 1.7; }
 .profile-copy p + p { margin-block-start: .72rem; }
 .profile-participation { margin-block-start: clamp(1.3rem,3.3vw,2.4rem); padding: var(--space-card); background: var(--wash); border-inline-start: 2px solid var(--line); border-radius: var(--radius); }
@@ -449,6 +461,8 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .profile-links .source { font-style: normal; gap: .36rem; }
 @media (max-width: 680px) {
   .profile-opening, .profile-chapter, .profile-participation dl { grid-template-columns: minmax(0,1fr); gap: .58rem; }
+  .profile-opening { grid-template-areas: "heading" "copy" "photo"; grid-template-rows: auto; }
+  .profile-bridge-photo { inline-size: min(100%, 25rem); justify-self: center; margin-block-start: .7rem; }
   .profile-links { display: grid; justify-items: start; }
 }
 
