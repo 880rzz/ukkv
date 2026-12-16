@@ -3201,3 +3201,74 @@ a:focus-visible { outline: 3px solid #43bd96 !important; outline-offset: 4px; }
               0 2px 5px rgb(0 80 57 / .2) !important;
 }
 a:focus-visible { outline-color: #00DDAA !important; }
+
+
+/* One consistent mint everywhere: match the vivid mint used in the
+   artistic-fields section, including all links, labels and icon accents. */
+:root {
+  --uk-mint: #00DDAA;
+  --uk-mint-bright: #00DDAA;
+  --uk-mint-strong: #00DDAA;
+}
+.art-categories .art-category-icon,
+.art-categories .art-category-link,
+.art-categories .art-category-number,
+.art-categories .art-category-kicker,
+.art-categories .art-category-link span,
+.art-categories .art-category-link svg,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section) .eyebrow,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section) .tag,
+.section-icon,
+.events-section .event-card .event-type,
+.events-section .event-meta-item span,
+.hero--film .hero-horizon {
+  color: #00DDAA !important;
+}
+.art-category::before, .pillars article::before,
+.project::before, .people article::before,
+.archive-teasers article::before {
+  background: linear-gradient(90deg, #5C315E 0%, #00DDAA 100%) !important;
+}
+.art-category-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: .55rem;
+  color: #00A879 !important;
+  border-bottom-color: #00DDAA !important;
+}
+.art-category-link span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid #00A879;
+  border-radius: 50%;
+  color: #173c30 !important;
+  background: linear-gradient(180deg, #72f6d1 0%, #00DDAA 58%, #00A879 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .72),
+              0 3px 0 #007b59,
+              0 5px 9px rgb(0 90 65 / .2);
+  text-shadow: 0 1px 0 rgb(255 255 255 / .3);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.art-category-link:hover span {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .78),
+              0 5px 0 #007b59,
+              0 8px 13px rgb(0 90 65 / .24);
+}
+.art-category-link:active span {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .18),
+              0 1px 0 #007b59;
+}
+.hero--film .hero-horizon {
+  color: #00DDAA !important;
+  text-shadow: 0 1px 14px rgb(0 0 0 / .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-category-link span { transition: none !important; }
+}
