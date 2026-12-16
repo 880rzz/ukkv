@@ -1337,3 +1337,23 @@ footer { background:#402244; color:var(--paper); border-top:1px solid var(--turq
  .event-category:nth-child(-n+3) { border-bottom:1px solid #e6dfe8; }
  .event-meta { grid-template-columns:.8fr .8fr 1.4fr; }
 }
+
+
+/* Event cards: confident aubergine, warm ivory, restrained green details. */
+.events-section {
+  background: radial-gradient(ellipse at 88% 8%, rgb(96 218 207 / .10), transparent 34%), linear-gradient(125deg, #39203f 0%, #503057 58%, #59345f 100%);
+  color: #fbf8fc; border-block: 1px solid rgb(96 218 207 / .42);
+}
+.events-intro { margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.events-intro h2 { color: #fbf8fc; max-width: none; font-size: clamp(2.35rem, 5vw, 4.25rem); letter-spacing: -.045em; }
+.events-category-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.15rem,2.4vw,2rem); background:transparent; }
+.event-card { min-width:0; min-height:15rem; display:flex; flex-direction:column; padding:clamp(1.5rem,3vw,2.35rem); color:#392940; background:linear-gradient(145deg,#fffdf9 0%,#f2edf3 100%); border:1px solid rgb(255 255 255 / .7); border-radius:12px; box-shadow:0 18px 42px rgb(18 8 24 / .19); position:relative; overflow:hidden; }
+.event-card::before { content:""; position:absolute; inset:0 auto 0 0; width:4px; background:linear-gradient(180deg,#70b6a5,#b5d8cc); }
+.event-type { color:#568477; font-size:.73rem; font-weight:780; letter-spacing:.14em; text-transform:uppercase; line-height:1.4; }
+.event-card h3 { margin-top:1rem; color:#432748; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.55rem,2.6vw,2.15rem); line-height:1.12; font-weight:500; overflow-wrap:break-word; }
+.event-card-bottom { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:1.2rem; margin-top:auto; padding-top:2rem; }
+.event-date { display:grid; gap:.35rem; color:#514454; font-size:.95rem; font-weight:650; }
+.event-date span { color:#668f85; font-size:.62rem; font-weight:800; letter-spacing:.14em; }
+.event-link { display:inline-flex; align-items:center; gap:.7rem; color:#432748; font-size:.88rem; font-weight:720; white-space:nowrap; }
+.event-link b { display:grid; place-items:center; width:2.2rem; height:2.2rem; color:#2f5148; background:#d7e9e1; border:1px solid #a9cec1; border-radius:50%; font-size:1.05rem; font-weight:600; }
+@media (max-width:680px) { .events-category-list { grid-template-columns:1fr; gap:1rem; } .event-card { min-height:13.5rem; } }
