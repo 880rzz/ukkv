@@ -230,6 +230,30 @@ def office_address(code):
     floor={'hu':'1. emelet','de':'1. Stock','en':'first floor'}[code]
     return f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
 
+quick_links_ui = {
+    'hu': ('Kapcsolat', 'Velünk történt', 'Friss hírek a LinkedInen', 'Írj nekünk WhatsAppon'),
+    'de': ('Kontakt', 'Aktuelles aus dem Verein', 'Neuigkeiten auf LinkedIn', 'Schreiben Sie uns auf WhatsApp'),
+    'en': ('Contact', 'What we’ve been up to', 'Latest news on LinkedIn', 'Message us on WhatsApp'),
+}
+
+def quick_links(code, prefix):
+    label, news, news_note, contact = quick_links_ui[code]
+    bubble = '<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.9 7.9 0 0 1-8 7.8 8.3 8.3 0 0 1-3.2-.6L4 20l1.2-4.1A7.6 7.6 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M9 11.5h6"/></svg>'
+    chevron = '<svg class="quick-chevron" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>'
+    people = (('Bánhalmi Norbert', '4367761655592'), ('Hierholcz Anna', '4367761950337'))
+    links = ''.join(
+        f'<li><a href="https://wa.me/{phone}" target="_blank" rel="noopener noreferrer">{bubble}<span>{E(person)}<small>WhatsApp</small></span>{arrow}</a></li>'
+        for person, phone in people
+    )
+    return f"""<details class="quick-links">
+<summary>{bubble}<span>{E(news)} · {E(label)}</span>{chevron}</summary>
+<div class="quick-panel">
+<a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
+<p>{E(contact)}</p>
+<ul>{links}</ul>
+</div></details>
+<script defer src="{prefix}assets/quick-links.js"></script>"""
+
 def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
@@ -325,6 +349,7 @@ def make(code):
 </div></div></section>
 </main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+{quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -375,6 +400,7 @@ def make_archive(code):
 </div></section>
 </main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+{quick_links(code, prefix)}
 </body></html>'''
     target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
