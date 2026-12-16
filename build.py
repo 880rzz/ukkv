@@ -119,7 +119,7 @@ def href(value):
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Cikkek és beszámolók az alapítókról, projektjeikről és közösségi munkájukról. A legújabbak vannak elöl.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Beiträge über das Gründungsteam, seine Projekte und sein Engagement. Die neuesten Beiträge stehen zuerst.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'Articles about the founders, their projects and their community work. The newest articles are listed first.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
+press_ui={'hu': ('Sajtó', '04 / Sajtóarchívum', 'Sajtómegjelenések', 'Sajtóválogatás Hierholcz Anna és Bánhalmi Norbert bécsi munkásságáról. Külön gyűjtöttük azokat az írásokat, amelyekhez fotóval vagy videóval járultak hozzá.', 'Képi jóváírás', 'Eredeti cikk', 'A címeket a megjelenés eredeti nyelvén közöljük.'), 'de': ('Presse', '04 / Pressearchiv', 'In den Medien', 'Eine Auswahl an Medienbeiträgen über das Wirken von Anna Hierholcz und Norbert Bánhalmi in Wien. Beiträge, zu denen sie Fotos oder Videos beigesteuert haben, sind gesondert angeführt.', 'Bildnachweis', 'Originalbeitrag', 'Die Titel stehen in der Sprache des jeweiligen Originals.'), 'en': ('Press', '04 / Press archive', 'In the press', 'Selected coverage of Anna Hierholcz and Norbert Bánhalmi’s work in Vienna. Articles they contributed photography or video to are listed separately.', 'Visual credit', 'Original article', 'Headlines are shown in the language in which they were published.')}
 references_ui={
  'hu': {'jump':'Fotós és videós referenciák','tag':'05 / Közösségi dokumentáció','title':'Közösségek képekben','intro':'A fotó és a videó segít megőrizni a magyar közösségek eseményeit és láthatóvá tenni a munkájukat. A sajtóreferenciákban a képi dokumentáció a hozzájárulás – maga az írás másról szól.',
  'gallery':'VIPACH × BANHALMI Photography a Flickrön','gallery_note':'A nyilvános fotóarchívumban a bécsi magyar közösségi eseményektől, táncházaktól és iskolai jubileumoktól a koncerteken, kiállításokon és megemlékezéseken át a nemzetközi, diplomáciai, üzleti és sportrendezvényekig többféle album található.',
@@ -180,12 +180,18 @@ preview_hosts={
  'vfn': {'mcusercontent.com','cdn-images.mailchimp.com','gallery.mailchimp.com'},
 }
 preview_ui={
- 'hu': ('A kiadó előképe', 'A sajtókártyák előképei közvetlenül a kiadók oldalairól töltődnek be.'),
- 'de': ('Vorschaubild des Mediums', 'Die Vorschaubilder werden direkt von den jeweiligen Medien geladen.'),
- 'en': ('Publisher’s preview', 'Preview images load directly from the respective publishers.'),
+ 'hu': ('A kiadó előképe', 'A legtöbb előkép közvetlenül a kiadók oldalairól töltődik be.'),
+ 'de': ('Vorschaubild des Mediums', 'Die meisten Vorschaubilder werden direkt von den jeweiligen Medien geladen.'),
+ 'en': ('Publisher’s preview', 'Most preview images load directly from the respective publishers.'),
 }
 
-def press_preview(row, code):
+def press_preview(row, code, prefix):
+    if row['source'] == 'vfn' and row['url'] == 'https://mailchi.mp/viennafamilynetwork.com/vfn-november-newsletter-5147620':
+        return (
+            f'<figure class="press-image press-image-vfn"><img src="{prefix}assets/press/vfn-bring-out-the-woman.webp" '
+            f'alt="" width="960" height="540" loading="lazy" decoding="async">'
+            f'<figcaption>Vienna Family Network · VIPACH</figcaption></figure>'
+        )
     image = press_images.get(row['url'])
     if not image:
         return ''
@@ -199,7 +205,7 @@ def press_preview(row, code):
     )
 
 
-def press_cards(code, *, visual_only=False):
+def press_cards(code, prefix, *, visual_only=False):
     out=[]
     for row in sorted((p for p in press if bool(p.get('credit')) == visual_only), key=lambda x:(x['date'],x['title']), reverse=True):
         date=row['date']
@@ -212,7 +218,7 @@ def press_cards(code, *, visual_only=False):
         title_lang=E(row.get('lang','hu'))
         source=E(sources[row['source']])
         url=href(row['url'])
-        out.append(f'<li><article>{press_preview(row, code)}<p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
+        out.append(f'<li><article>{press_preview(row, code, prefix)}<p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
     return ''.join(out)
 
 # Original, deliberately quiet line motifs. Decorative SVGs do not duplicate labels.
@@ -354,24 +360,24 @@ def make(code):
 <a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
 <figure class="hero-art"><img src="{prefix}assets/ukkv-logo.svg" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
-<section class="section" id="purpose"><div class="shell"><p class="eyebrow">{E(d['about_tag'])}</p>
-<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div><div class="pillars">{pillars}</div>
+<section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
+<div class="split"><h2>{E(d['about_title'])}</h2><p>{emphasis(d['about'],code)}</p></div></div><div class="pillars">{pillars}</div>
 <figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
 </div></section>
-<section class="section section-projects" id="projects"><div class="shell"><p class="eyebrow">{E(d['projects_tag'])}</p>
-<div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div>
+<section class="section section-projects" id="projects"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
+<div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div></div>
 <div class="projects">{''.join(projects)}</div>
 <aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></div></aside>
 </div></section>
-<section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
-<div class="split"><h2>{E(d['team_title'])}</h2><p>{emphasis(d['team_text'],code)}</p></div>
+<section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
+<div class="split"><h2>{E(d['team_title'])}</h2><p>{emphasis(d['team_text'],code)}</p></div></div>
 <div class="people">
 <article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div><p>{E(d['anna'])}</p><p>{E(d['anna_more'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
 <article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div><p>{E(d['norbi'])}</p><p>{E(d['norbi_more'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
-<p class="eyebrow">{E(press_ui[code][1])}</p>
-<div class="split"><h2 id="press-heading">{E(ar[0])}</h2><p>{E(press_ui[code][3])}</p></div>
+<div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
+<div class="split"><h2 id="press-heading">{E(ar[0])}</h2><p>{E(press_ui[code][3])}</p></div></div>
 <div class="archive-teasers">
 <article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
@@ -392,7 +398,15 @@ def make_archive(code):
     canonical = origin+archive
     d= countries[code]
     pr,refs,ar=press_ui[code],references_ui[code],archive_ui[code]
-    example_links=''.join(f'<li><a class="source" href="https://www.flickr.com/photos/vipach/albums/{album}/">{E(label)}{arrow}</a></li>' for album,label in zip(flickr_examples,refs['examples']))
+    gallery_tag, album_list, gallery_cta = {
+        'hu': ('Fotóarchívum', 'Válogatás az albumokból', 'Összes album a Flickrön'),
+        'de': ('Fotoarchiv', 'Ausgewählte Alben', 'Alle Alben auf Flickr'),
+        'en': ('Photo archive', 'Selected albums', 'All albums on Flickr'),
+    }[code]
+    example_links=''.join(
+        f'<li><a class="source" href="https://www.flickr.com/photos/vipach/albums/{album}/"><span class="album-index" aria-hidden="true">{i:02}</span><span>{E(label)}</span>{arrow}</a></li>'
+        for i,(album,label) in enumerate(zip(flickr_examples,refs['examples']),1)
+    )
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+archive_paths[k])}">\n' for k,(_, other, _) in langs.items())
     switch = ''.join(f'<a lang="{other}" hreflang="{other}" href="{prefix}{archive_paths[k]}"'+(' aria-current="page"' if k==code else '')+f'>{E(label)}</a>' for k,(_,other,label) in langs.items())
     html=f'''<!doctype html>
@@ -415,17 +429,25 @@ def make_archive(code):
 <main id="content">
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#press"><span aria-hidden="true">←</span> {E(ar[3])}</a>
-<div class="split"><h1 id="archive-heading">{E(ar[0])}</h1><p>{E(pr[3])}</p></div>
+<div class="section-intro"><div class="split"><h1 id="archive-heading">{E(ar[0])}</h1><p>{E(pr[3])}</p></div></div>
 <p class="press-note">{E(pr[6])} {E(preview_ui[code][1])}</p>
 <a class="source press-jump" href="#documentation">{E(refs['jump'])}<span aria-hidden="true">↓</span></a>
-<ol class="press-list">{press_cards(code)}</ol>
+<ol class="press-list">{press_cards(code, prefix)}</ol>
 </div></section>
 <section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
-<p class="eyebrow">{E(refs['tag'])}</p>
-<div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div>
-<aside class="gallery-reference"><h3><a class="source" href="https://www.flickr.com/photos/vipach/albums">{E(refs['gallery'])}{arrow}</a></h3><p>{emphasis(refs['gallery_note'],code)}</p><p>{E(refs['gallery_context'])}</p><ul class="gallery-examples">{example_links}</ul></aside>
+<div class="section-intro"><p class="eyebrow">{E(refs['tag'])}</p>
+<div class="split"><h2 id="documentation-heading">{E(refs['title'])}</h2><p>{E(refs['intro'])}</p></div></div>
+<aside class="gallery-reference" aria-labelledby="gallery-title">
+<div class="gallery-intro">
+<p class="eyebrow">{motif('camera')}{E(gallery_tag)}</p>
+<h3 id="gallery-title">VIPACH × BANHALMI Photography</h3>
+<p>{emphasis(refs['gallery_note'],code)}</p><p>{E(refs['gallery_context'])}</p>
+<a class="source gallery-all" href="https://www.flickr.com/photos/vipach/albums">{E(gallery_cta)}{arrow}</a>
+</div>
+<div class="gallery-album-list"><h4>{E(album_list)}</h4><ul class="gallery-examples">{example_links}</ul></div>
+</aside>
 <h3 class="documentation-list-title">{E(refs['more'])}</h3>
-<ol class="press-list">{press_cards(code, visual_only=True)}</ol>
+<ol class="press-list">{press_cards(code, prefix, visual_only=True)}</ol>
 </div></section>
 </main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>

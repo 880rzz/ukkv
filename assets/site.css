@@ -122,10 +122,31 @@ footer { background: var(--ink); color: var(--paper) }
 .press-jump { margin: 0 0 .85rem; color: var(--accent) }
 .documentation { border-top: 1px solid var(--line) }
 .documentation .press-list li { background: var(--white) }
-.gallery-reference { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 2.35rem; padding: var(--space-card); }
-.gallery-reference .source { font-size: clamp(1.05rem,2.1vw,1.35rem); }
-.gallery-reference p { max-width: 64ch; color: var(--muted); margin-top: var(--space-copy); line-height: 1.75; }
-.gallery-examples { list-style: none; padding: 0; margin: var(--space-source) 0 0; display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+.gallery-reference {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+  gap: clamp(1.05rem,3vw,2.4rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: clamp(1.6rem,4vw,2.8rem);
+  padding: clamp(1.05rem,3vw,2.1rem);
+}
+.gallery-intro .eyebrow { display: flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; }
+.gallery-reference p:not(.eyebrow) { max-width: 57ch; color: var(--muted); margin-top: var(--space-copy); line-height: 1.65; }
+.gallery-intro h3 { font-weight: 680; font-size: clamp(1.12rem,1rem + .55vw,1.5rem); }
+.gallery-all { margin-top: .55rem; color: #355546; }
+.gallery-album-list { padding-inline-start: clamp(1.1rem,3vw,2.4rem); border-inline-start: 1px solid var(--line); }
+.gallery-album-list h4 { color: var(--ink); margin: 0 0 .65rem; font-size: .87rem; font-weight: 700; }
+.gallery-examples { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.gallery-examples li { border-bottom: 1px solid var(--line); }
+.gallery-examples a { display: grid; width: 100%; padding: .5rem .15rem; grid-template-columns: 1.5rem minmax(0,1fr) 1rem; gap: .52rem; }
+.gallery-examples a:hover { background: var(--panel); }
+.album-index { font-size: .72rem; font-variant-numeric: tabular-nums; color: #586d62; font-style: normal; }
+@media (max-width: 680px) {
+  .gallery-reference { grid-template-columns: 1fr; }
+  .gallery-album-list { padding-inline-start: 0; border-inline-start: 0; padding-block-start: .45rem; }
+}
 .documentation-list-title { margin-bottom: .85rem; }
 
 .archive-teasers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.5vw, 2.1rem); }
@@ -264,4 +285,33 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .press-image { margin: 0 0 .85rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
 .press-image img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel); }
 .press-image figcaption { margin-top: .33rem; color: var(--muted); font-size: .73rem; }
-.press-section .split, .documentation .split { padding-block-end: 1rem; border-bottom: 1px solid var(--line); }
+/* Shared editorial introduction cards for projects, people and press. */
+.section-intro {
+  position: relative;
+  padding: clamp(1.05rem,3vw,2.1rem);
+  margin-block-end: clamp(1.1rem,3vw,2.3rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.section-intro::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: .85rem;
+  background: #5b7769;
+}
+.section-intro .eyebrow { margin-bottom: .52rem; }
+.section-intro .split { margin: 0; gap: clamp(.85rem,2.5vw,1.9rem); grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); }
+.section-intro .split > p {
+  padding-inline-start: clamp(.95rem,2.2vw,1.75rem);
+  border-inline-start: 1px solid var(--line);
+  line-height: 1.65;
+}
+.section-intro .split h1, .section-intro .split h2 { text-wrap: balance; }
+@media (max-width: 640px) {
+  .section-intro .split { grid-template-columns: minmax(0,1fr); }
+  .section-intro .split > p { padding: .8rem 0 0; border-inline-start: 0; border-block-start: 1px solid var(--line); }
+}
+.press-image-vfn img { object-fit: contain; }
