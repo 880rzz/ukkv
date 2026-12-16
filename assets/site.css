@@ -2285,3 +2285,229 @@ a:focus-visible { outline-color: var(--luxury-purple) !important; }
 @media (prefers-reduced-motion: reduce) {
   .events-section .event-card { transition: none !important; }
 }
+
+
+/* WhatsApp-inspired restraint and spaciousness, using UKKV's original colours.
+   Reference: generous whitespace, quiet typography, warm neutrals, rounded
+   photography and minimal flat components. No WhatsApp brand colours. */
+:root {
+  --uk-purple: #5c315e;          /* original UKKV purple */
+  --uk-purple-deep: #48264c;
+  --uk-purple-soft: #eee7ef;
+  --uk-paper: #fcfaf7;
+  --uk-white: #ffffff;
+  --uk-ink: #29252b;
+  --uk-muted: #625a64;
+  --uk-sage: #527c6b;
+  --uk-sage-pale: #e8eee9;
+  --uk-line: #e9e3e8;
+  --plum: var(--uk-purple);
+  --ink: var(--uk-ink);
+  --muted: var(--uk-muted);
+  --accent: var(--uk-purple);
+  --paper: var(--uk-paper);
+  --white: var(--uk-white);
+  --turquoise: var(--uk-sage);
+}
+html, body { background: var(--uk-paper) !important; color: var(--uk-ink); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  letter-spacing: -.008em;
+}
+h1, h2, h3, h4 {
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.12;
+}
+h1 { font-size: clamp(2.5rem, 5vw, 4.7rem) !important; }
+h2 { font-size: clamp(1.9rem, 3.2vw, 3rem) !important; }
+h3 { font-size: clamp(1.2rem, 1.8vw, 1.65rem) !important; }
+.shell { width: min(100% - 3.5rem, 78rem); }
+.section {
+  padding-block: clamp(5rem, 9vw, 9rem) !important;
+}
+.section .eyebrow, .eyebrow, .tag, .project-no {
+  color: var(--uk-purple) !important;
+  letter-spacing: .12em;
+}
+.section h1, .section h2, .section h3,
+.documentation h1, .documentation h2, .documentation h3,
+.archive-page h1, .archive-page h2, .archive-page h3 {
+  color: var(--uk-purple) !important;
+}
+.section p, .documentation p, .archive-page p { color: var(--uk-muted); }
+.site-header {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+.site-header .shell {
+  min-height: 5.2rem;
+  border-bottom: 1px solid rgb(255 255 255 / .18) !important;
+}
+.site-nav .nav-icon { color: #c9b8ce !important; }
+.site-nav a:hover, .languages a:hover,
+.languages [aria-current=page] {
+  text-decoration-color: #c9b8ce !important;
+}
+.hero {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+  padding-block: clamp(5rem, 10vw, 9rem) !important;
+}
+.hero h1, .hero h2, .hero h3, .hero p, .hero .eyebrow {
+  color: #fff !important;
+}
+.hero .hero-horizon { color: #d8c8dc !important; }
+.hero-button {
+  background: #fff !important;
+  color: var(--uk-purple) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding-inline: 1.35rem;
+  min-height: 3.2rem;
+}
+.hero-button:hover { background: var(--uk-purple-soft) !important; }
+.events-section {
+  background: var(--uk-paper) !important;
+  color: var(--uk-ink) !important;
+  border: 0 !important;
+  padding-block: clamp(5.5rem, 10vw, 9rem) !important;
+}
+.events-section .events-intro {
+  max-width: 760px;
+  margin: 0 0 clamp(3.5rem, 7vw, 6rem) !important;
+  text-align: left !important;
+}
+.events-section .events-intro .events-eyebrow {
+  color: var(--uk-sage) !important;
+  letter-spacing: .15em;
+}
+.events-section .events-intro h2 {
+  color: var(--uk-purple) !important;
+  font-size: clamp(2.5rem, 5vw, 4.7rem) !important;
+  font-weight: 500 !important;
+}
+.events-section .events-intro .events-intro-note {
+  max-width: 43rem;
+  margin: 1.4rem 0 0;
+  color: var(--uk-muted) !important;
+}
+.events-section .events-category-list {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.4rem, 3.2vw, 3rem) !important;
+  align-items: start;
+}
+.events-section .event-card,
+.events-section .event-card:nth-child(n) {
+  grid-column: span 6;
+  margin: 0 !important;
+  transform: none !important;
+  background: #fff !important;
+  color: var(--uk-ink) !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: transform .3s ease;
+}
+.events-section .event-card:nth-child(2) {
+  margin-top: clamp(3rem, 6vw, 5.5rem) !important;
+}
+.events-section .event-card:nth-child(3) { grid-column: 2 / span 5; }
+.events-section .event-card:nth-child(4) {
+  grid-column: 7 / span 6;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem) !important;
+}
+.events-section .event-card:hover { transform: translateY(-4px) !important; }
+.events-section .event-card::before { display: none !important; }
+.events-section .event-card-image {
+  height: clamp(13rem, 24vw, 21rem);
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+.events-section .event-card-content {
+  padding: clamp(1.6rem, 3vw, 2.7rem) !important;
+}
+.events-section .event-card .event-type {
+  color: var(--uk-sage) !important;
+  letter-spacing: .13em;
+}
+.events-section .event-card h3 {
+  color: var(--uk-purple) !important;
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem) !important;
+}
+.events-section .event-card-meta {
+  border-top: 1px solid var(--uk-line) !important;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  gap: 1.2rem 2rem;
+}
+.events-section .event-meta-item { color: var(--uk-ink) !important; }
+.events-section .event-meta-item span {
+  color: var(--uk-sage) !important;
+  letter-spacing: .13em;
+}
+.events-section .event-action {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+}
+.events-section .event-action:hover,
+.events-section .event-action:focus-visible {
+  background: var(--uk-purple-deep) !important;
+  color: #fff !important;
+}
+/* Sage is a deliberate accent, not a large background or competing colour. */
+.section-icon, .site-nav .nav-icon { color: var(--uk-sage) !important; }
+.hero .hero-horizon { color: #d8c8dc !important; }
+.section .eyebrow::before, .section .tag::before {
+  background-color: var(--uk-sage);
+}
+.pillars, .projects, .people {
+  gap: clamp(1.8rem, 3.5vw, 3.2rem) !important;
+}
+.pillars article, .project, .people article,
+.press-list > li, .archive-teasers article {
+  background: #fff !important;
+  border: 1px solid var(--uk-line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+.logo-ribbon, .logo-strip, .partner-logos {
+  background: var(--uk-paper) !important;
+}
+footer {
+  background: var(--uk-purple) !important;
+  color: #fff !important;
+  border-top: 0 !important;
+  padding-block: 1rem;
+}
+footer p, footer a { color: #fff !important; }
+a { text-decoration-color: #cbbbd0; }
+a:focus-visible { outline-color: var(--uk-purple) !important; }
+@media (max-width: 760px) {
+  .shell { width: min(100% - 2rem, 78rem); }
+  .section { padding-block: 4.5rem !important; }
+  .hero { padding-block: 4.5rem !important; }
+  .events-section .events-category-list {
+    grid-template-columns: 1fr !important;
+    row-gap: 1.8rem !important;
+  }
+  .events-section .event-card:nth-child(n) {
+    grid-column: 1 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+  }
+  .events-section .event-card-image { height: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .events-section .event-card { transition: none !important; }
+}
