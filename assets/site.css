@@ -363,58 +363,58 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 }
 .press-image-vfn img { object-fit: contain; }
 
-/* Motion follows the reading order. Content never depends on it to appear. */
+/* Short, one-shot gestures at the point where each detail enters the reading area. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes ukkv-arrive {
-    from { opacity: .73; transform: translateY(11px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   @keyframes ukkv-writing {
-    from { opacity: .77; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity:.9;transform:translateY(7px); }
+  }
+  @keyframes ukkv-surface-in {
+    from { opacity:.92;transform:translateY(9px); }
+  }
+  @keyframes ukkv-type-in {
+    from { transform:translateY(7px); }
+  }
+  @keyframes ukkv-line-icon {
+    0% { translate:0 4px;rotate:-11deg; }
+    68% { translate:0 -1px;rotate:3deg; }
+    100% { translate:0;rotate:0deg; }
   }
   @keyframes ukkv-rule {
-    from { transform: scaleX(.24); }
-    to { transform: scaleX(1); }
+    from { transform:scaleX(.24); }
+  }
+  @keyframes ukkv-image-in {
+    from { opacity:.91; }
   }
   @keyframes ukkv-panel-open {
-    from { opacity: .75; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity:.9;transform:translateY(5px); }
   }
 
-  .hero-copy > :is(.eyebrow,h1,.intro,.hero-button),
-  .hero-art {
-    animation: ukkv-writing .48s cubic-bezier(.18,.68,.25,1) both;
+  .hero-copy > :is(.eyebrow,h1,.intro,.hero-button) {
+    animation:ukkv-writing .46s cubic-bezier(.18,.68,.25,1) backwards;
   }
-  .hero-copy h1 { animation-delay: .055s; }
-  .hero-copy .intro { animation-delay: .12s; }
-  .hero-copy .hero-button { animation-delay: .18s; }
-  @media (min-width: 641px) { .hero-art { animation-name: ukkv-arrive; animation-duration: .62s; } }
-  @media (max-width: 640px) { .hero-art { animation: none; } }
-  @keyframes ukkv-line-icon {
-    from { transform: translateY(3px) rotate(-8deg); }
-    to { transform: translateY(0) rotate(0); }
-  }
-  @media (min-width: 641px) { .hero-art::before { animation: ukkv-writing .52s .11s both; } }
-  .hero-ornament { animation: ukkv-line-icon .68s .2s ease-out both; }
-  .hero-ornament--orbit { animation-delay: .34s; }
-  .motion-in .line-motif { animation: ukkv-line-icon .54s .08s ease-out both; }
+  .hero-copy h1 { animation-delay:.055s; }
+  .hero-copy .intro { animation-delay:.12s; }
+  .hero-copy .hero-button { animation-delay:.17s; }
+  .hero-copy .hero-button:focus-visible { animation:none; }
 
-  .motion-in { animation: ukkv-arrive .48s cubic-bezier(.18,.68,.25,1) both; }
-  .motion-in.section-intro::before {
-    transform-origin: left center;
-    animation: ukkv-rule .63s cubic-bezier(.18,.68,.25,1) both;
+  .motion-surface { animation:ukkv-surface-in .51s cubic-bezier(.2,.72,.24,1) backwards; }
+  .motion-heading { animation:ukkv-type-in .44s .035s cubic-bezier(.18,.68,.25,1) backwards; }
+  .motion-copy { animation:ukkv-type-in .45s .09s cubic-bezier(.18,.68,.25,1) backwards; }
+  .motion-image { animation:ukkv-image-in .58s .055s ease-out backwards; }
+  .motion-icon { transform-box:fill-box;transform-origin:center;animation:ukkv-line-icon .49s .035s ease-out backwards; }
+  .motion-rule::before {
+    transform-origin:left center;
+    animation:ukkv-rule .59s cubic-bezier(.18,.68,.25,1) backwards;
   }
-  .motion-in :is(.split > h1,.split > h2,.split > p,.press-summary,.project > h3,.gallery-album-list) {
-    animation: ukkv-writing .44s .055s cubic-bezier(.18,.68,.25,1) both;
-  }
-  .motion-in .split > p { animation-delay: .115s; }
-  .motion-in:focus-within, .motion-in:focus-within * { animation: none; }
+  :is(.motion-surface,.motion-heading,.motion-copy,.motion-icon,.motion-image):is(:focus-within,:focus-visible),
+  :focus-visible :is(.motion-heading,.motion-copy,.motion-icon,.motion-image) { animation:none; }
 
-  :is(.source,.quick-panel a,.hero-button) > :last-child { transition: transform .18s ease; }
-  :is(.source,.quick-panel a,.hero-button):is(:hover,:focus-visible) > :last-child:is(svg,span[aria-hidden="true"]) { transform: translate(2px,-2px); }
-  .quick-chevron { transition: transform .2s ease; }
-  .quick-links[open] .quick-panel { animation: ukkv-panel-open .23s ease-out both; }
+  :is(.source,.quick-panel a,.hero-button) > :last-child { transition:transform .18s ease; }
+  :is(.source,.quick-panel a,.hero-button):is(:hover,:focus-visible) > :last-child:is(svg,span[aria-hidden="true"]) { transform:translate(2px,-2px); }
+  .site-nav :is(a,summary) .nav-icon { transition:transform .22s ease; }
+  .site-nav :is(a,summary):is(:hover,:focus-visible) .nav-icon { transform:translateY(-2px); }
+  .quick-chevron { transition:transform .2s ease; }
+  .quick-links[open] .quick-panel { animation:ukkv-panel-open .23s ease-out backwards; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(.project,.press-list > li,.archive-teasers > article) {
