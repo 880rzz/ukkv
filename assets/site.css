@@ -176,3 +176,70 @@ footer { background: var(--ink); color: var(--paper) }
 }
 .office-address { display: grid; gap: .28rem; margin-top: .9rem; font-size: .82rem; font-style: normal; line-height: 1.55; color: #ede8dd; }
 .office-address strong { font: inherit; font-weight: 670; }
+
+/* Floating contact and updates: one native disclosure across both page layouts. */
+.quick-links {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: calc(clamp(.75rem, 2vw, 1.5rem) + env(safe-area-inset-right, 0px));
+  inset-block-end: calc(.85rem + env(safe-area-inset-bottom, 0px));
+}
+.quick-links summary {
+  max-width: calc(100vw - 2rem - env(safe-area-inset-right, 0px) - env(safe-area-inset-left, 0px));
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 48px;
+  padding: .5rem .85rem;
+  border: 1px solid #28483d;
+  border-radius: var(--radius);
+  background: #254237;
+  color: #fff;
+  box-shadow: 0 5px 16px #16342a29;
+  font-size: .9rem;
+  font-weight: 680;
+  cursor: pointer;
+  list-style: none;
+}
+.quick-links summary > svg { flex: none; }
+.quick-links summary::-webkit-details-marker { display: none; }
+.quick-links summary:hover { background: #315547; }
+.quick-links summary:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.quick-links[open] .quick-chevron { transform: rotate(180deg); }
+.quick-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + .55rem);
+  width: min(19rem, calc(100vw - 2rem - env(safe-area-inset-right, 0px) - env(safe-area-inset-left, 0px)));
+  max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  padding: .65rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px #14261e24;
+}
+.quick-panel p { margin: .55rem .55rem .25rem; color: var(--muted); font-size: .8rem; }
+.quick-panel ul { margin: 0; padding: 0; list-style: none; }
+.quick-panel a {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr) .95rem;
+  gap: .55rem;
+  align-items: center;
+  min-height: 48px;
+  padding: .45rem .55rem;
+  border-radius: var(--radius);
+  font-size: .9rem;
+  font-weight: 660;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.quick-panel a:hover, .quick-panel a:focus-visible { background: #e9eee7; }
+.quick-panel a:focus-visible { outline-offset: -2px; }
+.quick-panel .quick-news { background: #e9eee7; }
+.quick-panel small { display: block; margin-top: .13rem; color: var(--muted); font-size: .75rem; font-weight: 500; }
+.quick-panel svg { color: #355546; }
+footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom, 0px))); }
