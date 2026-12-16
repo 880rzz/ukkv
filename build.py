@@ -128,11 +128,28 @@ references_ui={
  'gallery':'Hungarian communities and events – Flickr albums','gallery_note':'The public VIPACH × BANHALMI Photography albums document a range of Hungarian communities, organisations and events.',
  'more':'Photography and video featured in the media'},
 }
+archive_paths={'hu':'sajto/','de':'de-at/presse/','en':'en/press/'}
+archive_ui={
+ 'hu': ('Sajtóarchívum','Megnyitom a sajtóarchívumot','Megnézem a fotós referenciákat','Vissza a főoldalra','cikk és beszámoló','fotós és videós referencia'),
+ 'de': ('Pressearchiv','Pressearchiv öffnen','Fotoreferenzen ansehen','Zur Startseite','Beiträge und Berichte','Foto- und Videoreferenzen'),
+ 'en': ('Press archive','Open the press archive','Explore visual references','Back to the homepage','articles and reports','photo and video references'),
+}
 years={
  'hu': ('Alapítva: 2024', 'Fotóklubként indult: 2024', 'Alapítva: 2023', 'Nyilvános fejlesztés: 2026', 'A program indulása: 2026', 'Tervezett projekt · még nem indult'),
  'de': ('Gegründet 2024', 'Als Fotoklub gestartet: 2024', 'Gegründet 2023', 'Öffentliche Entwicklung seit 2026', 'Programmstart 2026', 'In Planung · noch nicht gestartet'),
  'en': ('Founded in 2024', 'Started as a photo club in 2024', 'Founded in 2023', 'Public development began in 2026', 'Programme launched in 2026', 'Planned · not yet launched'),
 }
+project_images={
+ 'hu': ('mamut','vipach','becsi-hu','dor','besmart','awb-hu'),
+ 'de': ('mamut','vipach','becsi-de','dor','besmart','awb-de'),
+ 'en': ('mamut','vipach','becsi-hu','dor','besmart','awb-en'),
+}
+concept_caption={'hu':'AI-látványterv, nem megvalósult helyszín.','de':'KI-Visualisierung, kein bestehender Ausstellungsort.','en':'AI concept rendering, not an actual venue.'}
+
+def project_preview(prefix, key, *, note=''):
+    cls='project-media project-media--mark' if key=='vipach' else 'project-media'
+    caption=f'<figcaption class="sr-only">{E(note)}</figcaption>' if note else ''
+    return f'<figure class="{cls}"><img src="{prefix}assets/projects/{E(key)}.webp" width="1200" height="630" alt="" loading="lazy" decoding="async">{caption}</figure>'
 vipach_note={
  'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
 }
@@ -160,6 +177,8 @@ def make(code):
     path, locale, langname = langs[code]
     d = countries[code]
     refs = references_ui[code]
+    ar = archive_ui[code]
+    archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
     navanchors = ['purpose','projects','people','press']
@@ -193,7 +212,8 @@ def make(code):
         if i==1:
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         if i==1: note += ' '+vipach_note[code]
-        projects.append(f'<article class="project"><div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{E(note)}</p>{link}</article>')
+        preview=project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else '')
+        projects.append(f'<article class="project">{preview}<div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{E(note)}</p>{link}</article>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -228,7 +248,7 @@ def make(code):
 <section class="section section-projects" id="projects"><div class="shell"><p class="eyebrow">{E(d['projects_tag'])}</p>
 <div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div>
 <div class="projects">{''.join(projects)}</div>
-<aside class="business"><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></aside>
+<aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></div></aside>
 </div></section>
 <section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{E(d['team_title'])}</h2><p>{E(d['team_text'])}</p></div>
@@ -238,9 +258,51 @@ def make(code):
 </div></div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <p class="eyebrow">{E(press_ui[code][1])}</p>
-<div class="split"><h2 id="press-heading">{E(press_ui[code][2])}</h2><p>{E(press_ui[code][3])}</p></div>
-<p class="press-note">{E(press_ui[code][6])}</p>
-<a class="press-jump source" href="#documentation">{E(refs["jump"])}<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="split"><h2 id="press-heading">{E(ar[0])}</h2><p>{E(press_ui[code][3])}</p></div>
+<div class="archive-teasers">
+<article><h3>{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
+<article id="documentation"><h3>{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
+</div></div></section>
+</main>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
+</body></html>'''
+    target = root / path / 'index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(html+'\n', encoding='utf-8')
+
+
+def make_archive(code):
+    path, locale, _ = langs[code]
+    archive = archive_paths[code]
+    prefix = '../' * len(Path(archive).parts)
+    canonical = origin+archive
+    d= countries[code]
+    pr,refs,ar=press_ui[code],references_ui[code],archive_ui[code]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+archive_paths[k])}">\n' for k,(_, other, _) in langs.items())
+    switch = ''.join(f'<a lang="{other}" hreflang="{other}" href="{prefix}{archive_paths[k]}"'+(' aria-current="page"' if k==code else '')+f'>{E(label)}</a>' for k,(_,other,label) in langs.items())
+    html=f'''<!doctype html>
+<html lang="{locale}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(ar[0])} | {E(name)}</title>
+<meta name="description" content="{href(pr[3])}">
+<link rel="canonical" href="{href(canonical)}">
+{alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+archive_paths["hu"])}">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(ar[0])} | {E(name)}"><meta property="og:description" content="{href(pr[3])}"><meta property="og:url" content="{href(canonical)}">
+<link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{prefix}assets/site.css">
+</head><body>
+<a class="skip" href="#content">{E(d["skip"])}</a>
+<header><div class="shell head">
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}"><a href="#articles">{E(pr[0])}</a><a href="#documentation">{E(refs['jump'])}</a></nav>
+<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
+</div></header>
+<main id="content">
+<section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
+<a class="source archive-back" href="{prefix}{path}#press"><span aria-hidden="true">←</span> {E(ar[3])}</a>
+<div class="split"><h1 id="archive-heading">{E(ar[0])}</h1><p>{E(pr[3])}</p></div>
+<p class="press-note">{E(pr[6])}</p>
+<a class="source press-jump" href="#documentation">{E(refs['jump'])}<span aria-hidden="true">↓</span></a>
 <ol class="press-list">{press_cards(code)}</ol>
 </div></section>
 <section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
@@ -251,10 +313,12 @@ def make(code):
 <ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p></div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p></div></div></footer>
 </body></html>'''
-    target = root / path / 'index.html'
+    target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(html+'\n', encoding='utf-8')
+    target.write_text(html+'\n',encoding='utf-8')
 
-for code in langs: make(code)
+for code in langs:
+    make(code)
+    make_archive(code)
