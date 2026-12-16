@@ -84,3 +84,6 @@ footer{background:var(--green);color:#fff8e9}
 }
 @media(max-width:380px){.head{gap:0 .4rem}.brand img{width:34px}.brand strong{font-size:1.2rem}.brand small{font-size:.57rem}.languages a{font-size:.74rem}.languages{gap:.45rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.project .source+.source{margin-top:0}
+.business{display:flex;flex-wrap:wrap;column-gap:.8rem;align-items:center;margin-top:1.55rem;padding:.65rem 0 0;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem}
+.business .source{color:var(--green)}

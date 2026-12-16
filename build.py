@@ -129,6 +129,15 @@ def make(code):
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
+    spont={'hu':'https://exhibition.vipach.at/hu/spontan-2026/','de':'https://exhibition.vipach.at/de/spontan-2026/','en':'https://exhibition.vipach.at/spontan-2026/'}[code]
+    spont_label={'hu':'SPONTÁN · Kiállítási archívum','de':'SPONTÁN · Ausstellungsarchiv','en':'SPONTÁN · Exhibition archive'}[code]
+    business_href={'hu':'https://business.vipach.at/','de':'https://business.vipach.at/de-at/','en':'https://business.vipach.at/en/'}[code]
+    business_note={
+      'hu':'Önálló, üzleti tevékenységként működik, nem az UKKV programja.',
+      'de':'Eigenständiges gewerbliches Angebot, kein Programm des UKKV.',
+      'en':'An independently operated commercial service, not a UKKV programme.',
+    }[code]
+    school_href={'hu':'https://tanarok.magyariskola.at/#hierholcz-anna','de':'https://tanarok.magyariskola.at/de/#hierholcz-anna','en':'https://tanarok.magyariskola.at/en/#hierholcz-anna'}[code]
     for i, (kind, title, note) in enumerate(d['project_info']):
         selected=config.get('projects',{}).get(str(i),{}).get(slug)
         url, other=selected if selected else defaults[i]
@@ -138,6 +147,8 @@ def make(code):
           'en': ['Ensemble page in Hungarian','A past exhibition','Magazine in Hungarian','Open the map in Hungarian','Project note in Hungarian'],
         }[code][i] if url else '')
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
+        if i==1:
+            link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         projects.append(f'<article class="project"><div class="project-top"><span class="project-no">{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)}</h3><p>{E(note)}</p>{link}</article>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
@@ -172,11 +183,13 @@ def make(code):
 <div class="split"><h2>{E(d['about_title'])}</h2><p>{E(d['about'])}</p></div><div class="pillars">{pillars}</div></div></section>
 <section class="section section-projects" id="projects"><div class="shell"><p class="eyebrow">{E(d['projects_tag'])}</p>
 <div class="split"><h2>{E(d['projects_title'])}</h2><p>{E(d['projects_intro'])}</p></div>
-<div class="projects">{''.join(projects)}</div></div></section>
+<div class="projects">{''.join(projects)}</div>
+<aside class="business"><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></aside>
+</div></section>
 <section class="section" id="people"><div class="shell"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{E(d['team_title'])}</h2><p>{E(d['team_text'])}</p></div>
 <div class="people">
-<article><p class="tag">{E(d['anna_role'])}</p><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="https://tanarok.magyariskola.at/">{E(d['second'])}{arrow}</a></div></article>
+<article><p class="tag">{E(d['anna_role'])}</p><h3>{E(anna_name)}</h3><p>{E(d['anna'])}</p><div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
 <article><p class="tag">{E(d['norbi_role'])}</p><h3>{E(norbi_name)}</h3><p>{E(d['norbi'])}</p><div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a></div></article>
 </div></div></section>
 </main>
