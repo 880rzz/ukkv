@@ -350,9 +350,9 @@ def founder_bio(code, text):
 def expanded_profile(code, prefix):
     p = profiles[code]
     photo_alt = {
-        'hu': 'Két résztvevő egy bécsi gálaesten, ünnepi öltözékben.',
-        'de': 'Zwei Gäste in festlicher Kleidung bei einem Wiener Galaabend.',
-        'en': 'Two guests in formal dress at a gala in Vienna.',
+        'hu': 'Szerkesztett páros portré kastélyparki háttérrel.',
+        'de': 'Bearbeitetes Doppelporträt mit einem Schlosspark im Hintergrund.',
+        'en': 'Edited portrait of two people with a palace garden in the background.',
     }[code]
     intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
     work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
@@ -363,8 +363,8 @@ def expanded_profile(code, prefix):
 <header class="profile-opening">
 <h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
 <figure class="profile-bridge-photo">
-<img src="{prefix}assets/kulturalis-hid-becs-480.webp"
- srcset="{prefix}assets/kulturalis-hid-becs-480.webp 480w, {prefix}assets/kulturalis-hid-becs-880.webp 880w"
+<img src="{prefix}assets/kulturalis-hid-kastelypark-480.webp"
+ srcset="{prefix}assets/kulturalis-hid-kastelypark-480.webp 480w, {prefix}assets/kulturalis-hid-kastelypark-880.webp 880w"
  sizes="(max-width: 440px) calc(100vw - 3.75rem), (max-width: 680px) 25rem, 21rem"
  width="480" height="640" alt="{E(photo_alt)}" loading="lazy" decoding="async">
 </figure>
