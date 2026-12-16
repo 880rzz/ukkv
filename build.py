@@ -56,7 +56,7 @@ def art_categories(code):
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 17c24 0 43 18 43 41 0 19-14 34-32 34h-8c-5 0-8-4-6-9l4-9c2-5-2-9-7-8-17 2-37-8-37-26 0-13 18-23 43-23Z"/><circle cx="39" cy="43" r="4"/><circle cx="59" cy="33" r="4"/><circle cx="79" cy="44" r="4"/></svg>',
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="44" cy="42" r="14"/><circle cx="82" cy="47" r="11"/><path d="M17 96c2-20 12-30 27-30s25 10 27 30M70 72c17-5 30 5 33 23"/></svg>'
     ]
-    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><div class="art-category-visual">{icons[i-1]}</div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
+    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p><p class="art-category-description">{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
     return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
@@ -70,8 +70,8 @@ countries = {
  'description':'Az UKKV küldetése: összekötni Ausztria őshonos magyar közösségét, a magyar diaszpórát és Bécs nemzetközi kulturális életét.',
  'nav':['Küldetés', 'Projektek', 'Alapítók'],
  'cta':'Ismerje meg a projekteket',
- 'about_tag':'01 / Küldetésünk',
- 'about_title':'Hogy könnyebb legyen egymásra találni.',
+ 'about_tag':'01 / Kik vagyunk',
+ 'about_title':'Kik vagyunk',
  'about':'A burgenlandi magyar közösségek, az újonnan érkező családok és a bécsi alkotók különböző tapasztalatokat hoznak. Az UKKV azért dolgozik, hogy ezekből közös programok és együttműködések szülessenek.',
  'pillars':[('A család nem tudja, hol kezdje.', 'A DÖR térképén település szerint kereshet magyar közösségeket, oktatást és programokat. A Bécsi Szelet helyi történetekkel és kulturális hírekkel segít eligazodni.'), ('A gyerek érti a magyart, de ritkán használja.', 'A maMUT próbáin a nyelv a közös alkotás része. A Be Smart Kids Club a digitális készségeket közösségi feladatokhoz köti, hogy a fiatalok szerepet vállalhassanak a diaszpóra szervezeteiben.'), ('Az alkotó nehezen jut el új közönséghez.', 'A VIPACH kiállításai példát adnak arra, hogyan találkozhatnak művészek és nézők. Az Art Without Borders Vienna következő lépésként több országból hívna alkotókat és kulturális képviseleteket.')],
  'projects_tag':'02 / A közös munka',
@@ -105,7 +105,7 @@ countries = {
  'lead':'Wir verbinden die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und Wiens internationales Publikum. Auf der Bühne, in Ausstellungen und im Netz zeigen wir, wo Menschen gemeinsam gestalten, lernen und einander begegnen können.',
  'description':'UKKV verbindet die autochthone ungarische Volksgruppe in Österreich, die ungarische Diaspora und das internationale Kulturleben Wiens.',
  'nav':['Unser Anliegen', 'Projekte', 'Gründungsteam'], 'cta':'Projekte kennenlernen',
- 'about_tag':'01 / Unser Anliegen', 'about_title':'Damit Menschen leichter zueinanderfinden.',
+ 'about_tag':'01 / Wer wir sind', 'about_title':'Damit Menschen leichter zueinanderfinden.',
  'about':'Ungarische Gemeinschaften im Burgenland, neu zugezogene Familien und Wiener Kunstschaffende bringen unterschiedliche Erfahrungen mit. UKKV arbeitet daran, daraus gemeinsame Vorhaben zu entwickeln.',
  'pillars':[('Familien wissen nicht, wo sie anfangen sollen.', 'Auf der DÖR-Karte finden sie nach Ort ungarische Gemeinschaften, Bildungsangebote und Veranstaltungen. Das Magazin Bécsi Szelet bietet Orientierung mit Geschichten und Kulturhinweisen aus Wien.'), ('Kinder verstehen Ungarisch, sprechen es aber selten.', 'Bei maMUT gehört die Sprache zum gemeinsamen Theaterspiel. Der Be Smart Kids Club verbindet digitale Fertigkeiten mit konkreten Aufgaben, über die Jugendliche in Diasporavereinen mitwirken können.'), ('Kunstschaffende erreichen schwer ein neues Publikum.', 'VIPACH zeigt mit seinen Ausstellungen, wie Kunstschaffende und Publikum zusammenkommen. Art Without Borders Vienna soll im nächsten Schritt Kunstschaffende und Kulturvertretungen mehrerer Länder einladen.')],
  'projects_tag':'02 / Was uns verbindet', 'projects_title':'Wo Sie mitmachen können',
@@ -137,7 +137,7 @@ countries = {
  'lead':'We bring Austria’s historic Hungarian minority, the Hungarian diaspora and Vienna’s international public together. On stage, in galleries and online, we help people find places to make art, learn and meet.',
  'description':'UKKV connects Austria’s historic Hungarian minority and the Hungarian diaspora with Vienna’s international cultural life.',
  'nav':['Mission', 'Projects', 'Founders'], 'cta':'Explore the projects',
- 'about_tag':'01 / Our mission', 'about_title':'Making it easier to find one another.',
+ 'about_tag':'01 / Who we are', 'about_title':'Who we are',
  'about':'Hungarian communities in Burgenland, newly arrived families and artists in Vienna bring different experiences. UKKV works to turn those experiences into shared projects.',
  'pillars':[('Families don’t know where to start.', 'On the DÖR map, they can search by location for Hungarian communities, learning opportunities and events. Bécsi Szelet helps readers find their way through Vienna with local stories and cultural news.'), ('Children understand Hungarian but rarely use it.', 'At maMUT rehearsals, the language is part of making theatre together. Be Smart Kids Club connects digital skills with practical tasks that help young people take a role in diaspora organisations.'), ('Artists struggle to reach new audiences.', 'VIPACH exhibitions show how artists can meet new audiences. The next step, Art Without Borders Vienna, would invite artists and cultural representatives from several countries to take part.')],
  'projects_tag':'02 / What brings us together', 'projects_title':'Where to get involved',
@@ -477,11 +477,11 @@ def make(code):
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','what-we-do','projects','project-6','press']
+    navanchors = ['purpose','what-we-do','projects','events','press']
     navlabels = {
-        'hu': ['Kik vagyunk', 'Mit csinálunk', 'Projektjeink', 'Terveink', 'Hírek és események'],
-        'de': ['Wer wir sind', 'Was wir tun', 'Unsere Projekte', 'Unsere Vorhaben', 'Neuigkeiten & Events'],
-        'en': ['Who we are', 'What we do', 'Our projects', 'What’s ahead', 'News & events'],
+        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Projektjeink', 'Eseményeink', 'Sajtómegjelenéseink'],
+        'de': ['Wer wir sind', 'Kunstbereiche', 'Unsere Projekte', 'Veranstaltungen', 'Presseberichte'],
+        'en': ['Who we are', 'Artistic fields', 'Our projects', 'Events', 'Press coverage'],
     }[code]
     navigation = section_navigation(zip(navanchors,navlabels), {'press': prefix+archive})
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
@@ -566,9 +566,14 @@ def make(code):
 <article id="hierholcz-anna" aria-labelledby="hierholcz-anna-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/anna.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="hierholcz-anna-heading">{E(anna_name)}</h3><p class="tag">{E(d['anna_role'])}</p></div>{founder_bio(code, d['anna'])}{founder_background(code, d['anna_more'])}{founder_interview(code, 'anna')}<div class="references"><a class="source" href="{href(anna_source)}">{E(d['first'])}{arrow}</a><a class="source" href="{href(school_href)}">{E(d['second'])}{arrow}</a></div></article>
 <article id="banhalmi-norbert" aria-labelledby="banhalmi-norbert-heading"><div class="founder-profile"><img class="portrait" src="{prefix}assets/norbert.webp" width="432" height="434" alt="" loading="lazy" decoding="async"><h3 id="banhalmi-norbert-heading">{E(norbi_name)}</h3><p class="tag">{E(d['norbi_role'])}</p></div>{founder_bio(code, d['norbi'])}{founder_background(code, d['norbi_more'])}{founder_interview(code, 'norbert')}<div class="references"><a class="source" href="{href(norbi_source)}">{E("VIPACH" if code=="hu" else "BANHALMI Photography")}{arrow}</a><a class="source" href="{href(norbi_school_href)}">{E(d['second'])}{arrow}</a></div></article>
 </div></div></section>
+<section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
+<div class="section-intro"><p class="eyebrow">{E({'hu':'03 / Eseményeink és rendezvényeink','de':'03 / Veranstaltungen','en':'03 / Events and gatherings'}[code])}</p>
+<div class="split"><h2 id="events-heading">{section_label({'hu':'Eseményeink, rendezvényeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+<div class="events-placeholder"><span>UKKV / EVENTS</span><p>{E({'hu':'Hamarosan további információkkal és programokkal jelentkezünk.','de':'Weitere Informationen und Veranstaltungstermine folgen in Kürze.','en':'More information and upcoming programme details will follow soon.'}[code])}</p></div>
+</div></section>
 <section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(press_ui[code][1])}</p>
-<div class="split"><h2 id="press-heading">{section_label(ar[0], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
+<div class="split"><h2 id="press-heading">{section_label({'hu':'Sajtómegjelenéseink','de':'Presseberichte','en':'Press coverage'}[code], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
 <div class="archive-teasers">
 <article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
