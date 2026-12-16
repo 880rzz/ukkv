@@ -3272,3 +3272,91 @@ a:focus-visible { outline-color: #00DDAA !important; }
 @media (prefers-reduced-motion: reduce) {
   .art-category-link span { transition: none !important; }
 }
+
+
+/* Global mint cleanup: replace every remaining sage/grass-green accent
+   with the exact UKKV mint, including the later sections and first CTA. */
+:root {
+  --uk-sage-accent: #00DDAA;
+  --accent: #00DDAA;
+  --turquoise: #00DDAA;
+  --green: #00DDAA;
+  --mint: #00DDAA;
+  --uk-mint: #00DDAA;
+  --uk-mint-bright: #00DDAA;
+  --uk-mint-strong: #00DDAA;
+}
+.hero--film h1 .hero-horizon,
+.hero--film .hero-horizon {
+  color: #00DDAA !important;
+  -webkit-text-fill-color: #00DDAA !important;
+}
+:where(a, .source, .art-category-link, .section-icon,
+       .eyebrow, .tag, .event-type, .event-meta-item span,
+       .art-category-number, .art-category-kicker) {
+  --accent: #00DDAA;
+}
+:where(.art-category, .pillars article, .project, .people article,
+       .press-list, .archive-teasers, .documentation) a:not(.button):not(.btn) {
+  text-decoration-color: #00DDAA;
+}
+.art-category-link,
+.art-category-link span,
+.art-category-link svg,
+.art-category-icon,
+.art-category-number,
+.art-category-kicker,
+.section-icon,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section) .eyebrow,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+.press-section) .tag,
+.events-section .event-card .event-type,
+.events-section .event-meta-item span {
+  color: #00DDAA !important;
+}
+.art-category-link span {
+  border-color: #00DDAA !important;
+  color: #452348 !important;
+  background: linear-gradient(180deg, #7dffe0 0%, #00DDAA 52%, #00DDAA 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .75),
+              0 3px 0 #008d6d,
+              0 5px 9px rgb(0 90 65 / .22) !important;
+}
+.art-category-link:hover span {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8),
+              0 5px 0 #008d6d,
+              0 8px 13px rgb(0 90 65 / .25) !important;
+}
+.art-category-link:active span {
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .18),
+              0 1px 0 #008d6d !important;
+}
+/* Make the opening "Discover the projects" CTA visibly dimensional too. */
+.hero--film .hero-button {
+  background: linear-gradient(180deg, #7dffe0 0%, #00DDAA 52%, #00b98d 100%) !important;
+  color: #452348 !important;
+  border: 1px solid #00a87f !important;
+  border-radius: 7px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .78),
+              0 4px 0 #007b5d,
+              0 8px 16px rgb(20 65 48 / .28) !important;
+  text-shadow: none !important;
+  transform: translateY(0);
+}
+.hero--film .hero-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .85),
+              0 6px 0 #007b5d,
+              0 12px 20px rgb(20 65 48 / .3) !important;
+}
+.hero--film .hero-button:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .16),
+              0 1px 0 #007b5d,
+              0 2px 5px rgb(20 65 48 / .2) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--film .hero-button { transition: none !important; }
+}
