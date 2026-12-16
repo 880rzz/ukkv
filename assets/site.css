@@ -152,7 +152,7 @@ footer { background: var(--ink); color: var(--paper) }
   width: min(100%, 22rem);
   aspect-ratio: 1;
   padding: clamp(1.05rem, 3vw, 2rem);
-  background: rgb(255 255 255 / .56);
+  background: rgb(255 255 255 / .82);
   border: 1px solid rgb(255 255 255 / .85);
   border-radius: var(--radius);
   box-shadow: 0 0 0 1px rgb(52 78 66 / .12);
