@@ -545,16 +545,15 @@ def make(code):
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
 <main id="content">
-<section class="hero"><div class="shell hero-grid">
-<div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
+<section class="hero hero--film" aria-label="{E({'hu':'UKKV – művészet és kultúra','de':'UKKV – Kunst und Kultur','en':'UKKV – art and culture'}[code])}">
+<div class="hero-film" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/qQky2lfDrd8?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=qQky2lfDrd8&amp;controls=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0" title="Theatrical stage atmosphere" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="hero-film-shade" aria-hidden="true"></div>
+<div class="shell hero-grid"><div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
 <h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
 <p class="intro">{emphasis(d['lead'],code)}</p>
-<a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div>
-<figure class="hero-art">
-<svg class="hero-ornament hero-ornament--spark" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11V5h6m10 0h6v6m0 10v6h-6m-10 0H5v-6m6-5h10m-5-5v10"/></svg>
-<svg class="hero-ornament hero-ornament--orbit" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="13" ry="5"/><path d="M10 15a6 6 0 1 1 12 0"/></g><circle cx="23" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-<img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
-</div></section>
+<a class="hero-button" href="#projects">{E(d['cta'])}<span aria-hidden="true">↓</span></a></div></div>
+<a class="hero-film-credit" href="https://www.youtube.com/watch?v=qQky2lfDrd8" target="_blank" rel="noopener noreferrer">Film: Free Dream Vault</a>
+</section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
 <div class="section-intro events-intro"><p class="eyebrow events-eyebrow">{E({'hu':'UKKV / KULTURÁLIS NAPTÁR','de':'UKKV / KULTURKALENDER','en':'UKKV / CULTURAL CALENDAR'}[code])}</p><h2 id="events-heading">{section_label({'hu':'Eseményeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2><p class="events-intro-note">{E({'hu':'Találkozások, képek, történetek — hamarosan újra együtt.','de':'Begegnungen, Bilder, Geschichten — bald wieder gemeinsam.','en':'Encounters, images, stories — together again soon.'}[code])}</p></div>
