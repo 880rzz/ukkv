@@ -543,3 +543,14 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 }
 .people .reading-fold-content > p { margin-block-start: 0; }
 .people .reading-fold { margin-block-end: .65rem; }
+
+.founder-interview {
+  margin-block-start: .55rem;
+  padding: .8rem .95rem .95rem;
+  border-inline-start: 2px solid var(--turquoise);
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.founder-interview-meta { color: var(--muted); font-size: .73rem; font-weight: 650; line-height: 1.5; }
+.founder-interview .source { font-size: .95rem; }
+.people .founder-interview p { margin-block-start: .05rem; font-size: var(--description-size); line-height: 1.55; }
