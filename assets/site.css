@@ -1512,14 +1512,14 @@ main > section:is(.section,.art-categories,#purpose,#people) :is(.section-intro,
   --ink:var(--editorial-ink);--muted:var(--editorial-copy);--accent:#5c315e;--line:#cbbdce;
   --card-radius:10px;
   --frame-rail:color-mix(in srgb,var(--plum) 63%,#c4a9ca);
-  position:relative;min-inline-size:0;
+  position:var(--card-position,relative);min-inline-size:0;
   color:var(--editorial-ink);background:var(--editorial-card);
   border:1px solid var(--line);border-radius:var(--card-radius);
 }
 .documentation .press-list > li,
 main .section#people .people article,
 .events-calendar .next-event { background:var(--editorial-card);border-inline-start-width:1px; }
-.quick-links .quick-panel { position:absolute; }
+.quick-panel { --card-position:absolute; }
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
     .profile-overview > .reading-fold > .reading-fold-content,.founder-interview,.quick-panel)::before {
