@@ -557,7 +557,7 @@ def make(code):
 </div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
-<div class="section-intro events-intro"><h2 id="events-heading">{section_label({'hu':'Eseményeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2></div>
+<div class="section-intro events-intro"><p class="eyebrow events-eyebrow">{E({'hu':'UKKV / KULTURÁLIS NAPTÁR','de':'UKKV / KULTURKALENDER','en':'UKKV / CULTURAL CALENDAR'}[code])}</p><h2 id="events-heading">{section_label({'hu':'Eseményeink','de':'Unsere Veranstaltungen','en':'Our events'}[code], 'spark')}</h2><p class="events-intro-note">{E({'hu':'Találkozások, képek, történetek — hamarosan újra együtt.','de':'Begegnungen, Bilder, Geschichten — bald wieder gemeinsam.','en':'Encounters, images, stories — together again soon.'}[code])}</p></div>
 <div class="events-category-list">{event_categories}</div>
 </div></section>
 <section class="logo-marquee" aria-label="Logósor"><div class="logo-marquee-viewport"><div class="logo-marquee-track">
