@@ -167,7 +167,7 @@ def make(code):
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header><div class="shell head">
-<a class="brand" href="{prefix}{path}" aria-label="{E(name)}"><img src="{prefix}assets/emblem.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/emblem.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="site-nav" aria-label="{E({'hu':'Oldalszakaszok','de':'Abschnitte','en':'Page sections'}[code])}">{navigation}</nav>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 </div></header>
