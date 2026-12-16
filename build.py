@@ -1,8 +1,11 @@
 from pathlib import Path
 from html import escape as E
 import json
+from hashlib import sha256
+from urllib.parse import urlsplit
 
 root = Path(__file__).parent
+style_version = sha256((root / 'assets/site.css').read_bytes()).hexdigest()[:10]
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
@@ -169,6 +172,32 @@ vipach_note={
 sources={'rolunk':'Rólunk.at','naplo':'Bécsi Napló','orf':'ORF Magyarok','vfn':'Vienna Family Network'}
 people_names={'hu':{'anna':'Hierholcz Anna','norbert':'Bánhalmi Norbert'},'de':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'},'en':{'anna':'Anna Hierholcz','norbert':'Norbert Bánhalmi'}}
 press=json.loads((root/'press.json').read_text(encoding='utf-8'))
+press_images=json.loads((root/'press-previews.json').read_text(encoding='utf-8'))
+preview_hosts={
+ 'rolunk': {'rolunk.at','www.rolunk.at'},
+ 'orf': {'ibs.orf.at','oekastatic.orf.at','assets.orf.at','volksgruppen.orf.at'},
+ 'naplo': {'static.wixstatic.com','www.becsinaplo.at','www.becsinaplo.eu'},
+ 'vfn': {'mcusercontent.com','cdn-images.mailchimp.com','gallery.mailchimp.com'},
+}
+preview_ui={
+ 'hu': ('A kiadó előképe', 'A sajtókártyák előképei közvetlenül a kiadók oldalairól töltődnek be.'),
+ 'de': ('Vorschaubild des Mediums', 'Die Vorschaubilder werden direkt von den jeweiligen Medien geladen.'),
+ 'en': ('Publisher’s preview', 'Preview images load directly from the respective publishers.'),
+}
+
+def press_preview(row, code):
+    image = press_images.get(row['url'])
+    if not image:
+        return ''
+    parsed=urlsplit(image)
+    if parsed.scheme!='https' or parsed.hostname not in preview_hosts[row['source']] or parsed.username or parsed.password:
+        raise ValueError(f"Untrusted press preview for {row['url']}")
+    return (
+        f'<figure class="press-image"><img src="{href(image)}" alt="" width="720" height="405" '
+        f'loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        f'<figcaption>{E(preview_ui[code][0])} · {E(sources[row["source"]])}</figcaption></figure>'
+    )
+
 
 def press_cards(code, *, visual_only=False):
     out=[]
@@ -183,7 +212,7 @@ def press_cards(code, *, visual_only=False):
         title_lang=E(row.get('lang','hu'))
         source=E(sources[row['source']])
         url=href(row['url'])
-        out.append(f'<li><article><p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
+        out.append(f'<li><article>{press_preview(row, code)}<p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
     return ''.join(out)
 
 # Original, deliberately quiet line motifs. Decorative SVGs do not duplicate labels.
@@ -231,9 +260,9 @@ def office_address(code):
     return f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
 
 quick_links_ui = {
-    'hu': ('Kapcsolat', 'Velünk történt', 'Friss hírek a LinkedInen', 'Írj nekünk WhatsAppon'),
-    'de': ('Kontakt', 'Aktuelles aus dem Verein', 'Neuigkeiten auf LinkedIn', 'Schreiben Sie uns auf WhatsApp'),
-    'en': ('Contact', 'What we’ve been up to', 'Latest news on LinkedIn', 'Message us on WhatsApp'),
+    'hu': ('Hírek / Kapcsolat', 'Velünk történt', 'Friss hírek a LinkedInen', 'Írj nekünk WhatsAppon'),
+    'de': ('Aktuelles / Kontakt', 'Aktuelles aus dem Verein', 'Neuigkeiten auf LinkedIn', 'Schreiben Sie uns auf WhatsApp'),
+    'en': ('News / Contact', 'What we’ve been up to', 'Latest news on LinkedIn', 'Message us on WhatsApp'),
 }
 
 def quick_links(code, prefix):
@@ -246,7 +275,7 @@ def quick_links(code, prefix):
         for person, phone in people
     )
     return f"""<details class="quick-links">
-<summary>{bubble}<span>{E(news)} · {E(label)}</span>{chevron}</summary>
+<summary>{bubble}<span>{E(label)}</span>{chevron}</summary>
 <div class="quick-panel">
 <a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
 <p>{E(contact)}</p>
@@ -309,7 +338,7 @@ def make(code):
 {tags}<link rel="alternate" hreflang="x-default" href="{href(origin)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(name)}"><meta property="og:description" content="{href(d["description"])}"><meta property="og:url" content="{href(canonical)}">
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header><div class="shell head">
@@ -375,7 +404,7 @@ def make_archive(code):
 {alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+archive_paths["hu"])}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(ar[0])} | {E(name)}"><meta property="og:description" content="{href(pr[3])}"><meta property="og:url" content="{href(canonical)}">
 <link rel="icon" href="{prefix}assets/ukkv-monogram.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{prefix}assets/site.css">
+<link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header><div class="shell head">
@@ -387,7 +416,7 @@ def make_archive(code):
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#press"><span aria-hidden="true">←</span> {E(ar[3])}</a>
 <div class="split"><h1 id="archive-heading">{E(ar[0])}</h1><p>{E(pr[3])}</p></div>
-<p class="press-note">{E(pr[6])}</p>
+<p class="press-note">{E(pr[6])} {E(preview_ui[code][1])}</p>
 <a class="source press-jump" href="#documentation">{E(refs['jump'])}<span aria-hidden="true">↓</span></a>
 <ol class="press-list">{press_cards(code)}</ol>
 </div></section>
@@ -399,8 +428,9 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
+<script defer src="{prefix}assets/press-previews.js"></script>
 </body></html>'''
     target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
