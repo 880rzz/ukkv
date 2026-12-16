@@ -1413,7 +1413,7 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   display:none;position:absolute;inset:auto 0 auto auto;top:calc(100% + .35rem);
   grid-column:auto;grid-row:auto;width:min(23.5rem,100%);max-height:calc(100vh - 6rem);
   max-height:calc(100dvh - 6rem - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;
-  padding:.48rem .7rem;border:1px solid rgb(60 234 216 / .40);border-radius:var(--radius);
+  padding:.48rem .7rem;border:1px solid rgb(var(--turquoise-rgb) / .40);border-radius:var(--radius);
   background:var(--editorial-menu);color:#fff;box-shadow:0 12px 26px rgb(64 34 68 / .17);
 }
 .menu-ready .site-nav.is-open { display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:0; }
@@ -1463,7 +1463,8 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
 
 /* UKKV editorial identity: plum canvas, luminous paper cards, vivid turquoise. */
 :root {
-  --turquoise:#3cead8;
+  --turquoise-rgb:53 205 189;
+  --turquoise:rgb(var(--turquoise-rgb));
   --paper:#f6f7f8;
   --plum:#5c315e;
   --editorial-deep:#311b39;
@@ -1474,14 +1475,14 @@ html.menu-ready { scroll-padding-top:calc(6rem + env(safe-area-inset-top,0px)); 
   --editorial-rule:rgb(207 184 218 / .28);
   --editorial-canvas:linear-gradient(124deg,#311c39 0%,#503259 64%,#684d72 100%);
   --editorial-menu:linear-gradient(133deg,#34203d,#58335e 72%,#684b72);
-  --editorial-card:linear-gradient(128deg,#f6f7f8 34%,#ecf8f6 76%,#c7edeb 100%);
+  --editorial-card:linear-gradient(128deg,#f6f7f8 34%,#eaf5f3 76%,#bee4e1 100%);
   --editorial-title:clamp(1.37rem,1.21rem + .61vw,1.94rem);
   --editorial-description:clamp(.89rem,.85rem + .14vw,.99rem);
   --editorial-control:44px;
 }
 body { background:#38213f; color:var(--editorial-on-dark); }
 .site-header { background:linear-gradient(112deg,#36213e,#542e5c 76%,#65436d); color:var(--editorial-on-dark); }
-.site-header .shell { border-color:rgb(60 234 216 / .35); }
+.site-header .shell { border-color:rgb(var(--turquoise-rgb) / .35); }
 .hero {
   background:radial-gradient(ellipse at 86% 22%,rgb(189 154 205 / .13),transparent 46%),var(--editorial-canvas);
   border-color:var(--turquoise);
@@ -1566,7 +1567,7 @@ main :is(.art-category,.project,.people article,.next-event,.archive-teasers art
 }
 :is(.hero-button,.next-event .event-registration) { background:var(--turquoise);color:#28192e; }
 :is(.hero-button,.next-event .event-registration):hover { background:#a1faef;text-decoration:underline; }
-.quick-links summary,.quick-links summary:hover { background:var(--editorial-menu);color:var(--editorial-on-dark);border-color:rgb(60 234 216 / .44); }
+.quick-links summary,.quick-links summary:hover { background:var(--editorial-menu);color:var(--editorial-on-dark);border-color:rgb(var(--turquoise-rgb) / .44); }
 .quick-links summary > svg { color:var(--turquoise);width:1rem;height:1rem; }
 .reading-fold summary { color:var(--editorial-ink);font-size:.82rem;min-height:var(--editorial-control);padding:.32rem .62rem; }
 .events-calendar { background:transparent;border:0;box-shadow:none;overflow:visible; }
@@ -1598,7 +1599,7 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
   padding:clamp(.65rem,2.4vw,2.15rem);border:0;border-radius:var(--radius);
   background:
     repeating-radial-gradient(circle at 100% 0,transparent 0 17px,rgb(246 247 248 / .038) 18px 19px,transparent 20px 34px),
-    radial-gradient(ellipse at 29% 78%,rgb(60 234 216 / .067),transparent 65%),
+    radial-gradient(ellipse at 29% 78%,rgb(var(--turquoise-rgb) / .067),transparent 65%),
     linear-gradient(137deg,rgb(246 247 248 / .062),rgb(208 174 224 / .027));
   box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
@@ -1624,7 +1625,7 @@ footer { background:linear-gradient(112deg,#2c1833,#4e2d56);color:var(--editoria
 .menu-ready .site-nav > :not(:first-child) { border-top:1px solid rgb(246 247 248 / .22); }
 .nav-project-list {
   margin:0 0 .45rem .62rem;padding:0 0 0 .38rem;list-style:none;
-  border-inline-start:1px solid rgb(60 234 216 / .45);
+  border-inline-start:1px solid rgb(var(--turquoise-rgb) / .45);
 }
 .site-nav .nav-project-list a {
   display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.13rem;
