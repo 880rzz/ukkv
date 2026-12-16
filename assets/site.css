@@ -427,3 +427,29 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
     box-shadow: 0 7px 22px rgb(92 49 94 / .09);
   }
 }
+
+/* The public profile reads like an exhibition essay, with direct routes into the site. */
+.profile-overview { margin-block: 0 clamp(2.4rem,5vw,4.2rem); }
+.profile-opening, .profile-chapter {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  gap: .75rem clamp(1.05rem,3.8vw,3.35rem);
+  align-items: start;
+  border-block-end: 1px solid var(--line);
+  padding-block: clamp(.85rem,2.2vw,1.55rem);
+}
+.profile-opening h3 { font-size: clamp(1.34rem,1.16rem + .78vw,1.78rem); }
+.profile-copy, .profile-chapter p, .profile-path dd { max-width: 67ch; color: var(--muted); line-height: 1.7; }
+.profile-copy p + p { margin-block-start: .72rem; }
+.profile-participation { margin-block-start: clamp(1.3rem,3.3vw,2.4rem); padding: var(--space-card); background: var(--wash); border-inline-start: 2px solid var(--turquoise); border-radius: var(--radius); }
+.profile-participation dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem clamp(.8rem,2vw,1.7rem); margin: .8rem 0 0; }
+.profile-path { border-block-start: 1px solid var(--line); padding-block-start: .62rem; }
+.profile-path dt { font-weight: 680; line-height: 1.35; }
+.profile-path dd { margin: .42rem 0 0; font-size: var(--description-size); }
+.profile-status { margin-block-start: 1.02rem; color: var(--muted); font-size: .86rem; }
+.profile-links { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem,2vw,1.45rem); margin-block-start: .3rem; }
+.profile-links .source { font-style: normal; gap: .36rem; }
+@media (max-width: 680px) {
+  .profile-opening, .profile-chapter, .profile-participation dl { grid-template-columns: minmax(0,1fr); gap: .58rem; }
+  .profile-links { display: grid; justify-items: start; }
+}
