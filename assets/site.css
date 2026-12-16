@@ -1654,3 +1654,117 @@ footer .office-address, footer .office-address strong { color: var(--luxury-ivor
     border-color: currentColor;
   }
 }
+
+
+/* High-contrast accessibility pass: no pale text on pale surfaces or dark text
+   on dark surfaces. Art discipline cards are intentionally light on plum. */
+:root {
+  --luxury-ink: #302536;
+  --luxury-muted: #55485a;
+  --luxury-plum: #49234f;
+  --luxury-ivory: #fffdf8;
+}
+.art-categories { color: #fffdf8 !important; }
+.art-categories .art-categories-heading h1,
+.art-categories .art-categories-heading h2,
+.art-categories .art-categories-heading h3,
+.art-categories .art-categories-heading p,
+.art-categories .art-categories-heading .eyebrow {
+  color: #fffdf8 !important;
+}
+.art-categories .art-category {
+  background: #fffefa !important;
+  color: #302536 !important;
+  border: 1px solid #d9cbdc !important;
+  box-shadow: 0 16px 38px rgb(15 7 20 / .24) !important;
+}
+.art-categories .art-category .art-category-number,
+.art-categories .art-category .art-category-kicker,
+.art-categories .art-category .art-category-project,
+.art-categories .art-category .art-category-description,
+.art-categories .art-category .art-category-title,
+.art-categories .art-category a,
+.art-categories .art-category a span {
+  color: #49234f !important;
+  opacity: 1 !important;
+}
+.art-categories .art-category .art-category-description,
+.art-categories .art-category .art-category-project { color: #55485a !important; }
+.art-categories .art-category a {
+  font-weight: 750;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.art-categories .art-category a:focus-visible {
+  outline: 3px solid #49234f;
+  outline-offset: 4px;
+}
+/* Consistent readable typography across all light content surfaces. */
+:where(.section, .documentation, .archive-page, .gallery-reference,
+       .pillars article, .project, .people article, .press-list > li,
+       .archive-teasers article, .mission-quote) { color: #302536; }
+:where(.section, .documentation, .archive-page, .gallery-reference,
+       .pillars article, .project, .people article, .press-list > li,
+       .archive-teasers article, .mission-quote) h1,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+       .pillars article, .project, .people article, .press-list > li,
+       .archive-teasers article, .mission-quote) h2,
+:where(.section, .documentation, .archive-page, .gallery-reference,
+       .pillars article, .project, .people article, .press-list > li,
+       .archive-teasers article, .mission-quote) h3,
+:where(.section, .documentation, .archive-page, .gallery-reference) h4 {
+  color: #49234f !important;
+}
+:where(.section, .documentation, .archive-page, .gallery-reference,
+       .pillars article, .project, .people article, .press-list > li,
+       .archive-teasers article, .mission-quote) p:not(.eyebrow):not(.tag) {
+  color: #55485a !important;
+}
+:where(.section, .documentation, .archive-page) .eyebrow,
+:where(.section, .documentation, .archive-page) .tag,
+:where(.section, .documentation, .archive-page) .press-meta {
+  color: #67466e !important;
+}
+/* Dark hero and event backgrounds keep all supporting copy light. */
+.hero, .events-section { color: #fffdf8 !important; }
+.hero h1, .hero h2, .hero h3, .hero p, .hero .eyebrow,
+.events-section h1, .events-section h2, .events-section h3,
+.events-section > .shell > .section-intro p,
+.events-section .events-intro p { color: #fffdf8 !important; }
+.hero .hero-horizon { color: #c5e3d8 !important; }
+.events-section .event-card {
+  color: #302536 !important;
+  background: #fffefa !important;
+}
+.events-section .event-card h3,
+.events-section .event-card .event-link { color: #49234f !important; }
+.events-section .event-card p,
+.events-section .event-card .event-date { color: #55485a !important; }
+.events-section .event-card .event-type,
+.events-section .event-card .event-date span { color: #416b5d !important; }
+.event-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.event-card::before { z-index: 2; }
+.event-card-image {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 19vw, 15rem);
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+  background: #e8e0e8;
+}
+.event-card .event-type,
+.event-card h3,
+.event-card .event-card-bottom { margin-inline: clamp(1.25rem, 2.8vw, 2rem); }
+.event-card .event-type { margin-top: 1.25rem; }
+.event-card h3 { margin-top: .65rem; }
+.event-card .event-card-bottom {
+  margin-bottom: clamp(1.25rem, 2.8vw, 2rem);
+  padding-top: 1.3rem;
+}
+@media (max-width: 680px) { .event-card-image { height: 12.5rem; } }
