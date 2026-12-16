@@ -223,9 +223,9 @@ def emphasis(value, code):
 
 def office_address(code):
     label={
-     'hu':'Székhely: Bécs · Tervezett kézbesítési cím',
-     'de':'Vereinssitz: Wien · Vorgesehene Zustellanschrift',
-     'en':'Seat: Vienna · Planned correspondence address',
+     'hu':'Székhely és kézbesítési cím',
+     'de':'Vereinssitz und Zustellanschrift',
+     'en':'Seat and correspondence address',
     }[code]
     floor={'hu':'1. emelet','de':'1. Stock','en':'first floor'}[code]
     return f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
