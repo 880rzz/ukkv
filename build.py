@@ -30,6 +30,29 @@ def section_navigation(items, destinations=None):
     destinations = destinations or {}
     return ''.join(f'<a href="{href(destinations.get(key, "#" + key))}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
 
+
+def art_categories(code):
+    labels = {
+      'hu': ('Művészeti területeink', 'Fedezze fel, mivel foglalkozik az UKKV.', 'Művészet és közösség', [
+        ('Színház','maMUT · Bécsi Magyar Musical Társulat','Zenés színházi alkotómunka, próbák és előadások. Ismerje meg a társulatot és a színpadi projektet.','#project-1','Megnézem a projektet'),
+        ('Fotózás','VIPACH · Vienna Photo Art & Creative Hub','Kortárs fotográfia, kiállítások és alkotói találkozások Bécsben.','#project-2','Megnézem a projektet'),
+        ('Képzőművészet','Art Without Borders Vienna','Tervezett kiállítási és digitális galériaprojekt, amely különböző országok művészeit kapcsolná össze.','#project-6','A projekt bemutatása'),
+        ('Közösségi és digitális projektek','Bécsi Szelet · DÖR · Be Smart Kids Club','Magazin, közösségi tájékozódás és digitális készségfejlesztés – a meglévő kezdeményezések bemutatása.','#project-3','További kezdeményezések')]),
+      'de': ('Unsere Kunstbereiche', 'Entdecken Sie die Tätigkeitsfelder von UKKV.', 'Kunst und Gemeinschaft', [
+        ('Theater','maMUT · Ungarisches Musicalensemble Wien','Musiktheater, Proben und Aufführungen. Lernen Sie das Ensemble und seine Bühnenarbeit kennen.','#project-1','Projekt ansehen'),
+        ('Fotografie','VIPACH · Vienna Photo Art & Creative Hub','Zeitgenössische Fotografie, Ausstellungen und Begegnungen mit Kunstschaffenden in Wien.','#project-2','Projekt ansehen'),
+        ('Bildende Kunst','Art Without Borders Vienna','Ein geplantes Ausstellungs- und Digitalgalerieprojekt, das Kunstschaffende aus verschiedenen Ländern zusammenbringen soll.','#project-6','Projektbeschreibung'),
+        ('Gemeinschaft & digitale Projekte','Bécsi Szelet · DÖR · Be Smart Kids Club','Magazin, Orientierung in der Community und digitale Kompetenzen – entdecken Sie die bestehenden Initiativen.','#project-3','Weitere Initiativen')]),
+      'en': ('Our artistic fields', 'Discover the areas of UKKV’s work.', 'Art and community', [
+        ('Theatre','maMUT · Hungarian Musical Theatre Company Vienna','Musical theatre, rehearsals and performances. Discover the company and its stage work.','#project-1','Explore the project'),
+        ('Photography','VIPACH · Vienna Photo Art & Creative Hub','Contemporary photography, exhibitions and encounters between artists and audiences in Vienna.','#project-2','Explore the project'),
+        ('Visual arts','Art Without Borders Vienna','A planned exhibition and digital gallery project connecting artists from different countries.','#project-6','Project overview'),
+        ('Community & digital projects','Bécsi Szelet · DÖR · Be Smart Kids Club','A magazine, community information and digital skills initiatives – discover the existing projects.','#project-3','More initiatives')])
+    }
+    title, subtitle, eyebrow, items = labels[code]
+    cards = ''.join(f'<details class="art-category"><summary><span class="art-category-number">0{i}</span><span class="art-category-title">{E(item[0])}</span><span class="art-category-arrow" aria-hidden="true">↗</span></summary><div class="art-category-panel"><p class="art-category-project">{E(item[1])}</p><p>{E(item[2])}</p><a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">→</span></a></div></details>' for i, item in enumerate(items, 1))
+    return f'<section class="art-categories" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
+
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
 profiles = json.loads((root / 'profile.json').read_text(encoding='utf-8'))
@@ -472,7 +495,7 @@ def make(code):
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         if i==1: note += ' '+vipach_note[code]
         preview=project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else '')
-        projects.append(f'<article class="project">{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{emphasis(note,code)}</p>{link}</article>')
+        projects.append(f'<article class="project" id="project-{i+1}">{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><h3>{E(title)} <span class="project-year">{E(years[code][i])}</span></h3><p>{emphasis(note,code)}</p>{link}</article>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -506,6 +529,7 @@ def make(code):
 <svg class="hero-ornament hero-ornament--orbit" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="13" ry="5"/><path d="M10 15a6 6 0 1 1 12 0"/></g><circle cx="23" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
 <img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
+{art_categories(code)}
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code)}
