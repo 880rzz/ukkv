@@ -130,8 +130,8 @@ def make(code):
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
-    spont={'hu':'https://exhibition.vipach.at/hu/spontan-2026/','de':'https://exhibition.vipach.at/de/spontan-2026/','en':'https://exhibition.vipach.at/spontan-2026/'}[code]
-    spont_label={'hu':'SPONTÁN · Kiállítási archívum','de':'SPONTÁN · Ausstellungsarchiv','en':'SPONTÁN · Exhibition archive'}[code]
+    spont={'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code]
+    spont_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
     business_href={'hu':'https://business.vipach.at/','de':'https://business.vipach.at/de-at/','en':'https://business.vipach.at/en/'}[code]
     business_note={
       'hu':'Önálló, üzleti tevékenységként működik, nem az UKKV programja.',
@@ -144,9 +144,9 @@ def make(code):
         selected=config.get('projects',{}).get(str(i),{}).get(slug)
         url, other=selected if selected else defaults[i]
         label=({
-          'hu': ['Megnézem a társulatot','Egy korábbi kiállítás','Tovább a magazinhoz','Megnyitom a térképet','Projektbemutató a DÖR-ben'],
-          'de': ['Zum Ensemble','Eine frühere Ausstellung','Zum Magazin','Karte auf Ungarisch öffnen','Projektinfo auf Ungarisch'],
-          'en': ['Ensemble page in Hungarian','A past exhibition','Magazine in Hungarian','Open the map in Hungarian','Project note in Hungarian'],
+          'hu': ['Megnézem a társulatot','VIPACH · Főoldal','Tovább a magazinhoz','Megnyitom a térképet','Projektbemutató a DÖR-ben'],
+          'de': ['Zum Ensemble','VIPACH · Startseite','Zum Magazin','Karte auf Ungarisch öffnen','Projektinfo auf Ungarisch'],
+          'en': ['Ensemble page in Hungarian','VIPACH · Homepage','Magazine in Hungarian','Open the map in Hungarian','Project note in Hungarian'],
         }[code][i] if url else '')
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
         if i==1:
