@@ -410,6 +410,41 @@ def project_preview(prefix, key, *, note=''):
     width,height=project_dimensions[key]
     caption=f'<figcaption class="sr-only">{E(note)}</figcaption>' if note else ''
     return f'<figure class="project-media"><img src="{prefix}assets/projects/{E(key)}.webp" width="{width}" height="{height}" alt="" loading="lazy" decoding="async">{caption}</figure>'
+def mamut_stage(prefix, code):
+    alt = {
+        'hu':'Együtt a színpadon. A maMUT társulata jelmezben, felemelt kézzel a színpadon.',
+        'de':'Gemeinsam auf der Bühne. Das maMUT-Ensemble in Kostümen, mit erhobenen Händen.',
+        'en':'Together on stage. The maMUT ensemble in costume, with their hands raised.',
+    }[code]
+    return (f'<figure class="project-media project-mamut-stage"><picture>'
+            f'<source media="(max-width: 640px)" srcset="{prefix}assets/projects/mamut-stage-mobile.webp" width="720" height="900">'
+            f'<img src="{prefix}assets/projects/mamut-stage-wide.webp" width="1200" height="675" alt="{E(alt)}" loading="lazy" decoding="async">'
+            '</picture></figure>')
+
+
+def vipach_film(prefix, code):
+    locales = {
+        'hu': ('VIPACH bemutatkozó film', 'A videó betöltése', 'A lejátszó betöltésekor adatok kerülnek a YouTube-hoz (Google).', 'Lejátszó bezárása', 'Megnézem a YouTube-on', 'hu'),
+        'de': ('VIPACH: der Clubfilm', 'Video laden', 'Beim Laden des Players werden Daten an YouTube (Google) übertragen.', 'Player schließen', 'Auf YouTube ansehen', 'de'),
+        'en': ('VIPACH club film', 'Load video', 'Loading the player shares data with YouTube (Google).', 'Close player', 'Watch on YouTube', 'en'),
+    }
+    title,load,notice,close,external,lang=locales[code]
+    embed=f'https://www.youtube-nocookie.com/embed/Yl-cWe3HSBM?playsinline=1&rel=0&hl={lang}'
+    watch='https://www.youtube.com/watch?v=Yl-cWe3HSBM'
+    return f"""<figure class="vipach-project-film" data-vipach-film data-embed="{href(embed)}" aria-label="{E(title)}">
+<div class="vipach-film-frame" data-film-frame>
+<img src="{prefix}assets/projects/vipach-hero.webp" width="960" height="536" alt="" loading="lazy" decoding="async" data-film-poster>
+<button type="button" class="vipach-film-load" aria-describedby="vipach-film-notice" data-film-load hidden>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m7 4 9 6-9 6z" fill="currentColor"/></svg>{E(load)}</button>
+</div>
+<figcaption><p id="vipach-film-notice">{E(notice)}</p><div class="vipach-film-actions">
+<a class="source" href="{href(watch)}" rel="noopener noreferrer">{E(external)}{arrow}</a>
+<button type="button" class="vipach-film-close" data-film-close hidden>{E(close)}</button>
+</div></figcaption>
+<template><iframe title="{E(title)}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></template>
+</figure>"""
+
+
 vipach_note={
  'hu':'2026 óta VIPACH néven működik.', 'de':'Seit 2026 unter dem Namen VIPACH.', 'en':'Known as VIPACH since 2026.',
 }
@@ -550,7 +585,8 @@ def quick_links(code, prefix):
 </div></details>
 <script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
-<script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>"""
+<script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>
+<script defer src="{prefix}assets/project-film.js?v={asset_version('project-film.js')}"></script>"""
 
 def make(code):
     path, locale, langname = langs[code]
@@ -597,8 +633,12 @@ def make(code):
         if i==1:
             link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
         if i==1: note += ' '+vipach_note[code]
-        preview=project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else '')
-        projects.append(f'<details class="project project-fold" id="project-{i+1}"><summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p>{emphasis(note,code)}</p><div class="project-actions">{link}</div></div></details>')
+        preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
+                 project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
+        fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}">{vipach_film(prefix,code)}<details data-project-details>' if i==1
+                     else f'<details class="project project-fold" id="project-{i+1}">')
+        fold_end = '</details></article>' if i==1 else '</details>'
+        projects.append(f'{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p>{emphasis(note,code)}</p><div class="project-actions">{link}</div></div>{fold_end}')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')

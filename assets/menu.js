@@ -8,7 +8,8 @@
     const openProject = hash => {
       if (!/^#project-[1-6]$/.test(hash)) return;
       const target = document.getElementById(hash.slice(1));
-      if (target instanceof HTMLDetailsElement) target.open = true;
+      const details = target?.matches("details") ? target : target?.querySelector("[data-project-details]");
+      if (details instanceof HTMLDetailsElement) details.open = true;
     };
     openProject(location.hash);
     window.addEventListener('hashchange', () => openProject(location.hash));
