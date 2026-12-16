@@ -339,10 +339,10 @@ def founder_bio(code, text):
     return f'<p class="founder-lead">{emphasis(first, code, profile=True)}</p>{reading_fold(labels[code], content)}'
 def expanded_profile(code):
     p = profiles[code]
-    intro, *more = [f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro']]
+    intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
     work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
                    for icon,(title,body) in zip(('stage','compass','people','frame','spark'), p['work'], strict=True))
-    detail = ''.join(more) + f'<div class="profile-work">{work}</div>'
+    detail = f'<div class="profile-work">{work}</div>'
     audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{emphasis(body, code, profile=True)}</dd></div>' for title,body in p['audiences'])
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
 <header class="profile-opening">
