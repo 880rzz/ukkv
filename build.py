@@ -25,8 +25,9 @@ nav_paths = {
  'documentation': '<path d="M8 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4l-2-2H8Z"/><path d="M8 12h8m-8 4h5"/>'
 }
 
-def section_navigation(items):
-    return ''.join(f'<a href="#{key}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
+def section_navigation(items, destinations=None):
+    destinations = destinations or {}
+    return ''.join(f'<a href="{href(destinations.get(key, "#" + key))}"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{nav_paths[key]}</svg><span>{E(label)}</span></a>' for key, label in items)
 
 origin = config.get('base', 'https://ukkv.vipach.at/').rstrip('/')+'/'
 name = 'Ungarischer Kunst und Kultur Verein • Wien'
@@ -392,7 +393,7 @@ def make(code):
     prefix = '../' if path else './'
     canonical = origin+path
     navanchors = ['purpose','projects','people','press']
-    navigation = section_navigation(zip(navanchors,d['nav']+[press_ui[code][0]]))
+    navigation = section_navigation(zip(navanchors,d['nav']+[press_ui[code][0]]), {'press': prefix+archive})
     switch = ''.join(f'<a lang="{other_locale}" hreflang="{other_locale}" href="{prefix}{other_path}"'+(' aria-current="page"' if k==code else '')+f'>{E(other_name)}</a>' for k,(other_path,other_locale,other_name) in langs.items())
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
