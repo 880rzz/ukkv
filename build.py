@@ -182,7 +182,7 @@ countries = {
  'norbi':'Bánhalmi Norbert 1999 óta foglalkozik fotográfiával. Informatikai háttérrel indult, 2006-ban létrehozta a HIPStudiót, később a New York Institute of Photography képzésén tanult. Bécs és Budapest között dolgozik; portréiban és dokumentarista munkáiban az identitás és a közösségi emlékezet foglalkoztatja.',
  'learn':'A projektről', 'elsewhere':'Megnyitás más nyelven', 'hungarian':'Megnyitás magyarul', 'soon':'Önálló oldal később',
  'first':'maMUT · Társulat', 'second':'Bécsi Magyar Iskola · Tanárok',
- 'footer':'UKKV Wien · Magyar művészet, közösségi tanulás és nemzetközi párbeszéd.',
+ 'footer':'Magyar művészet, közösségi tanulás és nemzetközi párbeszéd.',
  'anna_more':'2024-ben létrehozta a maMUT-ot, amelynek művészeti vezetője. A Bécsi Magyar Iskolában musicalfoglalkozást vezet; a Lola álomképei rendezőjeként a gyerekekkel végzett színpadi munka is megismerhető. A Bécsi Egyetemen szerzett közgazdasági végzettsége a szervezési és kommunikációs munkáját is segíti.',
  'norbi_more':'A VIPACH alapítójaként kortárs fotográfiai kiállításoknak teremt teret. A Bécsi Magyar Iskolában gyerekekkel és felnőttekkel dolgozik: azt tanítja, hogyan lesz a technikából saját látásmód és a képből történet. Az UKKV pénztárosi feladatköre a pénzügyi nyilvántartás és a beszámolás.',
  'legal':'Az egyesület nyilvántartásba vételét ez az oldal nem igazolja.',
@@ -214,7 +214,7 @@ countries = {
  'norbi':'Norbert Bánhalmi arbeitet seit 1999 mit Fotografie. Er kommt aus der Informatik, gründete 2006 HIPStúdió und absolvierte später eine Ausbildung am New York Institute of Photography. Er arbeitet zwischen Wien und Budapest und beschäftigt sich in Porträts und dokumentarischen Arbeiten mit Identität und gemeinschaftlicher Erinnerung.',
  'learn':'Zum Projekt', 'elsewhere':'In anderer Sprache öffnen', 'hungarian':'Auf Ungarisch öffnen', 'soon':'Eigene Seite in Planung',
  'first':'maMUT · Ensemble', 'second':'Ungarische Schule in Wien · Lehrkräfte',
- 'footer':'UKKV Wien · Ungarische Kunst, gemeinsames Lernen und internationaler Dialog.',
+ 'footer':'Ungarische Kunst, gemeinsames Lernen und internationaler Dialog.',
  'anna_more':'2024 gründete sie die Musicalgruppe maMUT, die sie künstlerisch leitet. An der Ungarischen Schule in Wien betreut sie eine Musicalgruppe; ihre Arbeit mit Kindern auf der Bühne zeigt sich etwa in der Regie von Lola álomképei. Ihr wirtschaftswissenschaftlicher Abschluss an der Universität Wien ergänzt ihre künstlerische Erfahrung um Organisation und Kommunikation.',
  'norbi_more':'Als Gründer von VIPACH schafft er Raum für zeitgenössische Fotoausstellungen. An der Ungarischen Schule in Wien arbeitet er mit Kindern und Erwachsenen und vermittelt, wie aus Technik ein eigener Blick und aus Bildern Geschichten werden. Zur Aufgabe des Kassiers gehören Finanzaufzeichnungen und Berichterstattung.',
  'legal':'Diese Website ist kein Nachweis der Vereinseintragung.',
@@ -246,7 +246,7 @@ countries = {
  'norbi':'Norbert Bánhalmi has worked in photography since 1999. He began in information technology, founded HIPStúdió in 2006 and later trained at the New York Institute of Photography. He works between Vienna and Budapest. His portrait and documentary work explores identity and collective memory.',
  'learn':'Visit project', 'elsewhere':'Open in another language', 'hungarian':'Open in Hungarian', 'soon':'Dedicated website planned',
  'first':'maMUT · Ensemble', 'second':'Hungarian School in Vienna · Teachers',
- 'footer':'UKKV Wien · Hungarian art, shared learning and international dialogue.',
+ 'footer':'Hungarian art, shared learning and international dialogue.',
  'anna_more':'In 2024 she founded maMUT, where she is artistic director. She leads a musical theatre group at the Hungarian School in Vienna; her direction of Lola álomképei is an example of her work with children on stage. Her economics degree from the University of Vienna complements her artistic experience with skills in organisation and communication.',
  'norbi_more':'As the founder of VIPACH, he creates space for contemporary photography exhibitions. At the Hungarian School in Vienna, he teaches children and adults how to turn technical skills into a point of view and images into stories. The treasurer’s remit covers financial records and reporting.',
  'legal':'This website does not confirm registration of the association.',
@@ -579,6 +579,14 @@ def emphasis(value, code, *, profile=False):
             return safe.replace(escaped,f'<strong>{escaped}</strong>',1)
     return safe
 
+
+def footer_brand(prefix, code):
+    return (f'<div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" '
+            f'width="172" height="105" alt="{E(name)}">'
+            '<p class="footer-brand-name"><strong>UKKV Wien</strong></p>'
+            f'<p class="footer-brand-caption">{E(countries[code]["footer"])}</p></div>')
+
+
 def video_privacy(code):
     label, copy = {
         'hu':('Külső videók','A YouTube-lejátszó csak külön kérésre töltődik be. Ilyenkor a kapcsolat a YouTube (Google) szolgáltatásához jön létre, amelyre a szolgáltató adatkezelési szabályai vonatkoznak.'),
@@ -750,7 +758,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
@@ -821,7 +829,7 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, prefix, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 <script defer src="{prefix}assets/press-previews.js"></script>
 </body></html>'''
@@ -930,7 +938,7 @@ def make_founder(code, key):
 <section class="founder-source-list" id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
 <nav class="founder-related" aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
 </div></div></main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>"""
     target = root / route / 'index.html'
@@ -1043,7 +1051,7 @@ def make_past_events(code):
 <a class="source" href="https://www.magyariskola.at/multbeli-esemenyek">{E({'hu':'Bécsi Magyar Iskola · eseményarchívum','de':'Wiener Ungarische Schule · Veranstaltungsarchiv','en':'Vienna Hungarian School · event archive'}[code])}{arrow}</a>
 <a class="source" href="{href({'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code])}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
 </nav></div></section></main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>'''
     target = root / route / 'index.html'
