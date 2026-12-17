@@ -20,6 +20,14 @@
   #purpose .profile-opening {
     /* Match side padding to the space between the title and the photo. */
     grid-template-areas: "heading" "photo" "copy";
-    gap: var(--space-card);
+    --bridge-inset: clamp(.65rem,2.2vw,1.05rem);
+    padding: var(--bridge-inset);
+    gap: var(--bridge-inset);
+    margin-inline: -.35rem;
+  }
+
+  #purpose .profile-bridge-photo {
+    padding: .125rem;
   }
 }
+

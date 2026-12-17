@@ -368,7 +368,7 @@ def expanded_profile(code, prefix):
 <figure class="profile-bridge-photo">
 <img src="{prefix}assets/kulturalis-hid-kozos-portre-480.webp"
  srcset="{prefix}assets/kulturalis-hid-kozos-portre-480.webp 480w, {prefix}assets/kulturalis-hid-kozos-portre-880.webp 880w"
- sizes="(max-width: 680px) calc(100vw - 4.5rem), (max-width: 1272px) 44vw, 35rem"
+ sizes="(max-width: 640px) calc(100vw - 3.25rem), (max-width: 680px) calc(100vw - 5rem), (max-width: 1272px) 44vw, 35rem"
  width="480" height="360" alt="{E(photo_alt)}" loading="lazy" decoding="async">
 </figure>
 <div class="profile-copy">{intro}
