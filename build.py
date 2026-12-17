@@ -650,7 +650,7 @@ def quick_links(code, prefix, include_form=True):
 <ul>{links}
 <li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer">{map_pin}<span>{E(map_label)}<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span>{arrow}</a></li>
 </ul>
-</div>{contact_form}</div></details>
+</div></div>{contact_form}</details>
 {assets}<script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
 <script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>

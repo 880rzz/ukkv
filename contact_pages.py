@@ -7,9 +7,9 @@ texts = {
  'en': ('en/contact','Contact','Write to us','Choose who you are writing to and which project your message is about. We will email you a confirmation. Please check your spam folder if you do not see it.','Recipient','Project','Reason for contacting us','Name','Email address','Message','Send message','Please select','General office','Anna Hierholcz','Norbert Bánhalmi','Other','General enquiry','Event or participation','Membership or volunteering','Partnership or support','Press','The form is not currently sending messages. You can email us directly at:','UKKV Wien uses your details to respond to your message. Google Apps Script sends the email and Cloudflare Turnstile protects the form from abuse. Please do not include sensitive information.','Home'),
 }
 actions = {
- 'hu': ('Kapcsolatfelvételi űrlap', 'Űrlap megnyitása külön oldalon', 'Ellenőrzés indítása', 'Az ellenőrzés betöltése…', 'Az ellenőrzés sikerült. Elküldheted az üzeneted.', 'Az ellenőrzés megszakadt. Próbáld újra, vagy írj közvetlenül az irodának.', 'Közvetlen e-mail:'),
- 'de': ('Kontaktformular', 'Formular auf eigener Seite öffnen', 'Überprüfung starten', 'Die Überprüfung wird geladen…', 'Überprüfung abgeschlossen. Sie können Ihre Nachricht senden.', 'Die Überprüfung ist fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie direkt an die Geschäftsstelle.', 'Direkte E-Mail:'),
- 'en': ('Contact form', 'Open the form as a full page', 'Start verification', 'Loading verification…', 'Verification complete. You can now send your message.', 'Verification failed. Try again or email the office directly.', 'Email us directly:'),
+ 'hu': ('Kapcsolatfelvételi űrlap', 'Ellenőrzés indítása', 'Az ellenőrzés betöltése…', 'Az ellenőrzés sikerült. Elküldheted az üzeneted.', 'Az ellenőrzés megszakadt. Próbáld újra, vagy írj közvetlenül az irodának.', 'Közvetlen e-mail:'),
+ 'de': ('Kontaktformular', 'Überprüfung starten', 'Die Überprüfung wird geladen…', 'Überprüfung abgeschlossen. Sie können Ihre Nachricht senden.', 'Die Überprüfung ist fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie direkt an die Geschäftsstelle.', 'Direkte E-Mail:'),
+ 'en': ('Contact form', 'Start verification', 'Loading verification…', 'Verification complete. You can now send your message.', 'Verification failed. Try again or email the office directly.', 'Email us directly:'),
 }
 routes={k:'/'+v[0]+'/' for k,v in texts.items()}
 langs={'hu':'hu','de':'de-AT','en':'en'}
@@ -20,7 +20,7 @@ def opts(placeholder, items):
 
 def render_form(lang, compact=False):
     _,_,heading,intro,recipient,project,purpose,name,email,message,send,choose,office,anna,norbert,other,q,event,member,partner,press,disabled,privacy,_=texts[lang]
-    _,_,verify,loading,ready,error,direct=actions[lang]
+    _,verify,loading,ready,error,direct=actions[lang]
     if compact:
         choose={'hu':'Válassz…','de':'Auswählen…','en':'Select…'}[lang]
     keys=opts(choose,[('office',office),('anna',anna),('norbert',norbert)])
@@ -34,6 +34,9 @@ def render_form(lang, compact=False):
     if compact:
         privacy_label={'hu':'Adatkezelés','de':'Datenschutz','en':'Privacy'}[lang]
         privacy_note=f'<details class="contact-privacy"><summary>{E(privacy_label)}</summary>{privacy_note}</details>'
+    footnote=f'<p class="contact-direct">{E(direct)} <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>{privacy_note}'
+    if compact:
+        footnote=f'<div class="contact-footnote">{footnote}</div>'
     return f"""<div class="contact-card">
 {direction}<p class="contact-notice" id="contact-unavailable">{E(disabled)}</p>
 <form method="post" class="ukkv-contact-form" aria-label="{E(heading)}" aria-describedby="contact-privacy"
@@ -54,22 +57,22 @@ def render_form(lang, compact=False):
   <button type="submit" class="contact-submit" disabled>{E(send)}</button>
 </div>
 </fieldset></form>
-<p class="contact-direct">{E(direct)} <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>
-{privacy_note}</div>"""
+{footnote}</div>"""
 
 def render_popup(lang, icon):
-    form_label,full_page,*_=actions[lang]
+    form_label,*_=actions[lang]
     close={'hu':'Vissza az elérhetőségekhez','de':'Zurück zu den Kontaktdaten','en':'Back to contact options'}[lang]
     cross='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
     return (
         f'<a class="contact-launch" href="{E(routes[lang])}">{icon}<span>{E(form_label)}</span>'
         '<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg></a>',
-        f"""<section class="quick-contact" id="quick-contact-form" aria-labelledby="quick-contact-title" hidden>
-<div class="quick-contact-head"><h2 id="quick-contact-title" tabindex="-1">{E(form_label)}</h2>
-<button class="quick-contact-close" type="button" aria-label="{E(close)}">{cross}</button></div>
-{render_form(lang,compact=True)}
-<a class="contact-page-link" href="{E(routes[lang])}">{E(full_page)}</a>
-</section>"""
+        f"""<dialog class="quick-contact" id="quick-contact-form" aria-labelledby="quick-contact-title">
+<header class="quick-contact-head">
+<div class="quick-contact-title"><span class="quick-contact-symbol">{icon}</span>
+<div><p class="quick-contact-kicker">UKKV Wien</p><h2 id="quick-contact-title" tabindex="-1">{E(form_label)}</h2></div></div>
+<button class="quick-contact-close" type="button" aria-label="{E(close)}">{cross}</button></header>
+<div class="quick-contact-body">{render_form(lang,compact=True)}</div>
+</dialog>"""
     )
 
 def render_contact(lang,shared_header,shared_footer,style_version,origin,assets):
