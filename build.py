@@ -5,6 +5,7 @@ import re
 from hashlib import sha256
 from urllib.parse import urlsplit
 from past_events import EVENTS
+from contact_pages import generated_marker, render_contact, render_popup, routes as contact_routes, texts as contact_texts
 
 root = Path(__file__).parent
 def asset_version(name):
@@ -16,6 +17,16 @@ logo_version = asset_version("ukkv-logo.svg")
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
 langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('en/','en','English')}
+# The release switch stays absent by default. See README before enabling.
+contact_active = config.get('contact_enabled') is True
+
+
+def contact_assets(prefix):
+    return (
+        f'<link rel="stylesheet" href="{prefix}assets/ukkv-contact.css?v={asset_version("ukkv-contact.css")}">'
+        f'<script defer src="{prefix}assets/ukkv-contact-config.js?v={asset_version("ukkv-contact-config.js")}"></script>'
+        f'<script defer src="{prefix}assets/ukkv-contact.js?v={asset_version("ukkv-contact.js")}"></script>'
+    )
 
 # Meaningful labels are always visible; line icons are decorative.
 nav_paths = {
@@ -615,7 +626,7 @@ quick_links_ui = {
     'en': ('News / Contact', 'What we’ve been up to', 'Latest news on LinkedIn', 'Message us on WhatsApp'),
 }
 
-def quick_links(code, prefix):
+def quick_links(code, prefix, include_form=True):
     label, news, news_note, contact = quick_links_ui[code]
     map_label = {'hu': 'Cím és térkép', 'de': 'Adresse und Karte', 'en': 'Address and map'}[code]
     map_pin = '<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>'
@@ -626,16 +637,20 @@ def quick_links(code, prefix):
         f'<li><a href="https://wa.me/{phone}" target="_blank" rel="noopener noreferrer">{bubble}<span>{E(person)}<small>WhatsApp</small></span>{arrow}</a></li>'
         for person, phone in people
     )
+    with_form = contact_active and include_form
+    panel_classes = 'quick-panel quick-panel--contact' if with_form else 'quick-panel'
+    contact_form = render_popup(code, bubble) + '\n' if with_form else ''
+    assets = contact_assets(prefix) + '\n' if with_form else ''
     return f"""<details class="quick-links">
 <summary>{bubble}<span>{E(label)}</span>{chevron}</summary>
-<div class="quick-panel">
+<div class="{panel_classes}">
 <a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
-<p>{E(contact)}</p>
+{contact_form}<p>{E(contact)}</p>
 <ul>{links}
 <li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer">{map_pin}<span>{E(map_label)}<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span>{arrow}</a></li>
 </ul>
 </div></details>
-<script defer src="{prefix}assets/quick-links.js"></script>
+{assets}<script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
 <script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>
 <script defer src="{prefix}assets/project-film.js?v={asset_version('project-film.js')}"></script>"""
@@ -1070,8 +1085,37 @@ def make_past_events(code):
     target.write_text(html+'\n',encoding='utf-8')
 
 
+def make_contact(code):
+    d=countries[code]
+    path,_,_=langs[code]
+    localized_paths={k:v.lstrip('/') for k,v in contact_routes.items()}
+    switch=language_switch(code,localized_paths,'/')
+    home=contact_texts[code][-1]
+    nav=section_navigation(code,[('home',home),('events',upcoming_titles[code]),('people',founder_titles[code])],
+          {'home':'/'+path,'events':'/'+path+'#events','people':'/'+path+'#people'})
+    head=f'''<a class="skip" href="#content">{E(d["skip"])}</a>
+<header class="site-header"><div class="shell head">
+<a class="brand" href="/{path}"><img src="/assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="languages" aria-label="HU / DE / EN">{switch}</nav>{site_navigation(code,nav)}</div></header>'''
+    foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+{quick_links(code,'/',include_form=False)}'''
+    target=root/localized_paths[code]/'index.html'
+    if target.exists() and generated_marker not in target.read_text(encoding="utf-8")[:160]:
+        raise ValueError(f"Refusing to overwrite an existing contact page: {target}")
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(render_contact(code,head,foot,style_version,origin,contact_assets('/'))+'\n',encoding='utf-8')
+
+
 for code in langs:
     make(code)
+    if contact_active:
+        make_contact(code)
+    else:
+        stale_contact=root/contact_routes[code].lstrip("/")/"index.html"
+        if stale_contact.exists() and generated_marker in stale_contact.read_text(encoding="utf-8")[:160]:
+            stale_contact.unlink()
+            if not any(stale_contact.parent.iterdir()):
+                stale_contact.parent.rmdir()
     make_past_events(code)
     make_archive(code)
     for key in founder_routes:
@@ -1082,6 +1126,7 @@ site_paths = (
     archive_paths,
     past_paths,
     *founder_routes.values(),
+    *([{k:v.lstrip('/') for k,v in contact_routes.items()}] if contact_active else []),
 )
 sitemap_rows = []
 for group in site_paths:

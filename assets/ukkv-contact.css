@@ -1,0 +1,56 @@
+.contact-section { padding-block-start:clamp(2rem,7vw,5rem); }
+.contact-heading { max-width:68ch; }
+.contact-heading h1 { margin:.25rem 0 .65rem;font-size:clamp(1.7rem,1.35rem + 1.65vw,2.9rem); }
+.contact-card { color:#291d30;background:linear-gradient(145deg,#fff,#edf8f7);border:1px solid #d5e5e3;border-top:4px solid #168375;border-radius:10px;padding:clamp(1rem,3vw,2.3rem);margin-block:1.35rem; }
+.contact-card .contact-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+.contact-card fieldset { padding:0;margin:0;border:0;min-inline-size:0; }
+.contact-card label { display:grid;gap:.44rem;min-inline-size:0;font-size:.95rem;font-weight:650; }
+.contact-card .contact-wide { grid-column:1/-1; }
+.contact-card :is(input,textarea,select) { min-inline-size:0;inline-size:100%;border:1px solid #8eaca9;border-radius:10px;padding:.65rem .75rem;font:inherit;color:#291d30;background:#fbfefd; }
+.contact-card textarea { resize:vertical; }
+.contact-card :is(button,input,textarea,select):focus-visible { outline:2px solid #166b60;outline-offset:3px; }
+.contact-card button[type=submit] { margin-top:1rem;padding:.76rem 1.2rem;border:1px solid #5c315e;border-radius:10px;background:linear-gradient(120deg,#392144,#5c315e);color:#f7f6f7;font:inherit;font-weight:650; }
+.contact-card :is(button:disabled,button[aria-disabled=true]) { opacity:.52; }
+.contact-card [hidden] { display:none!important; }
+.contact-card .contact-notice { margin-block:0 .9rem;border-inline-start:3px solid #168375;padding-inline-start:.85rem; }
+.contact-card .contact-note { margin-block:1rem 0;font-size:.85rem;color:#484052; }
+.contact-card a { color:#145f55;text-underline-offset:.2em; }
+@media(max-width:680px) { .contact-card .contact-fields { grid-template-columns:minmax(0,1fr); } }
+
+/* The existing news, location and WhatsApp items still use the standard panel. */
+.quick-panel--contact {
+  width:min(24rem,calc(100vw - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-block-size:calc(100vh - 5.75rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-block-size:calc(100dvh - 5.75rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overscroll-behavior:contain;
+}
+.quick-links .quick-contact { margin:.48rem 0 .58rem; }
+.quick-links .quick-contact > summary {
+  display:grid;grid-template-columns:1.35rem minmax(0,1fr) .95rem;text-align:start;gap:.55rem;
+  padding:.45rem .55rem;min-height:44px;background:var(--wash,#edf8f7);
+  color:var(--ink,#291d30);border:1px solid var(--line,#d5e5e3);box-shadow:none;
+  font-size:.9rem;font-weight:650;
+}
+.quick-links .quick-contact > summary:hover { background:#e2f2ef;color:#291d30; }
+.quick-links .quick-contact > summary:focus-visible { outline:2px solid #166b60;outline-offset:-3px; }
+.quick-links .quick-contact > summary > svg { color:#145f55; }
+.quick-contact[open] .contact-chevron { transform:rotate(180deg); }
+.quick-contact .contact-card { margin:.47rem 0;padding:.65rem; }
+.quick-contact .contact-fields { grid-template-columns:minmax(0,1fr);gap:.65rem; }
+.quick-contact .contact-card label { font-size:.88rem; }
+.quick-contact .contact-card :is(input,textarea,select) { font-size:1rem; }
+.quick-contact .contact-card p,.contact-card .contact-direct { margin:.65rem 0 0; }
+.quick-contact .contact-card :is(.contact-intro,.contact-notice) { margin:0 0 .7rem; }
+.quick-contact .contact-card a,.quick-contact > .contact-page-link {
+  display:inline;min-height:0;padding:0;line-height:1.4;border-radius:0;text-decoration:underline;
+}
+.quick-contact > .contact-page-link { display:block;padding:.45rem .6rem; }
+.contact-card .contact-direct { font-size:.87rem;overflow-wrap:anywhere; }
+.contact-card .contact-status { margin:.42rem 0 0;min-block-size:1em;font-size:.81rem; }
+.contact-card .contact-status:empty { display:none; }
+.contact-verification { margin-block-start:.7rem;max-inline-size:100%; }
+.contact-card :is(.contact-verify,.contact-submit) {
+  min-height:44px;padding:.56rem .74rem;border:1px solid #5c315e;border-radius:10px;font:inherit;font-weight:650;
+}
+.contact-card .contact-verify { margin-top:.65rem;color:#145f55;background:#fbfefd;border-color:#168375; }
+.contact-card .contact-submit { margin-top:.65rem;padding:.56rem .74rem; }

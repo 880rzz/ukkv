@@ -9,7 +9,7 @@ python3 build.py
 python3 -m http.server 8113
 ```
 
-The generated HTML is committed for static hosting. The intended canonical origin is `https://www.ukkv.at/`. The one-line `CNAME` records the intended GitHub Pages custom domain; the repository file alone does not establish DNS ownership, HTTPS availability or a live deployment. If the canonical domain changes, update `base` in `links.json` and the fallback in `build.py`, then regenerate the canonical, Open Graph and hreflang metadata. No runtime scripts, tracking, cookies, external fonts, form submissions, addresses or private dossier records. The decorative vector artwork is local. No deployment workflow or DNS credentials are included.
+The generated HTML is committed for static hosting. The intended canonical origin is `https://www.ukkv.at/`. The one-line `CNAME` records the intended GitHub Pages custom domain; the repository file alone does not establish DNS ownership, HTTPS availability or a live deployment. If the canonical domain changes, update `base` in `links.json` and the fallback in `build.py`, then regenerate the canonical, Open Graph and hreflang metadata. No analytics scripts, external fonts or private dossier records. See below for the separately gated contact form. The decorative vector artwork is local. No deployment workflow or DNS credentials are included.
 
 ## Project chronology and press archive
 
@@ -22,3 +22,9 @@ Press cards distinguish editorial stories about the founders or their initiative
 The full press archive is served at `/sajto/`, `/de-at/presse/` and `/en/press/`; the shortest route to the visual credits is each edition's `#documentation` anchor. Legacy home anchors now point to the respective archive entry cards. H1/H2 sizing follows the VIPACH editorial scale while retaining the UKKV system-font stack.
 
 Project card previews are optimized local copies of the respective sites' advertised Open Graph artwork: maMUT, Bécsi Szelet (HU and DE), DÖR, Be Smart Kids Club (the school programme page) and VIPACH for Business. The VIPACH project uses the supplied VIPACH Community hero across all three editions. Art Without Borders Vienna uses newly typeset 1200 × 630 previews in HU, DE-AT and EN, based only on the concept-illustration asset, without private proposal copy or partner marks.
+
+## Contact form release gate
+
+The floating **News / Contact** panel is generated centrally. Its localized contact form and standalone routes (`/kapcsolat/`, `/de-at/kontakt/`, `/en/contact/`) are disabled unless `links.json` sets `"contact_enabled": true`. The current default keeps all three routes out of the generated site and adds no contact launcher or third-party verification requests. The existing LinkedIn, WhatsApp and map items are unaffected.
+
+Only flip the switch **after** a successful closed pilot has independently verified delivery of the message and automatic confirmation, and the correct Apps Script deployment is ready for public requests. With the switch enabled, set `endpoint` to that public Workspace deployment and `sitekey` to the corresponding public Turnstile key in `assets/ukkv-contact-config.js`, run `python3 build.py`, and verify the actual guest form before release. Never add private tokens, logs, personal data or the Turnstile secret to this repository. The form only requests third-party verification after the visitor starts it, and uses the existing Apps Script form POST contract. To roll back, remove or disable the switch and rebuild. The generator removes its own standalone contact files and leaves unrelated pages untouched.
