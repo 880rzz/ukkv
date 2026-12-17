@@ -95,6 +95,10 @@ lola = {
 event_archive = json.loads((root / 'past-event-media.json').read_text(encoding='utf-8'))
 
 
+def vipach_exhibitions_url(code):
+    return event_archive['sources']['spontan'][code] + '#exhibitions'
+
+
 def upcoming_event(code, prefix):
     category, title, lead, day, more, details, _ = lola[code]
     follow_up = event_archive['lola'][{'hu': 0, 'de': 1, 'en': 2}[code]]
@@ -653,8 +657,8 @@ def make(code):
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
-    spont={'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code]
-    spont_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
+    exhibitions_url = vipach_exhibitions_url(code)
+    exhibitions_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
     business_href={'hu':'https://business.vipach.at/','de':'https://business.vipach.at/de-at/','en':'https://business.vipach.at/en/'}[code]
     business_note={
       'hu':'Önálló, üzleti tevékenységként működik, nem az UKKV programja.',
@@ -673,7 +677,7 @@ def make(code):
         }[code][i] if url else '')
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
         if i==1:
-            link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
+            link += f'<a class="source" href="{href(exhibitions_url)}" hreflang="{locale}">{E(exhibitions_label)}{arrow}</a>'
         paragraphs = ''.join(f'<p>{emphasis(text,code,profile=True)}</p>' for text in project_details[code][i])
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
@@ -978,10 +982,17 @@ def make_past_events(code):
     years = {}
     cover_labels = {'hu': 'Eredeti borító', 'de': 'Originales Titelbild', 'en': 'Original cover'}
     illustration_labels = {'hu': 'UKKV-illusztráció · nem korabeli borító', 'de': 'UKKV-Illustration · kein historisches Titelbild', 'en': 'UKKV illustration · not the original cover'}
-    report_labels = {'hu': 'Eredeti beszámoló', 'de': 'Originalbericht', 'en': 'Original report'}
+    report_labels = {'hu': 'Beszámoló', 'de': 'Zum Bericht', 'en': 'Read the report'}
     rows = [*EVENTS, *event_archive['extra']]
     for slug,start,end,person,icon,programme,venue,url,*local in sorted(rows,key=lambda row: row[1],reverse=True):
         event,role,summary = local[lang_index]
+        localized = event_archive['sources'].get(slug, {})
+        source_url = localized.get(code, localized.get('hu', url))
+        source_language = code if code in localized else 'hu'
+        if source_language == 'de' and source_url.startswith('https://exhibition.vipach.at/'):
+            source_language = 'de-AT'
+        language_hint = (' ' + {'de': '(auf Ungarisch)', 'en': '(in Hungarian)'}[code]
+                         if source_language == 'hu' and code != 'hu' else '')
         date = f'<time datetime="{start}">{E(past_date(code,start))}</time>'
         if end:
             date += f' <span aria-hidden="true">–</span> <time datetime="{end}">{E(past_date(code,end))}</time>'
@@ -999,10 +1010,10 @@ def make_past_events(code):
             image_label = report_labels[code] if illustrated else cover_labels[code]
             alt = '' if illustrated else f'{cover_labels[code]}: {event}'
             dimensions = ' width="960" height="600"' if illustrated else ''
-            cover = (f'<figure class="past-cover"><a href="{href(url)}" aria-label="{href(image_label + ": " + event)}">'
+            cover = (f'<figure class="past-cover"><a href="{href(source_url)}" hreflang="{source_language}" aria-label="{href(image_label + ": " + event + language_hint)}">'
                      f'<img src="{href(shown)}" alt="{href(alt)}"{dimensions} loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
                      f'<figcaption>{E(caption)}</figcaption></figure>')
-        source_cta = report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta
+        source_cta = (report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta) + language_hint
         founder = founder_name(code,person)
         credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'
         years.setdefault(start[:4],[]).append(f'''
@@ -1011,7 +1022,7 @@ def make_past_events(code):
 <p class="past-date">{date} · {E(place)}</p>
 <h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p><p>{E(details)}</p>
 <p class="past-credit">{credit}</p>
-<a class="source" href="{href(url)}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
+<a class="source" href="{href(source_url)}" hreflang="{source_language}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
 </article></li>''')
     jumps = ''.join(f'<a href="#year-{year}">{year}</a>' for year in years)
     sections = ''.join(f'<section class="past-year" id="year-{year}" aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
@@ -1041,7 +1052,7 @@ def make_past_events(code):
 {sections}
 <nav class="past-archive-sources" aria-label="{href(sources_label)}">
 <a class="source" href="https://www.magyariskola.at/multbeli-esemenyek">{E({'hu':'Bécsi Magyar Iskola · eseményarchívum','de':'Wiener Ungarische Schule · Veranstaltungsarchiv','en':'Vienna Hungarian School · event archive'}[code])}{arrow}</a>
-<a class="source" href="{href({'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code])}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
+<a class="source" href="{href(vipach_exhibitions_url(code))}" hreflang="{locale}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
 </nav></div></section></main>
 <footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code,prefix)}

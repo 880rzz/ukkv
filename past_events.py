@@ -1,7 +1,7 @@
 """Source-backed editorial timeline; dates are public programme dates, not publication dates."""
 EVENTS = (
     ('spontan', '2026-11-15', '2026-11-21', 'norbert', 'camera', 'VIPACH', 'CITYgalleryVIENNA',
-     'https://exhibition.vipach.at/',
+     'https://exhibition.vipach.at/hu/spontan-2026/',
      ('SPONTÁN – a VIPACH harmadik közösségi fotókiállítása', 'Fővédnök', 'Húsz kép mutatta meg, milyen különböző pillanatokat vesznek észre egyazon fotós közösség alkotói. A bécsi kiállítást Balogh Dávid kurálta.'),
      ('SPONTÁN – die dritte Gemeinschaftsausstellung von VIPACH', 'Schirmherr', 'Zwanzig Fotografien zeigten, wie unterschiedlich die Mitglieder einer Fotogemeinschaft spontane Momente wahrnehmen. Die Wiener Ausstellung kuratierte Dávid Balogh.'),
      ('SPONTÁN – VIPACH’s third group photography exhibition', 'Patron', 'Twenty photographs showed how differently members of one photography community notice spontaneous moments. Dávid Balogh curated the Vienna exhibition.')),
