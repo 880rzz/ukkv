@@ -21,10 +21,19 @@ def opts(placeholder, items):
 def render_form(lang, compact=False):
     _,_,heading,intro,recipient,project,purpose,name,email,message,send,choose,office,anna,norbert,other,q,event,member,partner,press,disabled,privacy,_=texts[lang]
     _,_,verify,loading,ready,error,direct=actions[lang]
+    if compact:
+        choose={'hu':'Válassz…','de':'Auswählen…','en':'Select…'}[lang]
     keys=opts(choose,[('office',office),('anna',anna),('norbert',norbert)])
     projects=opts(choose,[('ukkv','UKKV'),('mamut','maMUT'),('vipach','VIPACH'),('szelet','Bécsi Szelet'),('dor','DÖR'),('bsk','Be Smart Kids Club'),('awb','Art Without Borders'),('other',other)])
     purposes=opts(choose,[('question',q),('event',event),('membership',member),('partnership',partner),('press',press),('other',other)])
-    direction=f'<p class="contact-intro">{E(intro)}</p>' if compact else ''
+    compact_intro={'hu':'E-mailben visszaigazoljuk az üzeneted. Nézd meg a levélszemét mappát is.',
+                   'de':'Wir bestätigen Ihre Nachricht per E-Mail. Prüfen Sie auch den Spam-Ordner.',
+                   'en':'We’ll confirm by email. Please check your spam folder too.'}[lang]
+    direction=f'<p class="contact-intro">{E(compact_intro)}</p>' if compact else ''
+    privacy_note = f'<p class="contact-note" id="contact-privacy">{E(privacy)}</p>'
+    if compact:
+        privacy_label={'hu':'Adatkezelés','de':'Datenschutz','en':'Privacy'}[lang]
+        privacy_note=f'<details class="contact-privacy"><summary>{E(privacy_label)}</summary>{privacy_note}</details>'
     return f"""<div class="contact-card">
 {direction}<p class="contact-notice" id="contact-unavailable">{E(disabled)}</p>
 <form method="post" class="ukkv-contact-form" aria-label="{E(heading)}" aria-describedby="contact-privacy"
@@ -46,15 +55,22 @@ def render_form(lang, compact=False):
 </div>
 </fieldset></form>
 <p class="contact-direct">{E(direct)} <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>
-<p class="contact-note" id="contact-privacy">{E(privacy)}</p></div>"""
+{privacy_note}</div>"""
 
 def render_popup(lang, icon):
     form_label,full_page,*_=actions[lang]
-    return f"""<details class="quick-contact">
-<summary>{icon}<span>{E(form_label)}</span><svg class="contact-chevron" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+    close={'hu':'Vissza az elérhetőségekhez','de':'Zurück zu den Kontaktdaten','en':'Back to contact options'}[lang]
+    cross='<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>'
+    return (
+        f'<a class="contact-launch" href="{E(routes[lang])}">{icon}<span>{E(form_label)}</span>'
+        '<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg></a>',
+        f"""<section class="quick-contact" id="quick-contact-form" aria-labelledby="quick-contact-title" hidden>
+<div class="quick-contact-head"><h2 id="quick-contact-title" tabindex="-1">{E(form_label)}</h2>
+<button class="quick-contact-close" type="button" aria-label="{E(close)}">{cross}</button></div>
 {render_form(lang,compact=True)}
 <a class="contact-page-link" href="{E(routes[lang])}">{E(full_page)}</a>
-</details>"""
+</section>"""
+    )
 
 def render_contact(lang,shared_header,shared_footer,style_version,origin,assets):
     _,title,heading,intro,*_=texts[lang]

@@ -639,17 +639,18 @@ def quick_links(code, prefix, include_form=True):
     )
     with_form = contact_active and include_form
     panel_classes = 'quick-panel quick-panel--contact' if with_form else 'quick-panel'
-    contact_form = render_popup(code, bubble) + '\n' if with_form else ''
+    launch, contact_form = render_popup(code, bubble) if with_form else ('', '')
     assets = contact_assets(prefix) + '\n' if with_form else ''
     return f"""<details class="quick-links">
 <summary>{bubble}<span>{E(label)}</span>{chevron}</summary>
 <div class="{panel_classes}">
+<div class="quick-panel-options">
 <a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
-{contact_form}<p>{E(contact)}</p>
+{launch}<p>{E(contact)}</p>
 <ul>{links}
 <li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer">{map_pin}<span>{E(map_label)}<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span>{arrow}</a></li>
 </ul>
-</div></details>
+</div>{contact_form}</div></details>
 {assets}<script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
 <script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>
