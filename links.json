@@ -1,5 +1,5 @@
 {
-  "base": "https://ukkv.vipach.at/",
+  "base": "https://www.ukkv.at/",
   "projects": {
     "0":{"hu":["https://www.musicaltarsulat.at/",false],"de":["https://www.musicaltarsulat.at/de",false],"en":["https://www.musicaltarsulat.at/",true]},
     "1":{"hu":["https://vipach.at/hu/",false],"de":["https://vipach.at/de/",false],"en":["https://vipach.at/",false]},

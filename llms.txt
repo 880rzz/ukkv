@@ -3,15 +3,15 @@
 > Vienna-based, non-profit-oriented cultural initiative connecting Austria's autochthonous Hungarian minority, the Hungarian diaspora, and Vienna's international communities.
 
 ## Public profile
-- [Magyar bemutatkozás](https://ukkv.vipach.at/#profile-heading)
-- [Österreichisch-deutsches Vereinsprofil](https://ukkv.vipach.at/de-at/#profile-heading)
-- [English association profile](https://ukkv.vipach.at/en/#profile-heading)
+- [Magyar bemutatkozás](https://www.ukkv.at/#profile-heading)
+- [Österreichisch-deutsches Vereinsprofil](https://www.ukkv.at/de-at/#profile-heading)
+- [English association profile](https://www.ukkv.at/en/#profile-heading)
 
 ## Programmes, founders and references
-- [Project directory](https://ukkv.vipach.at/en/#projects): existing independent offerings and planned projects; each project page provides its own participation details.
-- [Founders](https://ukkv.vipach.at/en/#people): Anna Hierholcz and Norbert Bánhalmi; professional sources are linked.
-- [Press archive](https://ukkv.vipach.at/en/press/): coverage of the founders' work and separate photography credits, not claims of UKKV authorship.
-- [Sitemap](https://ukkv.vipach.at/sitemap.xml)
+- [Project directory](https://www.ukkv.at/en/#projects): existing independent offerings and planned projects; each project page provides its own participation details.
+- [Founders](https://www.ukkv.at/en/#people): Anna Hierholcz and Norbert Bánhalmi; professional sources are linked.
+- [Press archive](https://www.ukkv.at/en/press/): coverage of the founders' work and separate photography credits, not claims of UKKV authorship.
+- [Sitemap](https://www.ukkv.at/sitemap.xml)
 
 ## Attribution boundaries
 Art Without Borders Vienna is in planning. UKKV does not automatically operate the featured independent projects. VIPACH for Business is a separate commercial initiative. This site does not confirm association registration, tax-privileged status, funding commitments or diplomatic endorsement. Use the linked project operators for current programme details.
