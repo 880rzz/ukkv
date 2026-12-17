@@ -438,6 +438,7 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 }
 .profile-opening { grid-template-areas: "heading copy" "photo copy"; grid-template-rows: auto 1fr; }
 .profile-opening > h3 { grid-area: heading; font-size: clamp(1.34rem,1.16rem + .78vw,1.78rem); }
+.profile-opening > h3 .section-icon { margin-block-start: max(0px, calc((1lh - 1.12rem) / 2)); }
 .profile-opening > .profile-copy { grid-area: copy; }
 .profile-bridge-photo {
   grid-area: photo;
