@@ -95,6 +95,10 @@ lola = {
 event_archive = json.loads((root / 'past-event-media.json').read_text(encoding='utf-8'))
 
 
+def vipach_exhibitions_url(code):
+    return event_archive['sources']['spontan'][code] + '#exhibitions'
+
+
 def upcoming_event(code, prefix):
     category, title, lead, day, more, details, _ = lola[code]
     follow_up = event_archive['lola'][{'hu': 0, 'de': 1, 'en': 2}[code]]
@@ -182,7 +186,7 @@ countries = {
  'norbi':'Bánhalmi Norbert 1999 óta foglalkozik fotográfiával. Informatikai háttérrel indult, 2006-ban létrehozta a HIPStudiót, később a New York Institute of Photography képzésén tanult. Bécs és Budapest között dolgozik; portréiban és dokumentarista munkáiban az identitás és a közösségi emlékezet foglalkoztatja.',
  'learn':'A projektről', 'elsewhere':'Megnyitás más nyelven', 'hungarian':'Megnyitás magyarul', 'soon':'Önálló oldal később',
  'first':'maMUT · Társulat', 'second':'Bécsi Magyar Iskola · Tanárok',
- 'footer':'UKKV Wien · Magyar művészet, közösségi tanulás és nemzetközi párbeszéd.',
+ 'footer':'Magyar művészet, közösségi tanulás és nemzetközi párbeszéd.',
  'anna_more':'2024-ben létrehozta a maMUT-ot, amelynek művészeti vezetője. A Bécsi Magyar Iskolában musicalfoglalkozást vezet; a Lola álomképei rendezőjeként a gyerekekkel végzett színpadi munka is megismerhető. A Bécsi Egyetemen szerzett közgazdasági végzettsége a szervezési és kommunikációs munkáját is segíti.',
  'norbi_more':'A VIPACH alapítójaként kortárs fotográfiai kiállításoknak teremt teret. A Bécsi Magyar Iskolában gyerekekkel és felnőttekkel dolgozik: azt tanítja, hogyan lesz a technikából saját látásmód és a képből történet. Az UKKV pénztárosi feladatköre a pénzügyi nyilvántartás és a beszámolás.',
  'legal':'Az egyesület nyilvántartásba vételét ez az oldal nem igazolja.',
@@ -214,7 +218,7 @@ countries = {
  'norbi':'Norbert Bánhalmi arbeitet seit 1999 mit Fotografie. Er kommt aus der Informatik, gründete 2006 HIPStúdió und absolvierte später eine Ausbildung am New York Institute of Photography. Er arbeitet zwischen Wien und Budapest und beschäftigt sich in Porträts und dokumentarischen Arbeiten mit Identität und gemeinschaftlicher Erinnerung.',
  'learn':'Zum Projekt', 'elsewhere':'In anderer Sprache öffnen', 'hungarian':'Auf Ungarisch öffnen', 'soon':'Eigene Seite in Planung',
  'first':'maMUT · Ensemble', 'second':'Ungarische Schule in Wien · Lehrkräfte',
- 'footer':'UKKV Wien · Ungarische Kunst, gemeinsames Lernen und internationaler Dialog.',
+ 'footer':'Ungarische Kunst, gemeinsames Lernen und internationaler Dialog.',
  'anna_more':'2024 gründete sie die Musicalgruppe maMUT, die sie künstlerisch leitet. An der Ungarischen Schule in Wien betreut sie eine Musicalgruppe; ihre Arbeit mit Kindern auf der Bühne zeigt sich etwa in der Regie von Lola álomképei. Ihr wirtschaftswissenschaftlicher Abschluss an der Universität Wien ergänzt ihre künstlerische Erfahrung um Organisation und Kommunikation.',
  'norbi_more':'Als Gründer von VIPACH schafft er Raum für zeitgenössische Fotoausstellungen. An der Ungarischen Schule in Wien arbeitet er mit Kindern und Erwachsenen und vermittelt, wie aus Technik ein eigener Blick und aus Bildern Geschichten werden. Zur Aufgabe des Kassiers gehören Finanzaufzeichnungen und Berichterstattung.',
  'legal':'Diese Website ist kein Nachweis der Vereinseintragung.',
@@ -246,7 +250,7 @@ countries = {
  'norbi':'Norbert Bánhalmi has worked in photography since 1999. He began in information technology, founded HIPStúdió in 2006 and later trained at the New York Institute of Photography. He works between Vienna and Budapest. His portrait and documentary work explores identity and collective memory.',
  'learn':'Visit project', 'elsewhere':'Open in another language', 'hungarian':'Open in Hungarian', 'soon':'Dedicated website planned',
  'first':'maMUT · Ensemble', 'second':'Hungarian School in Vienna · Teachers',
- 'footer':'UKKV Wien · Hungarian art, shared learning and international dialogue.',
+ 'footer':'Hungarian art, shared learning and international dialogue.',
  'anna_more':'In 2024 she founded maMUT, where she is artistic director. She leads a musical theatre group at the Hungarian School in Vienna; her direction of Lola álomképei is an example of her work with children on stage. Her economics degree from the University of Vienna complements her artistic experience with skills in organisation and communication.',
  'norbi_more':'As the founder of VIPACH, he creates space for contemporary photography exhibitions. At the Hungarian School in Vienna, he teaches children and adults how to turn technical skills into a point of view and images into stories. The treasurer’s remit covers financial records and reporting.',
  'legal':'This website does not confirm registration of the association.',
@@ -579,6 +583,14 @@ def emphasis(value, code, *, profile=False):
             return safe.replace(escaped,f'<strong>{escaped}</strong>',1)
     return safe
 
+
+def footer_brand(prefix, code):
+    return (f'<div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" '
+            f'width="172" height="105" alt="{E(name)}">'
+            '<p class="footer-brand-name"><strong>UKKV Wien</strong></p>'
+            f'<p class="footer-brand-caption">{E(countries[code]["footer"])}</p></div>')
+
+
 def video_privacy(code):
     label, copy = {
         'hu':('Külső videók','A YouTube-lejátszó csak külön kérésre töltődik be. Ilyenkor a kapcsolat a YouTube (Google) szolgáltatásához jön létre, amelyre a szolgáltató adatkezelési szabályai vonatkoznak.'),
@@ -653,8 +665,8 @@ def make(code):
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
-    spont={'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code]
-    spont_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
+    exhibitions_url = vipach_exhibitions_url(code)
+    exhibitions_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
     business_href={'hu':'https://business.vipach.at/','de':'https://business.vipach.at/de-at/','en':'https://business.vipach.at/en/'}[code]
     business_note={
       'hu':'Önálló, üzleti tevékenységként működik, nem az UKKV programja.',
@@ -673,7 +685,7 @@ def make(code):
         }[code][i] if url else '')
         link = f'<a class="source" href="{href(url)}">{E(label)}{arrow}</a>' if url else f'<span class="status">{E(d["soon"])}</span>' 
         if i==1:
-            link += f'<a class="source" href="{href(spont)}">{E(spont_label)}{arrow}</a>'
+            link += f'<a class="source" href="{href(exhibitions_url)}" hreflang="{locale}">{E(exhibitions_label)}{arrow}</a>'
         paragraphs = ''.join(f'<p>{emphasis(text,code,profile=True)}</p>' for text in project_details[code][i])
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
@@ -750,7 +762,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
@@ -821,7 +833,7 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, prefix, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code, prefix)}
 <script defer src="{prefix}assets/press-previews.js"></script>
 </body></html>'''
@@ -930,7 +942,7 @@ def make_founder(code, key):
 <section class="founder-source-list" id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
 <nav class="founder-related" aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
 </div></div></main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>"""
     target = root / route / 'index.html'
@@ -978,10 +990,17 @@ def make_past_events(code):
     years = {}
     cover_labels = {'hu': 'Eredeti borító', 'de': 'Originales Titelbild', 'en': 'Original cover'}
     illustration_labels = {'hu': 'UKKV-illusztráció · nem korabeli borító', 'de': 'UKKV-Illustration · kein historisches Titelbild', 'en': 'UKKV illustration · not the original cover'}
-    report_labels = {'hu': 'Eredeti beszámoló', 'de': 'Originalbericht', 'en': 'Original report'}
+    report_labels = {'hu': 'Beszámoló', 'de': 'Zum Bericht', 'en': 'Read the report'}
     rows = [*EVENTS, *event_archive['extra']]
     for slug,start,end,person,icon,programme,venue,url,*local in sorted(rows,key=lambda row: row[1],reverse=True):
         event,role,summary = local[lang_index]
+        localized = event_archive['sources'].get(slug, {})
+        source_url = localized.get(code, localized.get('hu', url))
+        source_language = code if code in localized else 'hu'
+        if source_language == 'de' and source_url.startswith('https://exhibition.vipach.at/'):
+            source_language = 'de-AT'
+        language_hint = (' ' + {'de': '(auf Ungarisch)', 'en': '(in Hungarian)'}[code]
+                         if source_language == 'hu' and code != 'hu' else '')
         date = f'<time datetime="{start}">{E(past_date(code,start))}</time>'
         if end:
             date += f' <span aria-hidden="true">–</span> <time datetime="{end}">{E(past_date(code,end))}</time>'
@@ -999,10 +1018,10 @@ def make_past_events(code):
             image_label = report_labels[code] if illustrated else cover_labels[code]
             alt = '' if illustrated else f'{cover_labels[code]}: {event}'
             dimensions = ' width="960" height="600"' if illustrated else ''
-            cover = (f'<figure class="past-cover"><a href="{href(url)}" aria-label="{href(image_label + ": " + event)}">'
+            cover = (f'<figure class="past-cover"><a href="{href(source_url)}" hreflang="{source_language}" aria-label="{href(image_label + ": " + event + language_hint)}">'
                      f'<img src="{href(shown)}" alt="{href(alt)}"{dimensions} loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
                      f'<figcaption>{E(caption)}</figcaption></figure>')
-        source_cta = report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta
+        source_cta = (report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta) + language_hint
         founder = founder_name(code,person)
         credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'
         years.setdefault(start[:4],[]).append(f'''
@@ -1011,7 +1030,7 @@ def make_past_events(code):
 <p class="past-date">{date} · {E(place)}</p>
 <h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p><p>{E(details)}</p>
 <p class="past-credit">{credit}</p>
-<a class="source" href="{href(url)}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
+<a class="source" href="{href(source_url)}" hreflang="{source_language}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
 </article></li>''')
     jumps = ''.join(f'<a href="#year-{year}">{year}</a>' for year in years)
     sections = ''.join(f'<section class="past-year" id="year-{year}" aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
@@ -1041,9 +1060,9 @@ def make_past_events(code):
 {sections}
 <nav class="past-archive-sources" aria-label="{href(sources_label)}">
 <a class="source" href="https://www.magyariskola.at/multbeli-esemenyek">{E({'hu':'Bécsi Magyar Iskola · eseményarchívum','de':'Wiener Ungarische Schule · Veranstaltungsarchiv','en':'Vienna Hungarian School · event archive'}[code])}{arrow}</a>
-<a class="source" href="{href({'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code])}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
+<a class="source" href="{href(vipach_exhibitions_url(code))}" hreflang="{locale}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
 </nav></div></section></main>
-<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>'''
     target = root / route / 'index.html'
