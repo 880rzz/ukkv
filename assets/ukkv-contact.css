@@ -133,3 +133,10 @@
 /* Keep the same quick links, without letting the dock cover form fields. */
 .contact-footer-links { display:flex;justify-content:flex-end;margin-block-start:1rem; }
 .contact-footer-links .quick-links { position:relative;inset:auto; }
+
+.quick-links[open][data-contact-form-open] { z-index:200; }
+@media(min-width:681px) {
+  .quick-links[data-contact-form-open] .quick-panel--contact { width:min(30rem,calc(100vw - 3rem)); }
+  .quick-contact .contact-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .quick-contact .contact-fields label:has([name="purpose"]) { grid-column:1/-1; }
+}
