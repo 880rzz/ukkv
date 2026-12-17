@@ -1,0 +1,25 @@
+/* Room for the original bridge portrait, without zooming or cropping it. */
+#purpose .profile-opening {
+  gap: var(--space-card) clamp(1.05rem,3vw,2.7rem);
+}
+
+#purpose .profile-bridge-photo {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  justify-self: stretch;
+}
+
+@media (min-width: 681px) {
+  #purpose .profile-opening {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #purpose .profile-opening {
+    /* Match side padding to the space between the title and the photo. */
+    grid-template-areas: "heading" "photo" "copy";
+    gap: var(--space-card);
+  }
+}

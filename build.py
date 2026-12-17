@@ -11,6 +11,7 @@ def asset_version(name):
     return sha256((root / 'assets' / name).read_bytes()).hexdigest()[:10]
 
 style_version = asset_version("site.css")
+bridge_style_version = asset_version("cultural-bridge.css")
 logo_version = asset_version("ukkv-logo.svg")
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
@@ -367,7 +368,7 @@ def expanded_profile(code, prefix):
 <figure class="profile-bridge-photo">
 <img src="{prefix}assets/kulturalis-hid-kozos-portre-480.webp"
  srcset="{prefix}assets/kulturalis-hid-kozos-portre-480.webp 480w, {prefix}assets/kulturalis-hid-kozos-portre-880.webp 880w"
- sizes="(max-width: 440px) calc(100vw - 3.75rem), (max-width: 680px) 25rem, 21rem"
+ sizes="(max-width: 680px) calc(100vw - 4.5rem), (max-width: 1272px) 44vw, 35rem"
  width="480" height="360" alt="{E(photo_alt)}" loading="lazy" decoding="async">
 </figure>
 <div class="profile-copy">{intro}
@@ -693,6 +694,7 @@ def make(code):
 <link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+<link rel="stylesheet" href="{prefix}assets/cultural-bridge.css?v={bridge_style_version}">
 <link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
