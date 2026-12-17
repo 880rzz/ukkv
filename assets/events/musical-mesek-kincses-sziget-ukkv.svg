@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none">
+  <title>UKKV archive illustration: Treasure Island</title>
+  <defs>
+    <linearGradient id="claret" x1="42" y1="0" x2="907" y2="611" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#281737"/><stop offset="1" stop-color="#57345d"/>
+    </linearGradient>
+    <linearGradient id="light" x1="466" y1="95" x2="466" y2="505" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#85dfd1" stop-opacity=".16"/><stop offset="1" stop-color="#85dfd1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#claret)" d="M0 0h960v600H0z"/>
+  <path fill="url(#light)" d="M375 0h210l102 474H273z"/>
+  <g stroke="#c4afa9" stroke-opacity=".28" stroke-width="2">
+    <path d="M106 68c116 72 256 84 374 38 118 46 258 34 374-38v464H106z"/>
+    <path d="M129 91c104 69 242 80 351 37 109 43 247 32 351-37v420H129z"/>
+  </g>
+  <g stroke="#8be0d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+    <circle cx="480" cy="301" r="115" stroke-opacity=".26" stroke-width="2"/>
+    <path d="M480 204v186m-12-169 12-17 12 17M480 228c28 17 64 66 66 89h-66m-1-80c-28 17-64 66-66 89h66m-86 26h174l-23 27c-7 8-16 12-25 12h-75c-10 0-19-4-25-12z"/>
+    <path d="M356 417c19 0 22-10 41-10s22 10 41 10 22-10 41-10 22 10 41 10 22-10 41-10 22 10 41 10" stroke-opacity=".67" stroke-width="4"/>
+  </g>
+  <g fill="#e1cdc2"><circle cx="318" cy="248" r="3"/><circle cx="649" cy="222" r="3"/><circle cx="604" cy="171" r="2"/><circle cx="373" cy="168" r="2"/></g>
+</svg>

@@ -977,6 +977,7 @@ def make_past_events(code):
                        {'home':prefix+path,'events':prefix+path+'#events','people':prefix+path+'#people','press':prefix+archive_paths[code]})
     years = {}
     cover_labels = {'hu': 'Eredeti borító', 'de': 'Originales Titelbild', 'en': 'Original cover'}
+    illustration_labels = {'hu': 'UKKV-illusztráció · nem korabeli borító', 'de': 'UKKV-Illustration · kein historisches Titelbild', 'en': 'UKKV illustration · not the original cover'}
     report_labels = {'hu': 'Eredeti beszámoló', 'de': 'Originalbericht', 'en': 'Original report'}
     rows = [*EVENTS, *event_archive['extra']]
     for slug,start,end,person,icon,programme,venue,url,*local in sorted(rows,key=lambda row: row[1],reverse=True):
@@ -988,11 +989,19 @@ def make_past_events(code):
         details = event_archive['details'][slug][lang_index]
         cover = ''
         if slug in event_archive['covers']:
-            img, credit_to = event_archive['covers'][slug]
-            shown = f'{img}/v1/fit/w_960,h_720,al_c,q_85/{img.rsplit("/",1)[-1]}' if img.startswith('https://static.wixstatic.com/media/') else img
-            cover = (f'<figure class="past-cover"><a href="{href(url)}" aria-label="{href(cover_labels[code] + ": " + event)}">'
-                     f'<img src="{href(shown)}" alt="{href(cover_labels[code] + ": " + event)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
-                     f'<figcaption>{E(cover_labels[code])}: {E(credit_to)}</figcaption></figure>')
+            img, credit_to, *kind = event_archive['covers'][slug]
+            illustrated = kind == ['illustration']
+            shown = prefix+img if illustrated else (
+                f'{img}/v1/fit/w_960,h_720,al_c,q_85/{img.rsplit("/",1)[-1]}'
+                if img.startswith('https://static.wixstatic.com/media/') else img
+            )
+            caption = illustration_labels[code] if illustrated else f'{cover_labels[code]}: {credit_to}'
+            image_label = report_labels[code] if illustrated else cover_labels[code]
+            alt = '' if illustrated else f'{cover_labels[code]}: {event}'
+            dimensions = ' width="960" height="600"' if illustrated else ''
+            cover = (f'<figure class="past-cover"><a href="{href(url)}" aria-label="{href(image_label + ": " + event)}">'
+                     f'<img src="{href(shown)}" alt="{href(alt)}"{dimensions} loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
+                     f'<figcaption>{E(caption)}</figcaption></figure>')
         source_cta = report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta
         founder = founder_name(code,person)
         credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'

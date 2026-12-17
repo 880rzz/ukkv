@@ -15,7 +15,7 @@ main > section:is(.section,.art-categories,#purpose,#people).past-events .past-e
 .past-events .past-year {scroll-margin-block-start:6rem;margin-block:clamp(1.8rem,4vw,3.8rem) 1rem;}
 .past-events .past-year h2 {display:flex;align-items:center;gap:1rem;margin-block-end:1rem;color:var(--editorial-ink);}
 .past-events .past-year h2::after {content:"";height:1px;flex:1;background:currentColor;opacity:.22;}
-.past-events .past-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.1rem);margin:0;padding:0;list-style:none;}
+.past-events .past-grid {display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.1rem);margin:0;padding:0;list-style:none;}
 .past-events .past-grid > li {display:block;min-inline-size:0;padding:clamp(.95rem,2.5vw,1.55rem);}
 .past-events .past-card {display:grid;align-content:start;gap:.65rem;}
 .past-events .past-card h3 {margin:0;font:680 clamp(1.04rem,.93rem + .48vw,1.36rem)/1.28 var(--font-ui);text-wrap:pretty;overflow-wrap:anywhere;color:var(--editorial-ink);}
@@ -30,7 +30,7 @@ main > section:is(.section,.art-categories,#purpose,#people).past-events .past-e
 .past-events .past-archive-sources {margin-block:2rem .25rem;padding-block-start:.9rem;border-block-start:1px solid var(--line);}
 .past-events a:focus-visible {outline:2px solid #18554c;outline-offset:3px;}
 .past-cover {margin:0 0 .25rem;min-inline-size:0;}
-.past-cover > a {display:grid;place-items:center;aspect-ratio:16/10;overflow:hidden;background:var(--editorial-card,var(--paper));border:1px solid var(--line);border-radius:var(--radius);}
-.past-cover img {display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0;}
+.past-cover > a {display:block;border-radius:var(--radius);overflow:hidden;}
+.past-cover img {display:block;inline-size:100%;block-size:auto;}
 .past-cover figcaption {margin-top:.35rem;color:var(--editorial-copy);font-size:.75rem;line-height:1.4;}
 @media(max-width:680px) {.past-events .past-grid {grid-template-columns:minmax(0,1fr);}}
