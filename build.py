@@ -5,7 +5,7 @@ import re
 from hashlib import sha256
 from urllib.parse import urlsplit
 from past_events import EVENTS
-from contact_pages import generated_marker, render_contact, render_popup, routes as contact_routes, texts as contact_texts
+from contact_pages import generated_marker, render_contact, render_popup, routes as contact_routes
 
 root = Path(__file__).parent
 def asset_version(name):
@@ -653,8 +653,35 @@ def quick_links(code, prefix, include_form=True):
 </div></div>{contact_form}</details>
 {assets}<script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
-<script defer src="{prefix}assets/menu.js?v={asset_version('menu.js')}"></script>
 <script defer src="{prefix}assets/project-film.js?v={asset_version('project-film.js')}"></script>"""
+
+def shared_header(code, routes, *, on_home=False):
+    """Render the same navigation on every page, with localized destinations."""
+    path = langs[code][0]
+    home = '/' + path
+    home_label, purpose, arts, events, press = {
+        'hu': ('Főoldal', 'Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', 'Sajtómegjelenéseink'),
+        'de': ('Startseite', 'Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', 'Presseberichte'),
+        'en': ('Home', 'Who we are', 'Artistic fields', 'Upcoming events', 'Press coverage'),
+    }[code]
+    items = [
+        ('home', home_label), ('purpose', purpose), ('what-we-do', arts),
+        ('events', events), ('past-events', past_ui[code][0]),
+        ('projects', project_titles[code]), ('people', founder_titles[code]), ('press', press),
+    ]
+    home_base = '' if on_home else home
+    destinations = {key: home_base + '#' + key for key in ('purpose', 'what-we-do', 'events', 'people')}
+    destinations.update(home=home, press='/' + archive_paths[code], **{'past-events': '/' + past_paths[code]})
+    menu = site_navigation(code, section_navigation(code, items, destinations, project_base=home_base))
+    switch = language_switch(code, routes, '/')
+    lang_label = {'hu': 'Nyelvek', 'de': 'Sprachen', 'en': 'Languages'}[code]
+    return f"""<header class="site-header"><div class="shell head">
+<a class="brand" href="{home}"><img src="/assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="languages" aria-label="{E(lang_label)}">{switch}</nav>
+{menu}
+</div></header>
+<script defer src="/assets/menu.js?v={asset_version('menu.js')}"></script>"""
+
 
 def make(code):
     path, locale, langname = langs[code]
@@ -665,16 +692,6 @@ def make(code):
     archive = archive_paths[code]
     prefix = '../' if path else './'
     canonical = origin+path
-    navanchors = ['purpose','what-we-do','events','projects','people','press']
-    navlabels = {
-        'hu': ['Kik vagyunk', 'Művészeti területeink', 'Közelgő eseményeink', project_titles[code], founder_titles[code], 'Sajtómegjelenéseink'],
-        'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', project_titles[code], founder_titles[code], 'Presseberichte'],
-        'en': ['Who we are', 'Artistic fields', 'Upcoming events', project_titles[code], founder_titles[code], 'Press coverage'],
-    }[code]
-    nav_items = list(zip(navanchors,navlabels))
-    nav_items.insert(3,('past-events', past_ui[code][0]))
-    navigation = section_navigation(code,nav_items, {'press': prefix+archive,'past-events':prefix+past_paths[code]})
-    switch = language_switch(code, {k: v[0] for k,v in langs.items()}, prefix)
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
     pillars = ''.join(f'<details class="pillar-fold"><summary><span class="pillar-number">{i:02d}</span><span class="pillar-title">{E(title)}</span><span class="pillar-toggle" aria-hidden="true">＋</span></summary><div class="pillar-detail"><p>{emphasis(desc,code)}</p></div></details>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
@@ -730,11 +747,7 @@ def make(code):
 <link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
-<header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,navigation)}
-</div></header>
+{shared_header(code, {k: v[0] for k,v in langs.items()}, on_home=True)}
 <main id="content">
 <section class="hero"><div class="shell hero-grid">
 <div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
@@ -793,7 +806,6 @@ def make_archive(code):
     canonical = origin+archive
     d= countries[code]
     pr,refs,ar=press_ui[code],references_ui[code],archive_ui[code]
-    home_label = {'hu': 'Főoldal', 'de': 'Startseite', 'en': 'Home'}[code]
     gallery_tag, album_list, gallery_cta = {
         'hu': ('Fotóarchívum', 'Válogatás az albumokból', 'Összes album a Flickrön'),
         'de': ('Fotoarchiv', 'Ausgewählte Alben', 'Alle Alben auf Flickr'),
@@ -804,7 +816,6 @@ def make_archive(code):
         for i,(album,label) in enumerate(zip(flickr_examples,refs['examples']),1)
     )
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+archive_paths[k])}">\n' for k,(_, other, _) in langs.items())
-    switch = language_switch(code, archive_paths, prefix)
     html=f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -820,11 +831,7 @@ def make_archive(code):
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
-<header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,section_navigation(code,[('home', home_label), ('events', upcoming_titles[code]), ('past-events', past_ui[code][0]), ('projects', project_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'past-events':prefix+past_paths[code], 'people': prefix+path+'#people'}, project_base=prefix+path))}
-</div></header>
+{shared_header(code, archive_paths)}
 <main id="content">
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#press"><span aria-hidden="true">←</span> {E(ar[3])}</a>
@@ -911,9 +918,6 @@ def make_founder(code, key):
     title = f'{full_name} | {ui[6]} | UKKV Wien'
     summary = local['intro']
     alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{href(origin+founder_routes[key][k])}">\n' for k,(_,lang,_) in langs.items())
-    switch = language_switch(code, founder_routes[key], prefix)
-    navigation = section_navigation(code, [('home',ui[8]), ('people',founder_titles[code]), ('past-events',past_ui[code][0]), ('press',ui[5])],
-      {'home':prefix+path,'people':prefix+path+'#people','press':prefix+archive_paths[code],'past-events':prefix+past_paths[code]})
     numbers = {skey: i for i,skey in enumerate(record['sources'],1)}
     toc = ''.join(f'<li><a href="#{cid}">{E(heading)}</a></li>' for cid,heading,_,_ in local['chapters'])
     def chapter(row):
@@ -938,10 +942,7 @@ def make_founder(code, key):
 <link rel="stylesheet" href="{prefix}assets/founder-contact.css?v={asset_version('founder-contact.css')}">
 </head><body>
 <a class="skip" href="#content">{E(d['skip'])}</a>
-<header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,navigation)}</div></header>
+{shared_header(code, founder_routes[key])}
 <main id="content" class="founder-page">
 <header class="shell founder-page-hero">
 <div class="founder-page-copy">
@@ -999,10 +1000,6 @@ def make_past_events(code):
     d = countries[code]
     lang_index = {'hu':0, 'de':1, 'en':2}[code]
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+past_paths[k])}">\n' for k,(_,other,_) in langs.items())
-    switch = language_switch(code, past_paths, prefix)
-    press_label = archive_ui[code][0]
-    navigation = section_navigation(code, [('home',home),('events',upcoming_titles[code]),('people',founder_titles[code]),('press',press_label)],
-                       {'home':prefix+path,'events':prefix+path+'#events','people':prefix+path+'#people','press':prefix+archive_paths[code]})
     years = {}
     cover_labels = {'hu': 'Eredeti borító', 'de': 'Originales Titelbild', 'en': 'Original cover'}
     illustration_labels = {'hu': 'UKKV-illusztráció · nem korabeli borító', 'de': 'UKKV-Illustration · kein historisches Titelbild', 'en': 'UKKV illustration · not the original cover'}
@@ -1064,10 +1061,7 @@ def make_past_events(code):
 <link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
-<header class="site-header"><div class="shell head">
-<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,navigation)}</div></header>
+{shared_header(code, past_paths)}
 <main id="content"><section class="section archive-page past-events" aria-labelledby="past-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#events"><span aria-hidden="true">←</span> {E(upcoming_titles[code])}</a>
 <div class="section-intro past-event-intro"><p class="eyebrow">UKKV Wien · {E({'hu':'Archívum','de':'Archiv','en':'Archive'}[code])}</p>
@@ -1088,16 +1082,9 @@ def make_past_events(code):
 
 def make_contact(code):
     d=countries[code]
-    path,_,_=langs[code]
     localized_paths={k:v.lstrip('/') for k,v in contact_routes.items()}
-    switch=language_switch(code,localized_paths,'/')
-    home=contact_texts[code][-1]
-    nav=section_navigation(code,[('home',home),('events',upcoming_titles[code]),('people',founder_titles[code])],
-          {'home':'/'+path,'events':'/'+path+'#events','people':'/'+path+'#people'})
     head=f'''<a class="skip" href="#content">{E(d["skip"])}</a>
-<header class="site-header"><div class="shell head">
-<a class="brand" href="/{path}"><img src="/assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
-<nav class="languages" aria-label="HU / DE / EN">{switch}</nav>{site_navigation(code,nav)}</div></header>'''
+{shared_header(code, localized_paths)}'''
     foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div>
 <div class="shell contact-footer-links">{quick_links(code,'/',include_form=False)}</div></footer>'''
     target=root/localized_paths[code]/'index.html'
