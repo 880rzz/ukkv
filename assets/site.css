@@ -442,7 +442,8 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .profile-opening > .profile-copy { grid-area: copy; }
 .profile-bridge-photo {
   grid-area: photo;
-  inline-size: min(100%, 21rem);
+  inline-size: 100%;
+  align-self: start;
   margin: clamp(.35rem,1.2vw,1rem) 0 0;
   padding: clamp(.22rem,.5vw,.38rem);
   border: 1px solid var(--line);
@@ -451,7 +452,7 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 }
 .profile-bridge-photo img { display: block; inline-size: 100%; block-size: auto; border-radius: 10px; }
 @media (min-width: 681px) {
-  .profile-opening:not(:has(.reading-fold[open])) > :is(.profile-bridge-photo, .profile-copy) { align-self: end; }
+  .profile-opening > .profile-copy { align-self: start; }
 }
 .profile-copy, .profile-chapter p, .profile-path dd { max-width: 67ch; color: var(--muted); line-height: 1.7; }
 .profile-copy p + p { margin-block-start: .72rem; }
@@ -465,8 +466,8 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
 .profile-links .source { font-style: normal; gap: .36rem; }
 @media (max-width: 680px) {
   .profile-opening, .profile-chapter, .profile-participation dl { grid-template-columns: minmax(0,1fr); gap: .58rem; }
-  .profile-opening { grid-template-areas: "heading" "copy" "photo"; grid-template-rows: auto; }
-  .profile-bridge-photo { inline-size: min(100%, 25rem); justify-self: center; margin-block-start: .7rem; }
+  .profile-opening { grid-template-areas: "heading" "photo" "copy"; grid-template-rows: auto; }
+  .profile-bridge-photo { inline-size: 100%; justify-self: center; margin-block-start: .35rem; }
   .profile-links { display: grid; justify-items: start; }
 }
 
