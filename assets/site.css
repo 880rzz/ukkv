@@ -449,6 +449,9 @@ footer { padding-block-end: max(4.5rem, calc(4.5rem + env(safe-area-inset-bottom
   background: #fff;
 }
 .profile-bridge-photo img { display: block; inline-size: 100%; block-size: auto; border-radius: 10px; }
+@media (min-width: 681px) {
+  .profile-opening:not(:has(.reading-fold[open])) > :is(.profile-bridge-photo, .profile-copy) { align-self: end; }
+}
 .profile-copy, .profile-chapter p, .profile-path dd { max-width: 67ch; color: var(--muted); line-height: 1.7; }
 .profile-copy p + p { margin-block-start: .72rem; }
 .profile-participation { margin-block-start: clamp(1.3rem,3.3vw,2.4rem); padding: var(--space-card); background: var(--wash); border-inline-start: 2px solid var(--line); border-radius: var(--radius); }
