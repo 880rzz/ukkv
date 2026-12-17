@@ -1,15 +1,5 @@
 (() => {
   const form=document.querySelector('.ukkv-contact-form');
-  const disclosure=form?.closest('.quick-contact');
-  const launcher=disclosure?.querySelector(':scope > summary');
-  disclosure?.addEventListener('keydown',e=>{
-    if (e.key!=='Escape' || !disclosure.open || e.defaultPrevented) return;
-    e.preventDefault();
-    e.stopPropagation();
-    disclosure.open=false;
-    launcher?.focus();
-  });
-
   const c=window.UKKV_CONTACT;
   const fields=form?.querySelector('fieldset');
   const submit=form?.querySelector('.contact-submit');
@@ -28,6 +18,50 @@
   fields.hidden=false;
   fields.disabled=false;
   notice.hidden=true;
+
+  const view=form.closest('.quick-contact');
+  const panel=view?.closest('.quick-panel');
+  const dock=panel?.closest('.quick-links');
+  const options=panel?.querySelector('.quick-panel-options');
+  const launcher=options?.querySelector('.contact-launch');
+  const heading=view?.querySelector('h2');
+  const close=view?.querySelector('.quick-contact-close');
+  if (dock&&options&&launcher&&heading&&close) {
+    launcher.setAttribute('aria-controls',view.id);
+    launcher.setAttribute('aria-expanded','false');
+    function switchView(show, restore=true) {
+      view.hidden=!show;
+      options.hidden=show;
+      dock.toggleAttribute('data-contact-form-open',show);
+      launcher.setAttribute('aria-expanded',String(show));
+      panel.scrollTop=0;
+      if (restore) (show ? heading : launcher).focus({preventScroll:true});
+    }
+    launcher.addEventListener('click',e=>{
+      if (e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      e.preventDefault();
+      switchView(true);
+    });
+    close.addEventListener('click',()=>switchView(false));
+    dock.addEventListener('toggle',()=>{ if (!dock.open&&!view.hidden) switchView(false,false); });
+    dock.addEventListener('keydown',e=>{
+      if (view.hidden||e.defaultPrevented) return;
+      if (e.key==='Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        switchView(false);
+        return;
+      }
+      if (e.key!=='Tab'||!matchMedia('(max-width:680px)').matches) return;
+      const targets=[...view.querySelectorAll('button:not(:disabled), select:not(:disabled), input:not([type=hidden]), textarea:not(:disabled), a[href], summary, iframe')]
+        .filter(el=>el.tabIndex>=0&&el.getClientRects().length);
+      const target=e.shiftKey ? targets.at(-1) : targets[0];
+      if (target&&((e.shiftKey&&document.activeElement===heading)||document.activeElement===(e.shiftKey ? targets[0] : targets.at(-1)))) {
+        e.preventDefault();
+        target.focus();
+      }
+    });
+  }
 
   function fail() {
     clearTimeout(timer);
@@ -61,6 +95,7 @@
             submit.focus({preventScroll:true});
           }
           verify.hidden=true;
+          if (view) widget.hidden=true;
           status.textContent=form.dataset.verified;
         },
         'expired-callback':()=>{ if (g===generation) fail(); },
