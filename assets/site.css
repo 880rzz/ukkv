@@ -1886,3 +1886,12 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
   -webkit-text-fill-color: #5C315E !important;
   background: none !important;
 }
+
+/* Keep the organisation name and the localized footer caption on separate lines. */
+.foot .footer-brand-name {
+  margin:.42rem 0 .24rem;
+  font-size:clamp(1.12rem,1rem + .55vw,1.42rem);
+  line-height:1.2;
+}
+.foot .footer-brand-name strong {font-weight:750;}
+.foot .footer-brand-caption {margin-block-start:0;}

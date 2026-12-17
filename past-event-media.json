@@ -1,4 +1,26 @@
 {
+  "sources": {
+    "spontan": {
+      "hu": "https://exhibition.vipach.at/hu/spontan-2026/",
+      "de": "https://exhibition.vipach.at/de/spontan-2026/",
+      "en": "https://exhibition.vipach.at/spontan-2026/"
+    },
+    "eletem-kepe": {
+      "hu": "https://exhibition.vipach.at/hu/eletem-kepe/",
+      "de": "https://exhibition.vipach.at/de/eletem-kepe/",
+      "en": "https://exhibition.vipach.at/eletem-kepe/"
+    },
+    "as-i-like-it-austria": {
+      "hu": "https://exhibition.vipach.at/hu/as-i-like-it-austria/",
+      "de": "https://exhibition.vipach.at/de/as-i-like-it-austria/",
+      "en": "https://exhibition.vipach.at/as-i-like-it-austria/"
+    },
+    "fotozz-haver-budapest": {
+      "hu": "https://blog.banhalmi.art/post/08-12",
+      "de": "https://blog.banhalmi.art/de/post/08-12-love-story-r%C3%A4umte-in-budapest-alles-ab",
+      "en": "https://blog.banhalmi.art/en/post/08-12-love-story-stole-the-show-in-budapest"
+    }
+  },
   "covers": {
     "musical-mesek-kincses-sziget": [
       "assets/events/musical-mesek-kincses-sziget-ukkv.svg",
