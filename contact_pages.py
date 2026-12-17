@@ -1,0 +1,69 @@
+"""One contact form for the shared floating panel and the full-width routes."""
+from html import escape as E
+
+texts = {
+ 'hu': ('kapcsolat','Kapcsolat','Írj nekünk','Válaszd ki, kinek és melyik projekt kapcsán írsz. Az üzenet elküldéséről automatikus visszaigazolást küldünk. Ha nem találod, ellenőrizd a levélszemét mappát is.','Címzett','Projekt','A megkeresés célja','Név','E-mail-cím','Üzenet','Üzenet küldése','Kérjük, válassz','Központi iroda','Hierholcz Anna','Bánhalmi Norbert','Egyéb','Tájékoztatás','Esemény vagy részvétel','Tagság vagy önkéntesség','Együttműködés vagy támogatás','Sajtó','Az űrlap jelenleg nem küld üzenetet. Közvetlenül itt érhetsz el minket:','Az adatokat az UKKV Wien az üzeneted kezelésére használja. Az űrlap a Google Apps Script segítségével küldi a levelet, a Cloudflare Turnstile a visszaélések ellen védi a beküldést. Kérjük, ne adj meg érzékeny adatot.','Főoldal'),
+ 'de': ('de-at/kontakt','Kontakt','Schreiben Sie uns','Wählen Sie, an wen und zu welchem Projekt Sie schreiben möchten. Sie erhalten eine automatische Bestätigung. Schauen Sie gegebenenfalls auch im Spam-Ordner nach.','Empfänger:in','Projekt','Anliegen','Name','E-Mail-Adresse','Nachricht','Nachricht senden','Bitte auswählen','Geschäftsstelle','Anna Hierholcz','Norbert Bánhalmi','Sonstiges','Auskunft','Veranstaltung oder Teilnahme','Mitgliedschaft oder Ehrenamt','Zusammenarbeit oder Förderung','Presse','Das Formular versendet derzeit keine Nachrichten. Sie erreichen uns direkt unter:','UKKV Wien verarbeitet Ihre Angaben zur Bearbeitung Ihrer Nachricht. Der Versand läuft über Google Apps Script, Cloudflare Turnstile schützt das Formular vor Missbrauch. Bitte übermitteln Sie keine sensiblen Daten.','Startseite'),
+ 'en': ('en/contact','Contact','Write to us','Choose who you are writing to and which project your message is about. We will email you a confirmation. Please check your spam folder if you do not see it.','Recipient','Project','Reason for contacting us','Name','Email address','Message','Send message','Please select','General office','Anna Hierholcz','Norbert Bánhalmi','Other','General enquiry','Event or participation','Membership or volunteering','Partnership or support','Press','The form is not currently sending messages. You can email us directly at:','UKKV Wien uses your details to respond to your message. Google Apps Script sends the email and Cloudflare Turnstile protects the form from abuse. Please do not include sensitive information.','Home'),
+}
+actions = {
+ 'hu': ('Kapcsolatfelvételi űrlap', 'Űrlap megnyitása külön oldalon', 'Ellenőrzés indítása', 'Az ellenőrzés betöltése…', 'Az ellenőrzés sikerült. Elküldheted az üzeneted.', 'Az ellenőrzés megszakadt. Próbáld újra, vagy írj közvetlenül az irodának.', 'Közvetlen e-mail:'),
+ 'de': ('Kontaktformular', 'Formular auf eigener Seite öffnen', 'Überprüfung starten', 'Die Überprüfung wird geladen…', 'Überprüfung abgeschlossen. Sie können Ihre Nachricht senden.', 'Die Überprüfung ist fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie direkt an die Geschäftsstelle.', 'Direkte E-Mail:'),
+ 'en': ('Contact form', 'Open the form as a full page', 'Start verification', 'Loading verification…', 'Verification complete. You can now send your message.', 'Verification failed. Try again or email the office directly.', 'Email us directly:'),
+}
+routes={k:'/'+v[0]+'/' for k,v in texts.items()}
+langs={'hu':'hu','de':'de-AT','en':'en'}
+generated_marker="<!-- UKKV generated contact route -->"
+
+def opts(placeholder, items):
+    return '<option value="" selected disabled>'+E(placeholder)+'</option>'+''.join(f'<option value="{E(k)}">{E(v)}</option>' for k,v in items)
+
+def render_form(lang, compact=False):
+    _,_,heading,intro,recipient,project,purpose,name,email,message,send,choose,office,anna,norbert,other,q,event,member,partner,press,disabled,privacy,_=texts[lang]
+    _,_,verify,loading,ready,error,direct=actions[lang]
+    keys=opts(choose,[('office',office),('anna',anna),('norbert',norbert)])
+    projects=opts(choose,[('ukkv','UKKV'),('mamut','maMUT'),('vipach','VIPACH'),('szelet','Bécsi Szelet'),('dor','DÖR'),('bsk','Be Smart Kids Club'),('awb','Art Without Borders'),('other',other)])
+    purposes=opts(choose,[('question',q),('event',event),('membership',member),('partnership',partner),('press',press),('other',other)])
+    direction=f'<p class="contact-intro">{E(intro)}</p>' if compact else ''
+    return f"""<div class="contact-card">
+{direction}<p class="contact-notice" id="contact-unavailable">{E(disabled)}</p>
+<form method="post" class="ukkv-contact-form" aria-label="{E(heading)}" aria-describedby="contact-privacy"
+  data-loading="{E(loading)}" data-verified="{E(ready)}" data-error="{E(error)}">
+<fieldset disabled hidden><div class="contact-fields">
+<label>{E(recipient)}<select name="recipient" required>{keys}</select></label>
+<label>{E(project)}<select name="project" required>{projects}</select></label>
+<label>{E(purpose)}<select name="purpose" required>{purposes}</select></label>
+<label>{E(name)}<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>{E(email)}<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label class="contact-wide">{E(message)}<textarea name="message" rows="4" minlength="10" maxlength="4000" required></textarea></label>
+</div><div hidden><input name="website" value="" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="lang" value="{lang}"><input type="hidden" name="request_id">
+<div class="contact-actions">
+  <button type="button" class="contact-verify">{E(verify)}</button>
+  <div class="contact-verification" hidden></div>
+  <p class="contact-status" role="status" aria-live="polite"></p>
+  <button type="submit" class="contact-submit" disabled>{E(send)}</button>
+</div>
+</fieldset></form>
+<p class="contact-direct">{E(direct)} <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>
+<p class="contact-note" id="contact-privacy">{E(privacy)}</p></div>"""
+
+def render_popup(lang, icon):
+    form_label,full_page,*_=actions[lang]
+    return f"""<details class="quick-contact">
+<summary>{icon}<span>{E(form_label)}</span><svg class="contact-chevron" aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></summary>
+{render_form(lang,compact=True)}
+<a class="contact-page-link" href="{E(routes[lang])}">{E(full_page)}</a>
+</details>"""
+
+def render_contact(lang,shared_header,shared_footer,style_version,origin,assets):
+    _,title,heading,intro,*_=texts[lang]
+    base=origin.rstrip("/")
+    alternates=''.join(f'<link rel="alternate" hreflang="{locale}" href="{E(base+routes[k])}">' for k,locale in langs.items())
+    canonical=base+routes[lang]
+    return f"""<!doctype html>{generated_marker}
+<html lang="{langs[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)} | UKKV Wien</title><link rel="canonical" href="{E(canonical)}">{alternates}<link rel="alternate" hreflang="x-default" href="{E(base+routes['hu'])}"><link rel="icon" href="/assets/ukkv-favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#5c315e"><link rel="stylesheet" href="/assets/site.css?v={style_version}">{assets}</head><body>
+{shared_header}
+<main id="content"><section class="section contact-section"><div class="shell"><div class="section-intro contact-heading"><p class="eyebrow">{E(title)} · UKKV Wien</p><h1>{E(heading)}</h1><p>{E(intro)}</p></div>
+{render_form(lang)}</div></section></main>
+{shared_footer}</body></html>"""
