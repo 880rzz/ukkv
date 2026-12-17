@@ -1,4 +1,15 @@
 .contact-card { color:#291d30;background:linear-gradient(145deg,#fff,#edf8f7);border:1px solid #d5e5e3;border-top:4px solid #168375;border-radius:10px;padding:clamp(1rem,3vw,2.3rem);margin-block:1.35rem; }
+/* Light plum and turquoise washes echo the rest of the site. Keep form controls solid. */
+.contact-section .contact-card,
+.quick-contact-body {
+  --form-art: url("paper-contours.svg") right top / min(45rem,92%) auto no-repeat;
+  background:
+    var(--form-art),
+    radial-gradient(ellipse at 100% 0%, #eee4f1 0%, transparent 62%),
+    radial-gradient(ellipse at 0% 100%, #deefeb 0%, transparent 65%),
+    linear-gradient(145deg, #fdfcfd 15%, #f5faf9 100%);
+}
+.contact-section .contact-card::after { content:none; }
 .contact-card .contact-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
 .contact-card fieldset { padding:0;margin:0;border:0;min-inline-size:0; }
 .contact-card label { display:grid;gap:.44rem;min-inline-size:0;font-size:.95rem;font-weight:650; }
@@ -108,7 +119,6 @@ body:has(.quick-contact[open]) { overflow:hidden; }
 .quick-contact-body {
   box-sizing:border-box;min-block-size:0;overflow:auto;overscroll-behavior:contain;
   padding:clamp(.9rem,3vw,2rem);
-  background:url("paper-contours.svg") right top / min(24rem,54%) auto no-repeat,linear-gradient(145deg,#fff 22%,#f2f8f7);
 }
 .quick-contact .contact-card { display:flex;flex-direction:column;min-block-size:100%;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--editorial-ink); }
 .quick-contact .contact-intro { margin:0 0 1rem;color:var(--editorial-copy);font-size:.87rem;line-height:1.45; }
@@ -168,8 +178,8 @@ body:has(.quick-contact[open]) { overflow:hidden; }
   .quick-contact-body {
     padding:.75rem max(.85rem,env(safe-area-inset-right,0px))
             max(.65rem,env(safe-area-inset-bottom,0px)) max(.85rem,env(safe-area-inset-left,0px));
-    background-size:min(12rem,48%) auto,auto;
   }
+  .contact-section .contact-card,.quick-contact-body { --form-art:url("paper-contours.svg") right top / min(28rem,115%) auto no-repeat; }
   .quick-contact .contact-intro { margin-block-end:.55rem;font-size:.79rem;line-height:1.32; }
   .quick-contact .contact-fields { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto minmax(min-content,1fr);gap:.45rem .58rem; }
   .quick-contact .contact-fields label { grid-column:auto;font-size:.77rem;line-height:1.18;gap:.22rem; }
