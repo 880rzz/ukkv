@@ -1869,3 +1869,20 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 .art-categories .art-category .art-category-title::after {
   background: linear-gradient(90deg, #5C315E 0%, #8A6A91 42%, #42E8C4 100%) !important;
 }
+
+
+/* Number 1: elegant purple-to-turquoise title gradient.
+   Number 2: keep the organization/project name distinctly purple. */
+.art-categories .art-category .art-category-title {
+  color: #5C315E !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(105deg, #5C315E 0%, #76527D 42%, #27CBB5 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.art-categories .art-category .art-category-project {
+  color: #5C315E !important;
+  -webkit-text-fill-color: #5C315E !important;
+  background: none !important;
+}
