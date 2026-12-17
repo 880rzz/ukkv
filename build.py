@@ -91,8 +91,12 @@ lola = {
            'Sunday, 24 January 2027', 'Good to know', 'Doors open at 14:00 and the auditorium opens at 14:20. Seats are taken in order of arrival. Children under three cannot attend the performance. Directed by Anna Hierholcz.',
            'Tickets and registration on the school website')
 }
+event_archive = json.loads((root / 'past-event-media.json').read_text(encoding='utf-8'))
+
+
 def upcoming_event(code, prefix):
     category, title, lead, day, more, details, _ = lola[code]
+    follow_up = event_archive['lola'][{'hu': 0, 'de': 1, 'en': 2}[code]]
     poster_lang = 'de-at' if code == 'de' else 'hu'
     stem = f'{prefix}assets/events/lola-alomkepei-2027-{poster_lang}'
     poster_alt,credit,button= {
@@ -106,7 +110,7 @@ def upcoming_event(code, prefix):
             f'sizes="(max-width: 680px) calc(100vw - 4.5rem), (max-width: 1200px) 40vw, 480px" width="480" height="480" alt="{E(poster_alt)}" loading="lazy" decoding="async">'
             f'<figcaption><a href="{href(poster_source)}">{E(credit)}{arrow}</a></figcaption></figure>'
             f'<div class="event-copy"><p class="eyebrow">{E(category)}</p>'
-            f'<h3 id="lola-heading">{E(title)}</h3><p class="event-brief">{lead}</p>'
+            f'<h3 id="lola-heading">{E(title)}</h3><p class="event-brief">{lead}</p><p class="event-brief">{E(follow_up)}</p>'
             f'<div class="event-facts"><strong><time datetime="{lola_start}">{E(day)} · 14:30–16:30</time></strong><span>Freie Bühne Wien · Wiedner Hauptstraße 60B, 1040 Wien</span></div>'
             + reading_fold(more, f'<p>{E(details)}</p>')
             + f'<a class="event-registration" href="{href(lola_url)}">{E(button)}{arrow}</a></div></article>')
@@ -970,21 +974,33 @@ def make_past_events(code):
     navigation = section_navigation(code, [('home',home),('events',upcoming_titles[code]),('people',founder_titles[code]),('press',press_label)],
                        {'home':prefix+path,'events':prefix+path+'#events','people':prefix+path+'#people','press':prefix+archive_paths[code]})
     years = {}
-    for slug,start,end,person,icon,programme,venue,url,*local in sorted(EVENTS,key=lambda row: row[1],reverse=True):
+    cover_labels = {'hu': 'Eredeti borító', 'de': 'Originales Titelbild', 'en': 'Original cover'}
+    report_labels = {'hu': 'Eredeti beszámoló', 'de': 'Originalbericht', 'en': 'Original report'}
+    rows = [*EVENTS, *event_archive['extra']]
+    for slug,start,end,person,icon,programme,venue,url,*local in sorted(rows,key=lambda row: row[1],reverse=True):
         event,role,summary = local[lang_index]
         date = f'<time datetime="{start}">{E(past_date(code,start))}</time>'
         if end:
             date += f' <span aria-hidden="true">–</span> <time datetime="{end}">{E(past_date(code,end))}</time>'
-        place = 'Online' if venue == 'online' else f'{venue} · {city}'
+        place = 'Online' if venue == 'online' else venue if slug == 'fotozz-haver-budapest' else f'{venue} · {city}'
+        details = event_archive['details'][slug][lang_index]
+        cover = ''
+        if slug in event_archive['covers']:
+            img, credit_to = event_archive['covers'][slug]
+            shown = f'{img}/v1/fit/w_960,h_720,al_c,q_85/{img.rsplit("/",1)[-1]}' if img.startswith('https://static.wixstatic.com/media/') else img
+            cover = (f'<figure class="past-cover"><a href="{href(url)}" aria-label="{href(cover_labels[code] + ": " + event)}">'
+                     f'<img src="{href(shown)}" alt="{href(cover_labels[code] + ": " + event)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
+                     f'<figcaption>{E(cover_labels[code])}: {E(credit_to)}</figcaption></figure>')
+        source_cta = report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta
         founder = founder_name(code,person)
         credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'
         years.setdefault(start[:4],[]).append(f'''
 <li><article class="past-card" id="{slug}" aria-labelledby="{slug}-title">
-<p class="eyebrow">{motif(icon)}{E(programme)}</p>
+{cover}<p class="eyebrow">{motif(icon)}{E(programme)}</p>
 <p class="past-date">{date} · {E(place)}</p>
-<h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p>
+<h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p><p>{E(details)}</p>
 <p class="past-credit">{credit}</p>
-<a class="source" href="{href(url)}" aria-label="{href(cta + ': ' + event)}">{E(cta)}{arrow}</a>
+<a class="source" href="{href(url)}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
 </article></li>''')
     jumps = ''.join(f'<a href="#year-{year}">{year}</a>' for year in years)
     sections = ''.join(f'<section class="past-year" id="year-{year}" aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
@@ -1006,7 +1022,7 @@ def make_past_events(code):
 <a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
 {site_navigation(code,navigation)}</div></header>
-<main id="content"><section class="section press-section archive-page past-events" aria-labelledby="past-heading"><div class="shell">
+<main id="content"><section class="section archive-page past-events" aria-labelledby="past-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#events"><span aria-hidden="true">←</span> {E(upcoming_titles[code])}</a>
 <div class="section-intro past-event-intro"><p class="eyebrow">UKKV Wien · {E({'hu':'Archívum','de':'Archiv','en':'Archive'}[code])}</p>
 <h1 id="past-heading">{section_label(title,'frame')}</h1><p>{E(description)}</p><p class="press-note">{E(note)}</p></div>
