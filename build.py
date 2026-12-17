@@ -1097,8 +1097,8 @@ def make_contact(code):
 <header class="site-header"><div class="shell head">
 <a class="brand" href="/{path}"><img src="/assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="languages" aria-label="HU / DE / EN">{switch}</nav>{site_navigation(code,nav)}</div></header>'''
-    foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
-{quick_links(code,'/',include_form=False)}'''
+    foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div>
+<div class="shell contact-footer-links">{quick_links(code,'/',include_form=False)}</div></footer>'''
     target=root/localized_paths[code]/'index.html'
     if target.exists() and generated_marker not in target.read_text(encoding="utf-8")[:160]:
         raise ValueError(f"Refusing to overwrite an existing contact page: {target}")
