@@ -4,6 +4,7 @@ import json
 import re
 from hashlib import sha256
 from urllib.parse import urlsplit
+from past_events import EVENTS
 
 root = Path(__file__).parent
 def asset_version(name):
@@ -19,6 +20,7 @@ langs = {'hu': ('','hu','Magyar'), 'de': ('de-at/','de-AT','Deutsch'), 'en': ('e
 nav_paths = {
  'home': '<path d="m3.5 10 8.5-6.5 8.5 6.5M6 9v11h12V9m-8 11v-6h4v6"/>',
  'what-we-do': '<path d="M4 20V8l8-5 8 5v12M4 20h16M8 20v-7m4 7v-7m4 7v-7"/>',
+ 'past-events': '<path d="M4 12a8 8 0 1 1 2.34 5.66M4 12V6m0 6h6m2-4v4l2.5 2.5"/>',
  'events': '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4m-7 6h2m2 0h2m-6 3h2"/>',
  'purpose': '<circle cx="12" cy="12" r="8"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/>',
  'projects': '<rect x="3.5" y="6" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 6V4m8 2V4m-7 11 2 2 4-4"/>',
@@ -636,7 +638,9 @@ def make(code):
         'de': ['Wer wir sind', 'Kunstbereiche', 'Kommende Veranstaltungen', project_titles[code], founder_titles[code], 'Presseberichte'],
         'en': ['Who we are', 'Artistic fields', 'Upcoming events', project_titles[code], founder_titles[code], 'Press coverage'],
     }[code]
-    navigation = section_navigation(code,zip(navanchors,navlabels), {'press': prefix+archive})
+    nav_items = list(zip(navanchors,navlabels))
+    nav_items.insert(3,('past-events', past_ui[code][0]))
+    navigation = section_navigation(code,nav_items, {'press': prefix+archive,'past-events':prefix+past_paths[code]})
     switch = language_switch(code, {k: v[0] for k,v in langs.items()}, prefix)
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
@@ -689,6 +693,7 @@ def make(code):
 <link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+<link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
 <header class="site-header"><div class="shell head">
@@ -711,7 +716,8 @@ def make(code):
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
 <div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'ESEMÉNYEK','de':'VERANSTALTUNGEN','en':'EVENTS'}[code])}</p>
 <h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
-<div class="events-calendar">{upcoming_event(code,prefix)}</div></div></section>
+<div class="events-calendar">{upcoming_event(code,prefix)}</div>
+<a class="source past-archive-entry" href="{prefix}{past_paths[code]}">{nav_icon("past-events")}{E(past_ui[code][0])}</a></div></section>
 <section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code,prefix)}
@@ -783,7 +789,7 @@ def make_archive(code):
 <header class="site-header"><div class="shell head">
 <a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
 <nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
-{site_navigation(code,section_navigation(code,[('home', home_label), ('events', upcoming_titles[code]), ('projects', project_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'people': prefix+path+'#people'}, project_base=prefix+path))}
+{site_navigation(code,section_navigation(code,[('home', home_label), ('events', upcoming_titles[code]), ('past-events', past_ui[code][0]), ('projects', project_titles[code]), ('people', founder_titles[code]), ('articles', pr[0]), ('documentation', refs['jump'])], {'home': prefix+path, 'events': prefix+path+'#events', 'past-events':prefix+past_paths[code], 'people': prefix+path+'#people'}, project_base=prefix+path))}
 </div></header>
 <main id="content">
 <section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
@@ -849,8 +855,8 @@ def make_founder(code, key):
     summary = local['intro']
     alternates = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{href(origin+founder_routes[key][k])}">\n' for k,(_,lang,_) in langs.items())
     switch = language_switch(code, founder_routes[key], prefix)
-    navigation = section_navigation(code, [('home',ui[8]), ('people',founder_titles[code]), ('press',ui[5])],
-      {'home':prefix+path,'people':prefix+path+'#people','press':prefix+archive_paths[code]})
+    navigation = section_navigation(code, [('home',ui[8]), ('people',founder_titles[code]), ('past-events',past_ui[code][0]), ('press',ui[5])],
+      {'home':prefix+path,'people':prefix+path+'#people','press':prefix+archive_paths[code],'past-events':prefix+past_paths[code]})
     numbers = {skey: i for i,skey in enumerate(record['sources'],1)}
     toc = ''.join(f'<li><a href="#{cid}">{E(heading)}</a></li>' for cid,heading,_,_ in local['chapters'])
     def chapter(row):
@@ -901,8 +907,101 @@ def make_founder(code, key):
     target.write_text(html+'\n',encoding='utf-8')
 
 
+past_paths = {'hu':'multbeli-esemenyek/', 'de':'de-at/vergangene-veranstaltungen/', 'en':'en/past-events/'}
+past_ui = {
+    'hu': ('Múltbéli események', 'Színpadon, kiállítóteremben és a városban: válogatás Hierholcz Anna és Bánhalmi Norbert korábbi programjaiból.', 'Az archívum az alapítók és szakmai közösségeik munkáját mutatja be. A megjelölt programok nem feltétlenül az UKKV saját rendezvényei.', 'Eredeti eseményoldal', 'Évek', 'További eseményarchívumok', 'Bécs', 'Főoldal'),
+    'de': ('Vergangene Veranstaltungen', 'Auf der Bühne, im Ausstellungsraum und in der Stadt: ausgewählte frühere Veranstaltungen mit Anna Hierholcz und Norbert Bánhalmi.', 'Das Archiv zeigt die Arbeit des Gründungsteams und seiner Projektgemeinschaften. Die genannten Veranstaltungen wurden nicht notwendigerweise vom UKKV organisiert.', 'Zur ursprünglichen Veranstaltungsseite', 'Jahre', 'Weitere Veranstaltungsarchive', 'Wien', 'Startseite'),
+    'en': ('Past events', 'On stage, in galleries and around the city: selected past events involving Anna Hierholcz and Norbert Bánhalmi.', 'This archive records work by the founders and their project communities. The events listed here were not necessarily organised by UKKV.', 'Original event page', 'Years', 'More event archives', 'Vienna', 'Home'),
+}
+past_months = {
+    'hu': 'január február március április május június július augusztus szeptember október november december'.split(),
+    'de': 'Jänner Februar März April Mai Juni Juli August September Oktober November Dezember'.split(),
+    'en': 'January February March April May June July August September October November December'.split(),
+}
+
+
+def past_date(code, iso):
+    year, month, *day = iso.split('-')
+    month = past_months[code][int(month)-1]
+    if not day:
+        return f'{year}. {month}' if code == 'hu' else f'{month} {year}'
+    if code == 'hu':
+        return f'{year}. {month} {int(day[0])}.'
+    separator = '. ' if code == 'de' else ' '
+    return f'{int(day[0])}{separator}{month} {year}'
+
+
+def make_past_events(code):
+    path, locale, _ = langs[code]
+    route = past_paths[code]
+    prefix = '../' * route.count('/')
+    canonical = origin+route
+    title,description,note,cta,years_label,sources_label,city,home = past_ui[code]
+    d = countries[code]
+    lang_index = {'hu':0, 'de':1, 'en':2}[code]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+past_paths[k])}">\n' for k,(_,other,_) in langs.items())
+    switch = language_switch(code, past_paths, prefix)
+    press_label = archive_ui[code][0]
+    navigation = section_navigation(code, [('home',home),('events',upcoming_titles[code]),('people',founder_titles[code]),('press',press_label)],
+                       {'home':prefix+path,'events':prefix+path+'#events','people':prefix+path+'#people','press':prefix+archive_paths[code]})
+    years = {}
+    for slug,start,end,person,icon,programme,venue,url,*local in sorted(EVENTS,key=lambda row: row[1],reverse=True):
+        event,role,summary = local[lang_index]
+        date = f'<time datetime="{start}">{E(past_date(code,start))}</time>'
+        if end:
+            date += f' <span aria-hidden="true">–</span> <time datetime="{end}">{E(past_date(code,end))}</time>'
+        place = 'Online' if venue == 'online' else f'{venue} · {city}'
+        founder = founder_name(code,person)
+        credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'
+        years.setdefault(start[:4],[]).append(f'''
+<li><article class="past-card" id="{slug}" aria-labelledby="{slug}-title">
+<p class="eyebrow">{motif(icon)}{E(programme)}</p>
+<p class="past-date">{date} · {E(place)}</p>
+<h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p>
+<p class="past-credit">{credit}</p>
+<a class="source" href="{href(url)}" aria-label="{href(cta + ': ' + event)}">{E(cta)}{arrow}</a>
+</article></li>''')
+    jumps = ''.join(f'<a href="#year-{year}">{year}</a>' for year in years)
+    sections = ''.join(f'<section class="past-year" id="year-{year}" aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
+    html = f'''<!doctype html>
+<html lang="{locale}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)} | UKKV Wien</title><meta name="description" content="{href(description)}">
+<link rel="canonical" href="{href(canonical)}">
+{alternates}<link rel="alternate" hreflang="x-default" href="{href(origin+past_paths["hu"])}">
+{brand_metadata(code,canonical,title+" | UKKV Wien",description,archive=True)}
+<link rel="icon" href="{prefix}assets/ukkv-favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
+<meta name="theme-color" content="#5c315e">
+<link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+<link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
+</head><body>
+<a class="skip" href="#content">{E(d["skip"])}</a>
+<header class="site-header"><div class="shell head">
+<a class="brand" href="{prefix}{path}"><img src="{prefix}assets/ukkv-monogram.svg" width="43" height="43" alt=""><span><strong>UKKV <i>Wien</i></strong><small>Ungarischer Kunst und Kultur Verein</small></span></a>
+<nav class="languages" aria-label="{E({'hu':'Nyelvek','de':'Sprachen','en':'Languages'}[code])}">{switch}</nav>
+{site_navigation(code,navigation)}</div></header>
+<main id="content"><section class="section press-section archive-page past-events" aria-labelledby="past-heading"><div class="shell">
+<a class="source archive-back" href="{prefix}{path}#events"><span aria-hidden="true">←</span> {E(upcoming_titles[code])}</a>
+<div class="section-intro past-event-intro"><p class="eyebrow">UKKV Wien · {E({'hu':'Archívum','de':'Archiv','en':'Archive'}[code])}</p>
+<h1 id="past-heading">{section_label(title,'frame')}</h1><p>{E(description)}</p><p class="press-note">{E(note)}</p></div>
+<nav class="past-jumps" aria-label="{href(years_label)}">{jumps}</nav>
+{sections}
+<nav class="past-archive-sources" aria-label="{href(sources_label)}">
+<a class="source" href="https://www.magyariskola.at/multbeli-esemenyek">{E({'hu':'Bécsi Magyar Iskola · eseményarchívum','de':'Wiener Ungarische Schule · Veranstaltungsarchiv','en':'Vienna Hungarian School · event archive'}[code])}{arrow}</a>
+<a class="source" href="{href({'hu':'https://exhibition.vipach.at/hu/','de':'https://exhibition.vipach.at/de/','en':'https://exhibition.vipach.at/'}[code])}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
+</nav></div></section></main>
+<footer><div class="shell foot"><div><img class="brand-lockup" src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="172" height="105" alt="{E(name)}"><p>{E(d['footer'])}</p></div><div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+{quick_links(code,prefix)}
+</body></html>'''
+    target = root / route / 'index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(html+'\n',encoding='utf-8')
+
+
 for code in langs:
     make(code)
+    make_past_events(code)
     make_archive(code)
     for key in founder_routes:
         make_founder(code,key)
@@ -910,6 +1009,7 @@ for code in langs:
 site_paths = (
     {k: p for k, (p, _, _) in langs.items()},
     archive_paths,
+    past_paths,
     *founder_routes.values(),
 )
 sitemap_rows = []

@@ -11,6 +11,7 @@
 - [Project directory](https://www.ukkv.at/en/#projects): existing independent offerings and planned projects; each project page provides its own participation details.
 - [Founders](https://www.ukkv.at/en/#people): Anna Hierholcz and Norbert Bánhalmi; professional sources are linked.
 - [Press archive](https://www.ukkv.at/en/press/): coverage of the founders' work and separate photography credits, not claims of UKKV authorship.
+- [Past events](https://www.ukkv.at/en/past-events/): a source-linked record of earlier community programmes and the founders’ credited roles.
 - [Sitemap](https://www.ukkv.at/sitemap.xml)
 
 ## Attribution boundaries
