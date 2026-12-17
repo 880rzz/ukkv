@@ -621,7 +621,7 @@ def office_address(code):
     email_label = {'hu':'Központi e-mail', 'de':'Zentrale E-Mail', 'en':'General enquiries'}[code]
     mail_icon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
     return (
-        f'<address class="office-address"><strong>{E(label)}</strong><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span></address>'
+        f'<address class="office-address"><strong>{E(label)}</strong><a class="footer-office-map" href="https://share.google/EyPcN0LddCmUdFeU8"><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span>{arrow}</a></address>'
         f'<a class="footer-office-email" href="mailto:office@ukkv.at">{mail_icon}'
         f'<span><small>{E(email_label)}</small><strong>office@ukkv.at</strong></span></a>'
     )
