@@ -1573,7 +1573,7 @@ main :is(.art-category,.project,.people article,.next-event,.archive-teasers art
   font-size:.82rem;line-height:1.3;font-weight:700;border-radius:var(--radius);
 }
 :is(.hero-button,.next-event .event-registration) { background:var(--turquoise);color:#28192e; }
-:is(.hero-button,.next-event .event-registration):hover { background:#a1faef;text-decoration:underline; }
+:is(.hero-button,.next-event .event-registration):hover { background-color:#a1faef;text-decoration:underline; }
 .quick-links summary,.quick-links summary:hover { background:var(--editorial-menu);color:var(--editorial-on-dark);border-color:rgb(var(--turquoise-rgb) / .44); }
 .quick-links summary > svg { color:var(--turquoise);width:1rem;height:1rem; }
 .reading-fold summary { color:var(--editorial-ink);font-size:.82rem;min-height:var(--editorial-control);padding:.32rem .62rem; }
