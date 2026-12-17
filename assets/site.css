@@ -1501,7 +1501,7 @@ body { background:#38213f; color:var(--editorial-on-dark); }
 }
 .hero .hero-horizon { color:var(--turquoise); }
 .hero .intro,.hero .intro strong { color:var(--editorial-on-dark); }
-main > section.section:is(#purpose,#projects,#people,#press,#events,#articles,#documentation),
+main > section.section:is(#purpose,#projects,#people,#press,#events,#articles,#documentation,.contact-section),
 main > section.art-categories {
   --line:var(--editorial-rule);
   --ink:var(--editorial-on-dark);
@@ -1522,7 +1522,7 @@ main > section:is(.section,.art-categories,#purpose,#people) :is(.section-intro,
 /* One light card treatment, taken from the press archive teaser. */
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .founder-interview,.quick-panel) {
+    .founder-interview,.quick-panel,.contact-section .contact-card) {
   --ink:var(--editorial-ink);--muted:var(--editorial-copy);--accent:#5c315e;--line:#cbbdce;
   --card-radius:10px;
   --frame-rail:color-mix(in srgb,var(--plum) 63%,#c4a9ca);
@@ -1536,7 +1536,7 @@ main .section#people .people article,
 .quick-panel { --card-position:absolute; }
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .founder-interview,.quick-panel)::before {
+    .founder-interview,.quick-panel,.contact-section .contact-card)::before {
   content:"";position:absolute;inset:0 auto 0 0;width:3px;
   border-radius:var(--card-radius) 0 0 var(--card-radius);
   background:linear-gradient(180deg,var(--frame-rail),transparent 92%);
@@ -1544,7 +1544,7 @@ main .section#people .people article,
 }
 :is(.art-category,.pillar-fold,.project,.people article,.press-list > li,.archive-teasers article,
     .gallery-reference,.mission-quote,.profile-participation,.profile-opening,.business,.next-event,
-    .founder-interview,.quick-panel)::after {
+    .founder-interview,.quick-panel,.contact-section .contact-card)::after {
   content:"";position:absolute;inset:0 0 auto auto;width:min(7rem,40%);height:5.2rem;
   aspect-ratio:auto;border:0;border-radius:0 var(--card-radius) 0 0;box-shadow:none;
   background:url("paper-contours.svg") right top / 190% auto no-repeat;opacity:.75;
