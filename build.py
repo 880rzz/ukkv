@@ -372,8 +372,8 @@ def expanded_profile(code, prefix):
 {reading_fold(reading_labels[code][0], detail)}
 </div>
 </header>
-<div class="profile-participation">
-<h3>{section_label(p['join'], 'people')}</h3>
+<div class="profile-participation" id="participation" aria-labelledby="participation-heading">
+<h3 id="participation-heading">{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
 </div>
 </div>'''
