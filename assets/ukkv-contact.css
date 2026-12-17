@@ -2,7 +2,7 @@
 /* Light plum and turquoise washes echo the rest of the site. Keep form controls solid. */
 .contact-section .contact-card,
 .quick-contact-body {
-  --form-art: url("paper-contours.svg") right top / min(45rem,92%) auto no-repeat;
+  --form-art: var(--geo-paper) right top / min(45rem,92%) auto no-repeat;
   background:
     var(--form-art),
     radial-gradient(ellipse at 100% 0%, #eee4f1 0%, transparent 62%),
@@ -179,7 +179,7 @@ body:has(.quick-contact[open]) { overflow:hidden; }
     padding:.75rem max(.85rem,env(safe-area-inset-right,0px))
             max(.65rem,env(safe-area-inset-bottom,0px)) max(.85rem,env(safe-area-inset-left,0px));
   }
-  .contact-section .contact-card,.quick-contact-body { --form-art:url("paper-contours.svg") right top / min(28rem,115%) auto no-repeat; }
+  .contact-section .contact-card,.quick-contact-body { --form-art:var(--geo-paper) right top / min(28rem,115%) auto no-repeat; }
   .quick-contact .contact-intro { margin-block-end:.55rem;font-size:.79rem;line-height:1.32; }
   .quick-contact .contact-fields { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto minmax(min-content,1fr);gap:.45rem .58rem; }
   .quick-contact .contact-fields label { grid-column:auto;font-size:.77rem;line-height:1.18;gap:.22rem; }
@@ -194,4 +194,17 @@ body:has(.quick-contact[open]) { overflow:hidden; }
 }
 @media(max-width:680px) and (max-height:650px) {
   .quick-contact .contact-card textarea { min-block-size:clamp(64px,12dvh,76px); }
+}
+
+
+/* Geometry stays on the form chrome, never on an input or a disabled submit action. */
+.quick-panel--contact .contact-launch,
+.quick-contact .contact-verify,
+.contact-section .contact-card .contact-verify {
+  background-image:var(--geo-paper);background-position:right center;
+  background-size:min(12rem,92%) auto;background-repeat:no-repeat;
+}
+.quick-contact .contact-submit:not(:disabled),
+.contact-section .contact-card .contact-submit:not(:disabled) {
+  background-size:min(15rem,100%) auto,auto;background-position:right center,center;
 }

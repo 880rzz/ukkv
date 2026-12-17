@@ -763,7 +763,7 @@ def make(code):
 <figure class="hero-art">
 <svg class="hero-ornament hero-ornament--spark" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11V5h6m10 0h6v6m0 10v6h-6m-10 0H5v-6m6-5h10m-5-5v10"/></svg>
 <svg class="hero-ornament hero-ornament--orbit" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true" focusable="false"><g transform="rotate(-32 16 16)"><ellipse cx="16" cy="16" rx="13" ry="5"/><path d="M10 15a6 6 0 1 1 12 0"/></g><circle cx="23" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>
-<img src="{prefix}assets/ukkv-logo.svg?v={logo_version}" width="1520" height="930" alt="{E(name)}"></figure>
+<img src="{prefix}assets/ukkv-hero-logo.svg?v={asset_version("ukkv-hero-logo.svg")}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 {art_categories(code)}
 <section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
