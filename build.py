@@ -840,6 +840,29 @@ def founder_card(code, key, prefix):
             f'<div class="references"><a class="source" href="{prefix}{founder_routes[key][code]}">{E(details_label)}{arrow}</a></div></article>')
 
 
+# Published work lines: Anna (maMUT team/contact pages) and Norbert (VIPACH imprint).
+founder_contacts = {
+    'anna': ('anna@ukkv.at', '+4367661950337', '+43 676 619 50337'),
+    'norbert': ('norbert@ukkv.at', '+4367761655592', '+43 677 616 55592'),
+}
+founder_contact_ui = {
+    'hu': ('Kapcsolat', 'E-mail', 'Telefon'),
+    'de': ('Kontakt', 'E-Mail', 'Telefon'),
+    'en': ('Contact', 'Email', 'Phone'),
+}
+
+
+def founder_contact(code, key):
+    email, tel, number = founder_contacts[key]
+    title, email_label, tel_label = founder_contact_ui[code]
+    return (f'<section class="founder-profile-contact" aria-labelledby="founder-contact-heading">'
+            f'<h2 id="founder-contact-heading" class="eyebrow">{E(title)}</h2>'
+            '<div class="founder-related founder-contact-links">'
+            f'<a class="source" href="mailto:{href(email)}"><span>{E(email_label)}:</span> {E(email)}</a>'
+            f'<a class="source" href="tel:{href(tel)}"><span>{E(tel_label)}:</span> {E(number)}</a>'
+            '</div></section>')
+
+
 def make_founder(code, key):
     route = founder_routes[key][code]
     path, locale, _ = langs[code]
@@ -878,6 +901,7 @@ def make_founder(code, key):
 <link rel="icon" href="{prefix}assets/ukkv-favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e"><link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+<link rel="stylesheet" href="{prefix}assets/founder-contact.css?v={asset_version('founder-contact.css')}">
 </head><body>
 <a class="skip" href="#content">{E(d['skip'])}</a>
 <header class="site-header"><div class="shell head">
@@ -891,6 +915,7 @@ def make_founder(code, key):
 <p class="eyebrow">{E(local['role'])}</p><h1>{E(full_name)}</h1>
 <p class="founder-subheading">{E(local['subtitle'])}</p>
 <p class="founder-dek">{emphasis(summary,code,profile=True)}</p>
+{founder_contact(code,key)}
 </div><figure class="founder-page-portrait"><img src="{prefix}assets/{key}.webp" width="432" height="434" alt="{E(full_name)}" fetchpriority="high" decoding="async"></figure>
 </header>
 <div class="shell founder-page-body">

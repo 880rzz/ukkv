@@ -1,0 +1,11 @@
+/* Contact links use the same outlined pattern as the founder navigation. */
+.founder-profile-contact { margin-top:1.35rem; }
+.founder-profile-contact .eyebrow {
+  margin-bottom:.45rem;font-size:.74rem;line-height:1.4;letter-spacing:.13em;
+}
+.founder-contact-links .source {
+  min-height:44px;max-width:100%;display:inline-flex;flex-wrap:wrap;align-items:center;
+  gap:.25rem .4rem;color:var(--editorial-on-dark);font-style:normal;overflow-wrap:anywhere;
+}
+.founder-contact-links .source span { color:var(--turquoise);font-weight:650; }
+.founder-contact-links .source:focus-visible { outline:2px solid var(--turquoise);outline-offset:3px; }
