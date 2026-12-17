@@ -20,47 +20,35 @@
   notice.hidden=true;
 
   const view=form.closest('.quick-contact');
-  const panel=view?.closest('.quick-panel');
-  const dock=panel?.closest('.quick-links');
-  const options=panel?.querySelector('.quick-panel-options');
-  const launcher=options?.querySelector('.contact-launch');
+  const dock=view?.closest('.quick-links');
+  const panel=dock?.querySelector('.quick-panel');
+  const launcher=panel?.querySelector('.contact-launch');
   const heading=view?.querySelector('h2');
   const close=view?.querySelector('.quick-contact-close');
-  if (dock&&options&&launcher&&heading&&close) {
+  const surface=view?.querySelector('.quick-contact-body');
+  if (dock&&launcher&&heading&&close&&surface&&typeof view.showModal==='function') {
     launcher.setAttribute('aria-controls',view.id);
     launcher.setAttribute('aria-expanded','false');
-    function switchView(show, restore=true) {
-      view.hidden=!show;
-      options.hidden=show;
-      dock.toggleAttribute('data-contact-form-open',show);
-      launcher.setAttribute('aria-expanded',String(show));
-      panel.scrollTop=0;
-      if (restore) (show ? heading : launcher).focus({preventScroll:true});
+    launcher.setAttribute('aria-haspopup','dialog');
+    function restoreOptions() {
+      dock.removeAttribute('data-contact-form-open');
+      launcher.setAttribute('aria-expanded','false');
+      if (dock.open) launcher.focus({preventScroll:true});
     }
     launcher.addEventListener('click',e=>{
-      if (e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      if (e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!dock.open||view.open) return;
+      try { view.showModal(); } catch { return; }
       e.preventDefault();
-      switchView(true);
+      dock.setAttribute('data-contact-form-open','');
+      launcher.setAttribute('aria-expanded','true');
+      surface.scrollTop=0;
+      heading.focus({preventScroll:true});
     });
-    close.addEventListener('click',()=>switchView(false));
-    dock.addEventListener('toggle',()=>{ if (!dock.open&&!view.hidden) switchView(false,false); });
-    dock.addEventListener('keydown',e=>{
-      if (view.hidden||e.defaultPrevented) return;
-      if (e.key==='Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        switchView(false);
-        return;
-      }
-      if (e.key!=='Tab'||!matchMedia('(max-width:680px)').matches) return;
-      const targets=[...view.querySelectorAll('button:not(:disabled), select:not(:disabled), input:not([type=hidden]), textarea:not(:disabled), a[href], summary, iframe')]
-        .filter(el=>el.tabIndex>=0&&el.getClientRects().length);
-      const target=e.shiftKey ? targets.at(-1) : targets[0];
-      if (target&&((e.shiftKey&&document.activeElement===heading)||document.activeElement===(e.shiftKey ? targets[0] : targets.at(-1)))) {
-        e.preventDefault();
-        target.focus();
-      }
-    });
+    close.addEventListener('click',()=>view.close());
+    // Leave Escape to the native dialog instead of closing the underlying news dock.
+    view.addEventListener('keydown',e=>{ if (e.key==='Escape') e.stopPropagation(); });
+    view.addEventListener('close',restoreOptions);
+    dock.addEventListener('toggle',()=>{ if (!dock.open&&view.open) view.close(); });
   }
 
   function fail() {

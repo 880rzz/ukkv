@@ -114,10 +114,12 @@
 <ul><li><a href="https://wa.me/4367761655592" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.9 7.9 0 0 1-8 7.8 8.3 8.3 0 0 1-3.2-.6L4 20l1.2-4.1A7.6 7.6 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M9 11.5h6"/></svg><span>Bánhalmi Norbert<small>WhatsApp</small></span><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="https://wa.me/4367761950337" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.9 7.9 0 0 1-8 7.8 8.3 8.3 0 0 1-3.2-.6L4 20l1.2-4.1A7.6 7.6 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M9 11.5h6"/></svg><span>Hierholcz Anna<small>WhatsApp</small></span><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
 <li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg><span>Cím és térkép<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
 </ul>
-</div><section class="quick-contact" id="quick-contact-form" aria-labelledby="quick-contact-title" hidden>
-<div class="quick-contact-head"><h2 id="quick-contact-title" tabindex="-1">Kapcsolatfelvételi űrlap</h2>
-<button class="quick-contact-close" type="button" aria-label="Vissza az elérhetőségekhez"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-<div class="contact-card">
+</div></div><dialog class="quick-contact" id="quick-contact-form" aria-labelledby="quick-contact-title">
+<header class="quick-contact-head">
+<div class="quick-contact-title"><span class="quick-contact-symbol"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.9 7.9 0 0 1-8 7.8 8.3 8.3 0 0 1-3.2-.6L4 20l1.2-4.1A7.6 7.6 0 0 1 4 11.5a8 8 0 0 1 16 0Z"/><path d="M9 11.5h6"/></svg></span>
+<div><p class="quick-contact-kicker">UKKV Wien</p><h2 id="quick-contact-title" tabindex="-1">Kapcsolatfelvételi űrlap</h2></div></div>
+<button class="quick-contact-close" type="button" aria-label="Vissza az elérhetőségekhez"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+<div class="quick-contact-body"><div class="contact-card">
 <p class="contact-intro">E-mailben visszaigazoljuk az üzeneted. Nézd meg a levélszemét mappát is.</p><p class="contact-notice" id="contact-unavailable">Az űrlap jelenleg nem küld üzenetet. Közvetlenül itt érhetsz el minket:</p>
 <form method="post" class="ukkv-contact-form" aria-label="Írj nekünk" aria-describedby="contact-privacy"
   data-loading="Az ellenőrzés betöltése…" data-verified="Az ellenőrzés sikerült. Elküldheted az üzeneted." data-error="Az ellenőrzés megszakadt. Próbáld újra, vagy írj közvetlenül az irodának.">
@@ -137,11 +139,9 @@
   <button type="submit" class="contact-submit" disabled>Üzenet küldése</button>
 </div>
 </fieldset></form>
-<p class="contact-direct">Közvetlen e-mail: <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>
-<details class="contact-privacy"><summary>Adatkezelés</summary><p class="contact-note" id="contact-privacy">Az adatokat az UKKV Wien az üzeneted kezelésére használja. Az űrlap a Google Apps Script segítségével küldi a levelet, a Cloudflare Turnstile a visszaélések ellen védi a beküldést. Kérjük, ne adj meg érzékeny adatot.</p></details></div>
-<a class="contact-page-link" href="/kapcsolat/">Űrlap megnyitása külön oldalon</a>
-</section></div></details>
-<link rel="stylesheet" href="./assets/ukkv-contact.css?v=f5aad1c2fd"><script defer src="./assets/ukkv-contact-config.js?v=ac52fab781"></script><script defer src="./assets/ukkv-contact.js?v=3962897cdf"></script>
+<div class="contact-footnote"><p class="contact-direct">Közvetlen e-mail: <a href="mailto:office@ukkv.at">office@ukkv.at</a></p><details class="contact-privacy"><summary>Adatkezelés</summary><p class="contact-note" id="contact-privacy">Az adatokat az UKKV Wien az üzeneted kezelésére használja. Az űrlap a Google Apps Script segítségével küldi a levelet, a Cloudflare Turnstile a visszaélések ellen védi a beküldést. Kérjük, ne adj meg érzékeny adatot.</p></details></div></div></div>
+</dialog></details>
+<link rel="stylesheet" href="./assets/ukkv-contact.css?v=ef3641b9e2"><script defer src="./assets/ukkv-contact-config.js?v=ac52fab781"></script><script defer src="./assets/ukkv-contact.js?v=048f2f13f2"></script>
 <script defer src="./assets/quick-links.js"></script>
 <script defer src="./assets/motion.js?v=330639dd3a"></script>
 <script defer src="./assets/menu.js?v=4323ecbc51"></script>
