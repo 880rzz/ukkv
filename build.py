@@ -11,6 +11,7 @@ def asset_version(name):
     return sha256((root / 'assets' / name).read_bytes()).hexdigest()[:10]
 
 style_version = asset_version("site.css")
+bridge_style_version = asset_version("cultural-bridge.css")
 logo_version = asset_version("ukkv-logo.svg")
 urls = ('https://www.musicaltarsulat.at/', 'https://www.vipach.at/', 'https://www.becsiszelet.at/', 'https://www.diaszporaterkep.hu/')
 config = json.loads((root / 'links.json').read_text()) if (root / 'links.json').exists() else {}
@@ -693,6 +694,7 @@ def make(code):
 <link rel="apple-touch-icon" href="{prefix}assets/ukkv-apple-touch-180.png" sizes="180x180">
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
+<link rel="stylesheet" href="{prefix}assets/cultural-bridge.css?v={bridge_style_version}">
 <link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
