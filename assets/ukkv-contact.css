@@ -208,3 +208,5 @@ body:has(.quick-contact[open]) { overflow:hidden; }
 .contact-section .contact-card .contact-submit:not(:disabled) {
   background-size:min(15rem,100%) auto,auto;background-position:right center,center;
 }
+
+.contact-section .contact-card,.quick-contact-body { --form-art:var(--topic-art,var(--topic-dialogue)) right top / min(61%,29rem) auto no-repeat; }
