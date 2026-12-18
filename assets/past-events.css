@@ -35,4 +35,4 @@ main > section:is(.section,.art-categories,#purpose,#people).past-events .past-e
 .past-cover figcaption {margin-top:.35rem;color:var(--editorial-copy);font-size:.75rem;line-height:1.4;}
 @media(max-width:680px) {.past-events .past-grid {grid-template-columns:minmax(0,1fr);}}
 
-.past-events .past-event-intro { background:var(--topic-art) right top / min(62%,29rem) auto no-repeat,linear-gradient(133deg,#34203d,#58335e 72%,#684b72); }
+.past-events .past-event-intro { background:var(--topic-unique,var(--topic-art)) right top / min(62%,29rem) auto no-repeat,linear-gradient(133deg,#34203d,#58335e 72%,#684b72); }

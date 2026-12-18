@@ -69,16 +69,18 @@ TEXT = {
 def privacy_link(code, label=None):
     return f'<a class="source" href="/{ROUTES[code]}">{E(label or LABELS[code])}</a>'
 
-def render_trust(code, heading_icon, address):
+def render_trust(code, heading_icon, address, topic_mark):
     t = TEXT[code]
     identity, explanation = t['identity']
     channels, channel_copy = t['channels']
     contacts = ''.join(f'<li><strong>{E(project)}</strong>: <a href="mailto:{E(email)}">{E(email)}</a></li>' for project,email in PROJECT_CONTACTS)
-    sections = ''.join(f'<section><h2>{E(q)}</h2><p>{E(a)}</p></section>' for q,a in t['blocks'])
+    section_families = ("privacy","dialogue","archive","privacy","network","privacy","privacy","privacy")
+    sections = ''.join(f'<section{topic_mark(f"legal-clause-{i+1}",section_families[i % len(section_families)])}><h2>{E(q)}</h2><p>{E(a)}</p></section>'
+                       for i,(q,a) in enumerate(t['blocks']))
     providers = ''.join(f'<li><a href="{E(url)}" rel="noopener noreferrer">{E(label)}</a></li>' for label,url in PROVIDER_LINKS)
-    return f'''<section class="section"><div class="shell">
+    return f'''<section class="section legal-section"{topic_mark("legal-page","privacy")}><div class="shell">
 <div class="section-intro"><p class="eyebrow">UKKV Wien</p><h1>{E(LABELS[code])}</h1><p>{E(t['summary'])}</p></div>
-<article class="card legal-copy"><section><h2>{heading_icon}{E(identity)}</h2><p><strong>{E(NAME)}</strong></p><p>{E(t['status'])}</p><p>{E(explanation)}</p>{address}</section>
-<section><h2>{E(channels)}</h2><p>{E(channel_copy)}</p><ul>{contacts}</ul></section>{sections}
-<section><h2>{E(t['sources'])}</h2><ul>{providers}</ul></section></article></div></section>'''
+<article class="card legal-copy"{topic_mark("legal-overview","privacy")}><section{topic_mark("legal-identity","network")}><h2>{heading_icon}{E(identity)}</h2><p><strong>{E(NAME)}</strong></p><p>{E(t['status'])}</p><p>{E(explanation)}</p>{address}</section>
+<section{topic_mark("legal-channels","dialogue")}><h2>{E(channels)}</h2><p>{E(channel_copy)}</p><ul>{contacts}</ul></section>{sections}
+<section{topic_mark("legal-sources","archive")}><h2>{E(t['sources'])}</h2><ul>{providers}</ul></section></article></div></section>'''
 
