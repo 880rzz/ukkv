@@ -1,0 +1,48 @@
+/* Each project inbox stays available when its description is collapsed. */
+.project-card-shell {
+  min-inline-size: 0;
+}
+.project-card-shell > .project-fold {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  border-block-end: 0;
+}
+.project-mail-row {
+  display: flex;
+  padding: .2rem clamp(.85rem, 1.8vw, 1.35rem) .35rem;
+  border: 1px solid var(--line);
+  border-end-start-radius: 8px;
+  border-end-end-radius: 8px;
+  background: var(--white);
+}
+.project-email {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: #145954;
+  font-size: clamp(.86rem, .81rem + .19vw, .98rem);
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.project-email span {
+  overflow-wrap: anywhere;
+}
+.project-email-icon {
+  flex: 0 0 1.125rem;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  color: #19776f;
+}
+.project-email:hover span {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.project-email:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
