@@ -561,6 +561,7 @@ motifs={
  'spark':'<path d="M12 2.8c.65 5.55 3.65 8.55 9.2 9.2-5.55.65-8.55 3.65-9.2 9.2-.65-5.55-3.65-8.55-9.2-9.2 5.55-.65 8.55-3.65 9.2-9.2Z"/>',
  'frame':'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 5.3-5.1 3.3 3.5 2.8-2.5 4.7 4.6"/><circle cx="15.3" cy="9" r="1"/>',
  'quote':'<path d="M4.6 12.2c0-3.6 2-6 5-7.3M4.6 12.2H10v5.3H4.6zM14 12.2c0-3.6 2-6 5-7.3M14 12.2h5.4v5.3H14z"/>',
+ 'mail':'<rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="m4.5 7.5 7.5 5.3 7.5-5.3"/>',
  'stage':'<path d="M4 19h16M6 17V6h12v11M6 6c1 4.5 3.2 7 6 8 2.8-1 5-3.5 6-8"/>',
  'camera':'<path d="M3.5 8h4l1.5-2h6l1.5 2h4v11h-17z"/><circle cx="12" cy="13.5" r="3.2"/>',
  'paper':'<path d="M5 4h11l3 3v13H5zM15.5 4.5V8H19M8 11h8m-8 3h8m-8 3h5"/>',
@@ -570,6 +571,16 @@ motifs={
 
 def motif(name, css='line-motif'):
     return f'<svg class="{css}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{motifs[name]}</svg>'
+
+def project_email(address, project, code):
+    label = {
+        'hu': f'{address} – e-mail a következő projekthez: {project}',
+        'de': f'{address} – E-Mail an {project}',
+        'en': f'{address} – email {project}',
+    }[code]
+    return (f'<a class="project-email" href="mailto:{href(address)}" aria-label="{href(label)}">'
+            f'{motif("mail", "project-email-icon")}<span>{E(address)}</span></a>')
+
 
 important={
  'hu': ('őshonos magyar közösségét','magyar diaszpórát','bécsi alkotók','alkotni, tanulni és találkozni','nem kell magyarul beszélni','település szerint','közös alkotás része','közösségi feladatokhoz','új közönséghez','kortárs fotográfiai','művészeti nevelés','digitális közösségi','Flickr'),
@@ -736,13 +747,12 @@ def make(code):
             link += f'<a class="source" href="{href(exhibitions_url)}" hreflang="{locale}">{E(exhibitions_label)}{arrow}</a>'
         paragraphs = ''.join(f'<p>{emphasis(text,code,profile=True)}</p>' for text in project_details[code][i])
         _, inbox = PROJECT_CONTACTS[i]
-        link += f'<a class="source" href="mailto:{E(inbox)}">{E(inbox)}</a>'
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
         fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}">{vipach_film(prefix,code)}<details data-project-details>' if i==1
                      else f'<details class="project project-fold" id="project-{i+1}">')
         fold_end = '</details></article>' if i==1 else '</details>'
-        projects.append(f'{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p class="project-detail-lead">{emphasis(note,code)}</p>{paragraphs}<div class="project-actions">{link}</div></div>{fold_end}')
+        projects.append(f'<div class="project-card-shell">{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p class="project-detail-lead">{emphasis(note,code)}</p>{paragraphs}<div class="project-actions">{link}</div></div>{fold_end}<div class="project-mail-row">{project_email(inbox,title,code)}</div></div>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
     norbi_name='Bánhalmi Norbert' if code=='hu' else 'Norbert Bánhalmi'
     anna_source=config.get('team',{}).get(slug,'https://www.musicaltarsulat.at/tarsulat')
@@ -761,6 +771,7 @@ def make(code):
 <meta name="theme-color" content="#5c315e">
 <link rel="stylesheet" href="{prefix}assets/site.css?v={style_version}">
 <link rel="stylesheet" href="{prefix}assets/cultural-bridge.css?v={bridge_style_version}">
+<link rel="stylesheet" href="{prefix}assets/project-contacts.css?v={asset_version('project-contacts.css')}">
 <link rel="stylesheet" href="{prefix}assets/past-events.css?v={asset_version("past-events.css")}">
 </head><body>
 <a class="skip" href="#content">{E(d["skip"])}</a>
@@ -791,7 +802,7 @@ def make(code):
 <section class="section section-projects" id="projects"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
 <div class="split"><h2>{section_label(d['projects_title'], 'frame')}</h2><p>{emphasis(d['projects_intro'], code, profile=True)}</p></div></div>
 <div class="projects">{''.join(projects)}</div>
-<aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p></div></aside>
+<aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p>{project_email("business@ukkv.at","VIPACH for Business",code)}</div></aside>
 </div></section>
 <section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
