@@ -675,6 +675,19 @@ def quick_links(code, prefix, include_form=True):
         f'<li><a href="https://wa.me/{phone}" target="_blank" rel="noopener noreferrer">{bubble}<span>{E(person)}<small>WhatsApp</small></span>{arrow}</a></li>'
         for person, phone in people
     )
+    community_title, vipach_group, musical_group = {
+        'hu': ('Facebook-közösségek', 'VIPACH fotóközösség', 'Bécsi Magyar Musical Társulat'),
+        'de': ('Facebook-Communitys', 'VIPACH-Fotocommunity', 'Ungarisches Musicalensemble Wien'),
+        'en': ('Facebook communities', 'VIPACH photography community', 'Vienna Hungarian Musical Company'),
+    }[code]
+    communities = (
+        ('https://www.facebook.com/groups/vipach', vipach_group, 'camera'),
+        ('https://www.facebook.com/groups/musicaltarsulat', musical_group, 'stage'),
+    )
+    community_links = ''.join(
+        f'<li><a href="{href(url)}" target="_blank" rel="noopener noreferrer">{motif(icon)}<span>{E(group)}</span>{arrow}</a></li>'
+        for url, group, icon in communities
+    )
     with_form = contact_active and include_form
     panel_classes = 'quick-panel quick-panel--contact' if with_form else 'quick-panel'
     launch, contact_form = render_popup(code, bubble) if with_form else ('', '')
@@ -690,6 +703,10 @@ def quick_links(code, prefix, include_form=True):
 <ul>{links}
 <li><a href="https://share.google/TSLPUZDTeayfkx1oy" target="_blank" rel="noopener noreferrer">{map_pin}<span>{E(map_label)}<small>Schwedenplatz 2 / Laurenzerberg 5, 1010 Wien</small></span>{arrow}</a></li>
 </ul>
+<section class="quick-communities"{topics.mark("quick-community", "network")} aria-labelledby="quick-community-heading">
+<h2 id="quick-community-heading">{E(community_title)}</h2>
+<ul>{community_links}</ul>
+</section>
 </div></div>{contact_form}</details>
 {assets}<script defer src="{prefix}assets/quick-links.js"></script>
 <script defer src="{prefix}assets/motion.js?v={asset_version('motion.js')}"></script>
