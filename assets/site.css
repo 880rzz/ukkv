@@ -2114,3 +2114,36 @@ a.source:not([href^="http"],[href^="//"]) > svg:has(path[d^="M3.3 12.7"]) { disp
 :is(.legal-copy > section,.past-year,.founder-related[data-topic-block],.profile-chapter[data-topic-block],.profile-path[data-topic-block]) {
   background:var(--topic-unique) right top / min(46%,19rem) auto no-repeat;
 }
+
+/* Community links are visually separate from direct contact and the form. */
+.quick-communities {
+  margin-block-start:.45rem;
+  padding:.55rem .24rem .22rem;
+  border-block-start:1px solid #d5c8d8;
+  border-radius:0 0 var(--radius) var(--radius);
+  background:var(--topic-unique) right top / min(78%,14rem) auto no-repeat,
+             linear-gradient(132deg,rgb(244 237 246 / .72),rgb(222 244 240 / .68));
+}
+.quick-communities h2 {
+  margin:.04rem .35rem .25rem;
+  color:#53345b;
+  font:700 .74rem/1.35 var(--font-ui);
+  letter-spacing:.04em;
+}
+.quick-panel .quick-communities a {
+  min-block-size:44px;
+  min-height:44px;
+  gap:.52rem;
+  padding:.38rem .35rem;
+  color:#402744;
+  font-size:.83rem;
+  text-decoration:none;
+}
+.quick-panel .quick-communities a:focus-visible { outline:2px solid #55305e; outline-offset:-2px; }
+.quick-communities .line-motif { inline-size:1.15rem; block-size:1.15rem; }
+.quick-communities a > svg:last-child { inline-size:.78rem; block-size:.78rem; }
+@media (forced-colors:active) {
+  .quick-communities { border-color:CanvasText; }
+  .quick-communities h2,.quick-panel .quick-communities a { color:LinkText; }
+  .quick-panel .quick-communities a:focus-visible { outline-color:Highlight; }
+}
