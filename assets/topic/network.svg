@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230">
+  <defs><linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".32" stop-color="#fff" stop-opacity=".46"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".81"/></linearGradient><mask id="veil"><rect width="420" height="230" fill="url(#fade)"/></mask></defs>
+  <g mask="url(#veil)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M176 178 222 136 291 159 343 96 385 124m-163 12 23-63 63-26 35 49m-52 63 23 49 71-84m-140-51 46 86M176 178l138 30" stroke="#92619d" opacity=".27"/>
+    <path d="M176 178a5 5 0 1 1 0 .1m46-42a8 8 0 1 1 0 .1m23-63a5 5 0 1 1 0 .1m63-26a6 6 0 1 1 0 .1m35 49a8 8 0 1 1 0 .1m42 28a6 6 0 1 1 0 .1m-94 35a10 10 0 1 1 0 .1m23 49a6 6 0 1 1 0 .1" stroke="#22958b" opacity=".26"/>
+  </g>
+</svg>

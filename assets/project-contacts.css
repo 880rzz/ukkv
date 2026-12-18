@@ -38,7 +38,7 @@
   color: #19776f;
 }
 .project-email:hover span {
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: .24em;
 }
 .project-email:focus-visible {
