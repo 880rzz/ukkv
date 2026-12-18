@@ -1894,14 +1894,12 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 /* The shared footer's office address is distinct from individual founder contacts. */
 .foot .footer-office-email {
   display:inline-flex;align-items:center;gap:.72rem;max-inline-size:100%;min-block-size:44px;
-  margin-block-start:.9rem;padding:.38rem .74rem;border:1px solid rgb(var(--turquoise-rgb) / .42);
-  border-radius:var(--radius);color:var(--editorial-on-dark);text-decoration:none;
+  color:var(--editorial-on-dark);text-decoration:none;
 }
 .foot .footer-office-email svg { flex:none;color:var(--turquoise); }
 .foot .footer-office-email span { display:grid;gap:.1rem;min-inline-size:0;line-height:1.3; }
 .foot .footer-office-email small { color:var(--editorial-soft);font-size:.72rem; }
 .foot .footer-office-email strong { font-size:.88rem;font-weight:650;overflow-wrap:anywhere; }
-.foot .footer-office-email:hover { border-color:var(--turquoise); }
 .foot .footer-office-email:focus-visible { outline:2px solid var(--turquoise);outline-offset:3px; }
 
 /* The venue address links to the association's Google listing. */
@@ -1915,7 +1913,7 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 
 /* Small-scale accents on controls, leaving their labels and native focus states intact. */
 :is(.hero .hero-button,.profile-overview .profile-links a,.founder-related .source,
-    .foot .footer-office-email,.site-menu-toggle:is(:hover,:focus-visible,[aria-expanded="true"])) {
+    .site-menu-toggle:is(:hover,:focus-visible,[aria-expanded="true"])) {
   --control-geometry:var(--geo-plum);
 }
 :is(.event-registration,.reading-fold > summary,.people .references > a,
@@ -1923,7 +1921,7 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
   --control-geometry:var(--geo-paper);
 }
 :is(.hero .hero-button,.profile-overview .profile-links a,.founder-related .source,
-    .foot .footer-office-email,.site-menu-toggle:is(:hover,:focus-visible,[aria-expanded="true"]),
+    .site-menu-toggle:is(:hover,:focus-visible,[aria-expanded="true"]),
     .event-registration,.reading-fold > summary,.people .references > a,
     .quick-panel a,.quick-panel .contact-launch,.vipach-film-close) {
   background-image:var(--control-geometry);
@@ -2076,7 +2074,7 @@ a { text-decoration:none; }
 a.source:not([href^="http"],[href^="//"]) { font-style:normal; }
 a.source:not([href^="http"],[href^="//"]) > svg:has(path[d^="M3.3 12.7"]) { display:none; }
 
-/* Footer prose has its own rhythm and controls read as controls at any width. */
+/* Footer navigation is text-first, with separate rows and no button surfaces. */
 .foot { align-items:start;gap:clamp(1.35rem,4vw,3rem); }
 .foot > :last-child { display:grid;justify-items:start;gap:.70rem;min-inline-size:0; }
 .foot > :last-child > p { margin:0; }
@@ -2084,14 +2082,17 @@ a.source:not([href^="http"],[href^="//"]) > svg:has(path[d^="M3.3 12.7"]) { disp
 .foot .footer-video-privacy { margin:0; }
 .foot .footer-video-privacy > p { margin-block:.55rem .2rem; }
 .foot :is(.footer-office-map,.footer-office-email,.source,.footer-video-privacy > summary) {
-  display:inline-flex;align-items:center;gap:.62rem;min-block-size:44px;
-  margin:0;padding:.48rem .74rem;max-inline-size:100%;
-  border:1px solid rgb(var(--turquoise-rgb) / .64);border-radius:8px;
-  background-color:rgb(17 4 25 / .22);color:var(--paper);
+  display:inline-flex;align-items:center;gap:.55rem;min-block-size:44px;
+  margin:0;padding:.3rem 0;max-inline-size:100%;
+  border:0;border-radius:0;background:none;color:var(--paper);
   line-height:1.42;text-decoration:none;
 }
 .foot :is(.footer-office-map,.footer-office-email,.source,.footer-video-privacy > summary):is(:hover,:focus-visible) {
-  background-color:rgb(var(--turquoise-rgb) / .13);border-color:var(--turquoise);color:var(--paper);
+  color:var(--turquoise);
+}
+.foot .source::after {
+  content:"";flex:none;inline-size:.43em;block-size:.43em;
+  border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg);
 }
 .foot :is(.footer-office-map,.footer-office-email,.source,.footer-video-privacy > summary):focus-visible {
   outline:2px solid var(--turquoise);outline-offset:3px;
