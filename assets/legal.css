@@ -1,0 +1,17 @@
+.legal-copy {
+  max-inline-size: 74ch;
+  padding: clamp(1.25rem, 3.8vw, 2.5rem);
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: url('./geometry-paper.svg') right top / min(36rem, 100%) auto no-repeat, #fff;
+  border-radius: 10px;
+}
+.legal-copy > section + section {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.legal-copy h2 { font-size: clamp(1.05rem,2.1vw,1.35rem); line-height: 1.35; }
+.legal-copy h2 svg { inline-size: 1.1em; block-size: 1.1em; vertical-align: -.16em; margin-inline-end: .45em; }
+.legal-copy p, .legal-copy li { line-height: 1.65; }
+.legal-copy a { overflow-wrap: anywhere; text-underline-offset: .18em; }
+.legal-copy .footer-office-email { width: fit-content; }

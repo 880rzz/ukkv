@@ -1,5 +1,6 @@
 """One contact form for the shared floating panel and the full-width routes."""
 from html import escape as E
+from public_trust import OFFICE, FORM_LABELS, privacy_link
 
 texts = {
  'hu': ('kapcsolat','Kapcsolat','Írj nekünk','Válaszd ki, kinek és melyik projekt kapcsán írsz. Az üzenet elküldéséről automatikus visszaigazolást küldünk. Ha nem találod, ellenőrizd a levélszemét mappát is.','Címzett','Projekt','A megkeresés célja','Név','E-mail-cím','Üzenet','Üzenet küldése','Kérjük, válassz','Központi iroda','Hierholcz Anna','Bánhalmi Norbert','Egyéb','Tájékoztatás','Esemény vagy részvétel','Tagság vagy önkéntesség','Együttműködés vagy támogatás','Sajtó','Az űrlap jelenleg nem küld üzenetet. Közvetlenül itt érhetsz el minket:','Az adatokat az UKKV Wien az üzeneted kezelésére használja. Az űrlap a Google Apps Script segítségével küldi a levelet, a Cloudflare Turnstile a visszaélések ellen védi a beküldést. Kérjük, ne adj meg érzékeny adatot.','Főoldal'),
@@ -30,11 +31,11 @@ def render_form(lang, compact=False):
                    'de':'Wir bestätigen Ihre Nachricht per E-Mail. Prüfen Sie auch den Spam-Ordner.',
                    'en':'We’ll confirm by email. Please check your spam folder too.'}[lang]
     direction=f'<p class="contact-intro">{E(compact_intro)}</p>' if compact else ''
-    privacy_note = f'<p class="contact-note" id="contact-privacy">{E(privacy)}</p>'
+    privacy_note = f'<p class="contact-note" id="contact-privacy">{E(privacy)} {privacy_link(lang, FORM_LABELS[lang])}</p>'
     if compact:
         privacy_label={'hu':'Adatkezelés','de':'Datenschutz','en':'Privacy'}[lang]
         privacy_note=f'<details class="contact-privacy"><summary>{E(privacy_label)}</summary>{privacy_note}</details>'
-    footnote=f'<p class="contact-direct">{E(direct)} <a href="mailto:office@ukkv.at">office@ukkv.at</a></p>{privacy_note}'
+    footnote=f'<p class="contact-direct">{E(direct)} <a href="mailto:{E(OFFICE)}">{E(OFFICE)}</a></p>{privacy_note}'
     if compact:
         footnote=f'<div class="contact-footnote">{footnote}</div>'
     return f"""<div class="contact-card">
@@ -75,13 +76,13 @@ def render_popup(lang, icon):
 </dialog>"""
     )
 
-def render_contact(lang,shared_header,shared_footer,style_version,origin,assets):
+def render_contact(lang,shared_header,shared_footer,style_version,origin,assets,description,metadata):
     _,title,heading,intro,*_=texts[lang]
     base=origin.rstrip("/")
     alternates=''.join(f'<link rel="alternate" hreflang="{locale}" href="{E(base+routes[k])}">' for k,locale in langs.items())
     canonical=base+routes[lang]
     return f"""<!doctype html>{generated_marker}
-<html lang="{langs[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)} | UKKV Wien</title><link rel="canonical" href="{E(canonical)}">{alternates}<link rel="alternate" hreflang="x-default" href="{E(base+routes['hu'])}"><link rel="icon" href="/assets/ukkv-favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#5c315e"><link rel="stylesheet" href="/assets/site.css?v={style_version}">{assets}</head><body>
+<html lang="{langs[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)} | UKKV Wien</title><meta name="description" content="{E(description)}">{metadata}<link rel="canonical" href="{E(canonical)}">{alternates}<link rel="alternate" hreflang="x-default" href="{E(base+routes['hu'])}"><link rel="icon" href="/assets/ukkv-favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#5c315e"><link rel="stylesheet" href="/assets/site.css?v={style_version}">{assets}</head><body>
 {shared_header}
 <main id="content"><section class="section contact-section"><div class="shell"><div class="section-intro contact-heading"><p class="eyebrow">{E(title)} · UKKV Wien</p><h1>{E(heading)}</h1><p>{E(intro)}</p></div>
 {render_form(lang)}</div></section></main>

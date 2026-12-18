@@ -5,6 +5,7 @@ import re
 from hashlib import sha256
 from urllib.parse import urlsplit
 from past_events import EVENTS
+from public_trust import NAME, OFFICE, PROJECT_CONTACTS, ROUTES as trust_routes, LABELS as trust_labels, TEXT as trust_text, privacy_link, render_trust
 from contact_pages import generated_marker, render_contact, render_popup, routes as contact_routes
 
 root = Path(__file__).parent
@@ -164,7 +165,7 @@ def art_categories(code):
     return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://www.ukkv.at/').rstrip('/')+'/'
-name = 'Ungarischer Kunst und Kultur Verein • Wien'
+name = NAME
 profiles = json.loads((root / 'profile.json').read_text(encoding='utf-8'))
 countries = {
 'hu': {
@@ -274,22 +275,30 @@ def href(value):
 
 arrow = '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.3 12.7 12.7 3.3M5.2 3.3h7.5v7.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
-def brand_metadata(code, canonical, title, description, archive=False, founder=None):
+def brand_metadata(code, canonical, title, description, archive=False, founder=None, page_type=None):
     locale = langs[code][1]
     locales = {'hu': 'hu_HU', 'de': 'de_AT', 'en': 'en_GB'}
     identity = origin + '#ukkv'
+    address = {'@type': 'PostalAddress', 'streetAddress': 'Schwedenplatz 2 / Laurenzenberg 5, Top 8–9',
+               'postalCode': '1010', 'addressCountry': 'AT', 'addressLocality': 'Wien'}
     organization = {
         '@type': 'Organization', '@id': identity, 'name': name,
         'alternateName': ['UKKV Wien', 'UKKV'],
-        'url': origin, 'description': profiles[code]['description'],
+        'url': origin, 'description': profiles[code]['description'], 'email': OFFICE,
+        'address': address,
+        'areaServed': {'@type': 'Country', 'name': 'Austria'},
+        'contactPoint': {
+            '@type': 'ContactPoint', 'contactType': 'general enquiries',
+            'email': OFFICE, 'availableLanguage': ['hu', 'de-AT', 'en'],
+            'url': origin + (contact_routes[code].lstrip('/') if contact_active else trust_routes[code]),
+        },
         'logo': {'@type': 'ImageObject', 'url': origin + 'assets/ukkv-logo.svg'},
         'sameAs': ['https://www.linkedin.com/company/ukkv/'],
         'location': {'@type': 'Place', 'name': profiles[code]['location'],
-            'address': {'@type': 'PostalAddress', 'streetAddress': 'Schwedenplatz 2 / Laurenzerberg 5, Top 8–9',
-                'postalCode': '1010', 'addressCountry': 'AT', 'addressLocality': 'Wien'}},
+            'address': address},
     }
     page = {
-        '@type': 'CollectionPage' if archive else 'AboutPage', '@id': canonical + '#page',
+        '@type': page_type or ('CollectionPage' if archive else 'AboutPage'), '@id': canonical + '#page',
         'url': canonical, 'name': title, 'description': description, 'inLanguage': locale,
         'isPartOf': {'@id': origin + '#website'},
         'about' if archive else 'mainEntity': {'@id': identity},
@@ -316,7 +325,7 @@ def brand_metadata(code, canonical, title, description, archive=False, founder=N
 <meta property="og:url" content="{href(canonical)}"><meta property="og:locale" content="{locales[code]}">
 {others}<meta property="og:image" content="{og}"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{href(name)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{href(name)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{href(title)}"><meta name="twitter:description" content="{href(description)}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{href(name)}">
 <script type="application/ld+json">{data}</script>'''
 
 reading_labels = {
@@ -622,8 +631,8 @@ def office_address(code):
     mail_icon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
     return (
         f'<address class="office-address"><strong>{E(label)}</strong><a class="footer-office-map" href="https://share.google/EyPcN0LddCmUdFeU8"><span>Schwedenplatz 2 / Laurenzerberg 5<br>{E(floor)}, Top 8–9, 1010 Wien</span>{arrow}</a></address>'
-        f'<a class="footer-office-email" href="mailto:office@ukkv.at">{mail_icon}'
-        f'<span><small>{E(email_label)}</small><strong>office@ukkv.at</strong></span></a>'
+        f'<a class="footer-office-email" href="mailto:{E(OFFICE)}">{mail_icon}'
+        f'<span><small>{E(email_label)}</small><strong>{E(OFFICE)}</strong></span></a>'
     )
 
 quick_links_ui = {
@@ -726,6 +735,8 @@ def make(code):
         if i==1:
             link += f'<a class="source" href="{href(exhibitions_url)}" hreflang="{locale}">{E(exhibitions_label)}{arrow}</a>'
         paragraphs = ''.join(f'<p>{emphasis(text,code,profile=True)}</p>' for text in project_details[code][i])
+        _, inbox = PROJECT_CONTACTS[i]
+        link += f'<a class="source" href="mailto:{E(inbox)}">{E(inbox)}</a>'
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
         fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}">{vipach_film(prefix,code)}<details data-project-details>' if i==1
@@ -797,7 +808,7 @@ def make(code):
 <article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
-<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code, prefix)}
 </body></html>'''
     target = root / path / 'index.html'
@@ -862,7 +873,7 @@ def make_archive(code):
 <ol class="press-list">{press_cards(code, prefix, visual_only=True)}</ol>
 </div></section>
 </main>
-<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])} {E(preview_ui[code][1])}</p>{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code, prefix)}
 <script defer src="{prefix}assets/press-previews.js"></script>
 </body></html>'''
@@ -965,7 +976,7 @@ def make_founder(code, key):
 <section class="founder-source-list" id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
 <nav class="founder-related" aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
 </div></div></main>
-<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>"""
     target = root / route / 'index.html'
@@ -1078,7 +1089,7 @@ def make_past_events(code):
 <a class="source" href="https://www.magyariskola.at/multbeli-esemenyek">{E({'hu':'Bécsi Magyar Iskola · eseményarchívum','de':'Wiener Ungarische Schule · Veranstaltungsarchiv','en':'Vienna Hungarian School · event archive'}[code])}{arrow}</a>
 <a class="source" href="{href(vipach_exhibitions_url(code))}" hreflang="{locale}">VIPACH · {E({'hu':'kiállítások','de':'Ausstellungen','en':'exhibitions'}[code])}{arrow}</a>
 </nav></div></section></main>
-<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div></footer>
+<footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>'''
     target = root / route / 'index.html'
@@ -1086,22 +1097,60 @@ def make_past_events(code):
     target.write_text(html+'\n',encoding='utf-8')
 
 
+trust_labels_contact = {'hu':'Kapcsolat','de':'Kontakt','en':'Contact'}
+contact_descriptions = {
+  'hu':'Kapcsolat az UKKV Wien bécsi kulturális kezdeményezéssel: projektek, programok, tagság, önkéntesség és együttműködés. E-mail: office@ukkv.at.',
+  'de':'Kontakt zu UKKV Wien für Projekte, Veranstaltungen, Mitgliedschaft, Ehrenamt und Zusammenarbeit. E-Mail: office@ukkv.at.',
+  'en':'Contact UKKV Wien about projects, events, membership, volunteering, or working together. Email: office@ukkv.at.',
+}
+
+def make_trust(code):
+    path = trust_routes[code]
+    canonical = origin + path
+    title = trust_labels[code] + ' | UKKV Wien'
+    description = trust_text[code]['summary']
+    locale = langs[code][1]
+    alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+trust_routes[k])}">' for k,(_, other, _) in langs.items())
+    alternates += f'<link rel="alternate" hreflang="x-default" href="{href(origin+trust_routes["hu"])}">'
+    metadata = brand_metadata(code, canonical, title, description, page_type='WebPage')
+    content = render_trust(code, motif('globe'), office_address(code))
+    target = root/path/'index.html'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(f'''<!doctype html>
+<html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{href(description)}">
+<link rel="canonical" href="{href(canonical)}">{alternates}
+{metadata}
+<link rel="stylesheet" href="/assets/site.css?v={style_version}">
+<link rel="stylesheet" href="/assets/legal.css?v={asset_version('legal.css')}">
+<link rel="icon" href="/assets/ukkv-favicon.svg" type="image/svg+xml">
+</head><body><a class="skip" href="#content">{E(countries[code]['skip'])}</a>
+{shared_header(code, trust_routes)}<main id="content">{content}</main>
+<footer><div class="shell foot">{footer_brand('/',code)}<div>{office_address(code)}{privacy_link(code)}</div></div></footer>
+{quick_links(code,'/')}</body></html>
+''',encoding='utf-8')
+
 def make_contact(code):
     d=countries[code]
     localized_paths={k:v.lstrip('/') for k,v in contact_routes.items()}
     head=f'''<a class="skip" href="#content">{E(d["skip"])}</a>
 {shared_header(code, localized_paths)}'''
-    foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}</div></div>
+    foot=f'''<footer><div class="shell foot">{footer_brand('/',code)}<div><p>{E(d['privacy'])}</p>{office_address(code)}{privacy_link(code)}</div></div>
 <div class="shell contact-footer-links">{quick_links(code,'/',include_form=False)}</div></footer>'''
     target=root/localized_paths[code]/'index.html'
     if target.exists() and generated_marker not in target.read_text(encoding="utf-8")[:160]:
         raise ValueError(f"Refusing to overwrite an existing contact page: {target}")
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(render_contact(code,head,foot,style_version,origin,contact_assets('/'))+'\n',encoding='utf-8')
+    canonical = origin + localized_paths[code]
+    metadata = brand_metadata(code, canonical, trust_labels_contact[code] + ' | UKKV Wien',
+                              contact_descriptions[code], page_type='ContactPage')
+    target.write_text(render_contact(code,head,foot,style_version,origin,contact_assets('/'),
+                                     contact_descriptions[code],metadata)+'\n',encoding='utf-8')
 
 
 for code in langs:
     make(code)
+    make_trust(code)
     if contact_active:
         make_contact(code)
     else:
@@ -1119,6 +1168,7 @@ site_paths = (
     {k: p for k, (p, _, _) in langs.items()},
     archive_paths,
     past_paths,
+    trust_routes,
     *founder_routes.values(),
     *([{k:v.lstrip('/') for k,v in contact_routes.items()}] if contact_active else []),
 )
