@@ -5,10 +5,17 @@ import re
 from hashlib import sha256
 from urllib.parse import urlsplit
 from past_events import EVENTS
+from topic_variants import TopicVariants
 from public_trust import NAME, OFFICE, PROJECT_CONTACTS, ROUTES as trust_routes, LABELS as trust_labels, TEXT as trust_text, privacy_link, render_trust
 from contact_pages import generated_marker, render_contact, render_popup, routes as contact_routes
 
 root = Path(__file__).parent
+topics = TopicVariants(root / "assets" / "topic")
+pages = []
+
+def write_page(target, html):
+    pages.append((target, html))
+
 def asset_version(name):
     return sha256((root / 'assets' / name).read_bytes()).hexdigest()[:10]
 
@@ -122,7 +129,7 @@ def upcoming_event(code, prefix):
         'en': ('Official poster for Lola’s Dreamworlds, in Hungarian', 'Poster: Vienna Hungarian School', 'Tickets and registration'),
     }[code]
     poster_source = 'https://freiebuehnewien.at/vorstellungen/lolas-traumwelten/' if code=='de' else lola_url
-    return (f'<article class="next-event" id="lola" aria-labelledby="lola-heading">'
+    return (f'<article class="next-event" id="lola"{topics.mark("event-lola", "stage")} aria-labelledby="lola-heading">'
             f'<figure class="event-poster"><img src="{stem}-480.webp" srcset="{stem}-480.webp 480w, {stem}-960.webp 960w" '
             f'sizes="(max-width: 680px) calc(100vw - 4.5rem), (max-width: 1200px) 40vw, 480px" width="480" height="480" alt="{E(poster_alt)}" loading="lazy" decoding="async">'
             f'<figcaption><a href="{href(poster_source)}">{E(credit)}{arrow}</a></figcaption></figure>'
@@ -161,8 +168,8 @@ def art_categories(code):
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 17c24 0 43 18 43 41 0 19-14 34-32 34h-8c-5 0-8-4-6-9l4-9c2-5-2-9-7-8-17 2-37-8-37-26 0-13 18-23 43-23Z"/><circle cx="39" cy="43" r="4"/><circle cx="59" cy="33" r="4"/><circle cx="79" cy="44" r="4"/></svg>',
       '<svg class="art-category-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="44" cy="42" r="14"/><circle cx="82" cy="47" r="11"/><path d="M17 96c2-20 12-30 27-30s25 10 27 30M70 72c17-5 30 5 33 23"/></svg>'
     ]
-    cards = ''.join(f'<article class="art-category art-category--{i}"><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p>{art_summary(item[2],code)}<a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
-    return f'<section class="art-categories" id="what-we-do" aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
+    cards = ''.join(f'<article class="art-category art-category--{i}"{topics.mark(f"art-{i}", ("stage", "lens", "gallery", "network")[i-1])}><div class="art-category-top"><span class="art-category-number">0{i}</span><span class="art-category-kicker">{E(eyebrow)}</span></div><h3 class="art-category-title">{E(item[0])}</h3><p class="art-category-project">{E(item[1])}</p>{art_summary(item[2],code)}<a href="{item[3]}" class="art-category-link">{E(item[4])} <span aria-hidden="true">↗</span></a></article>' for i, item in enumerate(items, 1))
+    return f'<section class="art-categories" id="what-we-do"{topics.mark("home-arts", "crossing")} aria-labelledby="art-categories-title"><div class="shell"><div class="art-categories-heading"><p class="eyebrow">UKKV / {E(eyebrow)}</p><h2 id="art-categories-title">{E(title)}</h2><p>{E(subtitle)}</p></div><div class="art-category-grid">{cards}</div></div></section>'
 
 origin = config.get('base', 'https://www.ukkv.at/').rstrip('/')+'/'
 name = NAME
@@ -361,7 +368,7 @@ def founder_interview(code, person):
     entry = founder_interviews[person]
     kind, title, description = entry[code]
     language = {'hu': 'magyarul', 'de': 'auf Ungarisch', 'en': 'in Hungarian'}[code]
-    return f'''<aside class="founder-interview">
+    return f'''<aside class="founder-interview"{topics.mark(f"interview-{person}", "portrait")}>
 <div class="founder-interview-meta">{E(kind)} · {E(entry['source'])} · {entry['year']} · {E(language)}</div>
 <a class="source" href="{href(entry['url'])}" hreflang="hu">{E(title)}{arrow}</a>
 <p>{E(description)}</p>
@@ -386,12 +393,15 @@ def expanded_profile(code, prefix):
         'en': 'Hierholcz Anna and Norbert Bánhalmi in a wood-panelled hall.',
     }[code]
     intro = ''.join(f'<p>{emphasis(paragraph, code, profile=True)}</p>' for paragraph in p['intro'])
-    work = ''.join(f'<div class="profile-chapter"><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
+    work_families = {"stage":"stage","compass":"bridge","people":"network","frame":"gallery","spark":"learning"}
+    work = ''.join(f'<div class="profile-chapter"{topics.mark(f"home-work-{icon}", work_families[icon])}><h3>{section_label(title, icon)}</h3><p>{emphasis(body, code, profile=True)}</p></div>'
                    for icon,(title,body) in zip(('stage','compass','people','frame','spark'), p['work'], strict=True))
     detail = f'<div class="profile-work">{work}</div>'
-    audiences = ''.join(f'<div class="profile-path"><dt>{E(title)}</dt><dd>{emphasis(body, code, profile=True)}</dd></div>' for title,body in p['audiences'])
+    path_families = ("network","learning","crossing","bridge")
+    audiences = ''.join(f'<div class="profile-path"{topics.mark(f"home-audience-{i+1}", path_families[i % len(path_families)])}><dt>{E(title)}</dt><dd>{emphasis(body, code, profile=True)}</dd></div>'
+                        for i,(title,body) in enumerate(p['audiences']))
     return f'''<div class="profile-overview" aria-labelledby="profile-heading">
-<header class="profile-opening">
+<header class="profile-opening"{topics.mark("home-profile-opening", "bridge")}>
 <h3 id="profile-heading">{section_label(p['heading'], 'globe')}</h3>
 <figure class="profile-bridge-photo">
 <img src="{prefix}assets/kulturalis-hid-kozos-portre-480.webp"
@@ -403,7 +413,7 @@ def expanded_profile(code, prefix):
 {reading_fold(reading_labels[code][0], detail)}
 </div>
 </header>
-<div class="profile-participation" id="participation" aria-labelledby="participation-heading">
+<div class="profile-participation" id="participation"{topics.mark("home-participation", "network")} aria-labelledby="participation-heading">
 <h3 id="participation-heading">{section_label(p['join'], 'people')}</h3>
 <dl>{audiences}</dl>
 </div>
@@ -552,7 +562,9 @@ def press_cards(code, prefix, *, visual_only=False):
         title_lang=E(row.get('lang','hu'))
         source=E(sources[row['source']])
         url=href(row['url'])
-        out.append(f'<li><article>{press_preview(row, code, prefix)}<p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
+        key = ('documentation-' if visual_only else 'press-') + topics.fingerprint(row['url'],row['date'],row['title'])
+        family = 'gallery' if visual_only else 'editorial'
+        out.append(f'<li{topics.mark(key,family)}><article>{press_preview(row, code, prefix)}<p class="press-meta"><time datetime="{E(date)}">{E(pretty)}</time><span>{source}{label}</span></p><h3 lang="{title_lang}">{E(row["title"])}</h3><p class="press-names">{E(names)}</p><p class="press-summary">{E(row.get(code) or row["hu"])}</p><a class="source" href="{url}" aria-label="{E(press_ui[code][5]+": "+row["title"])}">{E(press_ui[code][5])}{arrow}</a></article></li>')
     return ''.join(out)
 
 # Original, deliberately quiet line motifs. Decorative SVGs do not duplicate labels.
@@ -666,10 +678,12 @@ def quick_links(code, prefix, include_form=True):
     with_form = contact_active and include_form
     panel_classes = 'quick-panel quick-panel--contact' if with_form else 'quick-panel'
     launch, contact_form = render_popup(code, bubble) if with_form else ('', '')
+    if with_form:
+        contact_form = contact_form.replace('<div class="quick-contact-body">', f'<div class="quick-contact-body"{topics.mark("quick-form","dialogue")}>', 1)
     assets = contact_assets(prefix) + '\n' if with_form else ''
     return f"""<details class="quick-links">
 <summary>{bubble}<span>{E(label)}</span>{chevron}</summary>
-<div class="{panel_classes}">
+<div class="{panel_classes}"{topics.mark("quick-panel", "dialogue")}>
 <div class="quick-panel-options">
 <a class="quick-news" href="https://www.linkedin.com/company/ukkv/posts" target="_blank" rel="noopener noreferrer">{motif('globe')}<span>{E(news)}<small>{E(news_note)}</small></span>{arrow}</a>
 {launch}<p>{E(contact)}</p>
@@ -720,7 +734,7 @@ def make(code):
     canonical = origin+path
     tags = ''.join(f'<link rel="alternate" hreflang="{loc}" href="{href(origin+p)}">\n' for p,loc,_ in langs.values())
     label = {'hu':'Kihívás','de':'Herausforderung','en':'The challenge'}[code]
-    pillars = ''.join(f'<details class="pillar-fold"><summary><span class="pillar-number">{i:02d}</span><span class="pillar-title">{E(title)}</span><span class="pillar-toggle" aria-hidden="true">＋</span></summary><div class="pillar-detail"><p>{emphasis(desc,code)}</p></div></details>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
+    pillars = ''.join(f'<details class="pillar-fold"{topics.mark(f"pillar-{i}", ("bridge", "learning", "network")[i-1])}><summary><span class="pillar-number">{i:02d}</span><span class="pillar-title">{E(title)}</span><span class="pillar-toggle" aria-hidden="true">＋</span></summary><div class="pillar-detail"><p>{emphasis(desc,code)}</p></div></details>' for i,(icon,(title,desc)) in enumerate(zip(('compass','spark','frame'),d['pillars']),1))
     slug={'hu':'hu','de':'de','en':'en'}[code]
     defaults=[(urls[0],code != 'hu'),(urls[1],code != 'hu'),(urls[2],code != 'hu'),(urls[3],False),(None,False),(None,False)]
     projects=[]
@@ -749,8 +763,9 @@ def make(code):
         _, inbox = PROJECT_CONTACTS[i]
         preview=(mamut_stage(prefix,code) if i==0 else '' if i==1 else
                  project_preview(prefix,project_images[code][i],note=concept_caption[code] if i==5 else ''))
-        fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}">{vipach_film(prefix,code)}<details data-project-details>' if i==1
-                     else f'<details class="project project-fold" id="project-{i+1}">')
+        topic = topics.mark(f"project-{i+1}", ("stage", "lens", "editorial", "globe", "learning", "crossing")[i])
+        fold_open = (f'<article class="project project-fold project-video-card" id="project-{i+1}"{topic}>{vipach_film(prefix,code)}<details data-project-details>' if i==1
+                     else f'<details class="project project-fold" id="project-{i+1}"{topic}>')
         fold_end = '</details></article>' if i==1 else '</details>'
         projects.append(f'<div class="project-card-shell">{fold_open}<summary>{preview}<div class="project-top"><span class="project-no">{motif(("stage","camera","paper","globe","terminal","frame")[i])}{i+1:02d}</span><span class="tag">{E(kind)}</span></div><span class="project-summary-title">{E(title)} <span class="project-year">{E(years[code][i])}</span></span><span class="project-open-label">{E({"hu":"Részletek","de":"Details","en":"Discover"}[code])} <span aria-hidden="true">↗</span></span></summary><div class="project-detail"><p class="project-detail-lead">{emphasis(note,code)}</p>{paragraphs}<div class="project-actions">{link}</div></div>{fold_end}<div class="project-mail-row">{project_email(inbox,title,code)}</div></div>')
     anna_name='Hierholcz Anna' if code=='hu' else 'Anna Hierholcz'
@@ -777,7 +792,7 @@ def make(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 {shared_header(code, {k: v[0] for k,v in langs.items()}, on_home=True)}
 <main id="content">
-<section class="hero"><div class="shell hero-grid">
+<section class="hero"{topics.mark("home-hero", "bridge")}><div class="shell hero-grid">
 <div class="hero-copy"><p class="eyebrow">{E(d['tag'])}</p>
 <h1>{E(d['title'][0])}<br><span class="hero-horizon">{E(d['title'][1])}</span></h1>
 <p class="intro">{emphasis(d['lead'],code,profile=True)}</p>
@@ -788,35 +803,35 @@ def make(code):
 <img src="{prefix}assets/ukkv-hero-logo.svg?v={asset_version("ukkv-hero-logo.svg")}" width="1520" height="930" alt="{E(name)}"></figure>
 </div></section>
 {art_categories(code)}
-<section class="section events-section" id="events" aria-labelledby="events-heading"><div class="shell">
+<section class="section events-section" id="events"{topics.mark("home-events", "calendar")} aria-labelledby="events-heading"><div class="shell">
 <div class="section-intro events-intro"><p class="eyebrow">{E({'hu':'ESEMÉNYEK','de':'VERANSTALTUNGEN','en':'EVENTS'}[code])}</p>
 <h2 id="events-heading">{section_label({'hu':'Közelgő eseményeink','de':'Kommende Veranstaltungen','en':'Upcoming events'}[code], 'spark')}</h2></div>
 <div class="events-calendar">{upcoming_event(code,prefix)}</div>
 <a class="source past-archive-entry" href="{prefix}{past_paths[code]}">{nav_icon("past-events")}{E(past_ui[code][0])}</a></div></section>
-<section class="section" id="purpose"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
+<section class="section" id="purpose"{topics.mark("home-purpose", "bridge")}><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['about_tag'])}</p>
 <div class="split"><h2>{section_label(d['about_title'], 'compass')}</h2><p>{emphasis(d['about'], code, profile=True)}</p></div></div>
 {expanded_profile(code,prefix)}
 <div class="pillars">{pillars}</div>
-<figure class="mission-quote">{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
+<figure class="mission-quote"{topics.mark("home-mission-quote", "bridge")}>{motif('quote','quote-mark')}<div><blockquote><p>{E(quote)}</p></blockquote><figcaption>{E(quote_credit)}</figcaption></div><p class="quote-note">{E(quote_note)}</p></figure>
 </div></section>
-<section class="section section-projects" id="projects"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
+<section class="section section-projects" id="projects"{topics.mark("home-projects", "network")}><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['projects_tag'])}</p>
 <div class="split"><h2>{section_label(d['projects_title'], 'frame')}</h2><p>{emphasis(d['projects_intro'], code, profile=True)}</p></div></div>
 <div class="projects">{''.join(projects)}</div>
-<aside class="business">{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p>{project_email("business@ukkv.at","VIPACH for Business",code)}</div></aside>
+<aside class="business"{topics.mark("home-business", "crossing")}>{project_preview(prefix,"business")}<div><a class="source" href="{href(business_href)}">VIPACH for Business{arrow}</a><p>{E(business_note)}</p>{project_email("business@ukkv.at","VIPACH for Business",code)}</div></aside>
 </div></section>
-<section class="section" id="people"><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
+<section class="section" id="people"{topics.mark("home-people", "portrait")}><div class="shell"><div class="section-intro"><p class="eyebrow">{E(d['team_tag'])}</p>
 <div class="split"><h2>{section_label(d['team_title'], 'people')}</h2><p>{emphasis(d['team_text'], code, profile=True)}</p></div></div>
 <div class="people">
 {founder_card(code, 'anna', prefix)}
 {founder_card(code, 'norbert', prefix)}
 </div></div></section>
 
-<section class="section press-section" id="press" aria-labelledby="press-heading"><div class="shell">
+<section class="section press-section" id="press"{topics.mark("home-press", "editorial")} aria-labelledby="press-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E({'hu': '04 / Sajtómegjelenéseink', 'de': '04 / Presseberichte', 'en': '04 / Press coverage'}[code])}</p>
 <div class="split"><h2 id="press-heading">{section_label({'hu':'Sajtómegjelenéseink','de':'Presseberichte','en':'Press coverage'}[code], 'paper')}</h2><p>{emphasis(press_ui[code][3], code, profile=True)}</p></div></div>
 <div class="archive-teasers">
-<article><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
-<article id="documentation"><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
+<article{topics.mark("home-press-teaser", "editorial")}><h3>{motif("paper")}{E(press_ui[code][2])}</h3><p>{sum(not x.get('credit') for x in press)} {E(ar[4])}</p><a class="source" href="{prefix}{archive}">{E(ar[1])}</a></article>
+<article id="documentation"{topics.mark("home-documentation-teaser", "archive")}><h3>{motif("camera")}{E(refs['title'])}</h3><p>{sum(bool(x.get('credit')) for x in press)} {E(ar[5])}</p><a class="source" href="{prefix}{archive}#documentation">{E(ar[2])}</a></article>
 </div></div></section>
 </main>
 <footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{video_privacy(code)}{office_address(code)}{privacy_link(code)}</div></div></footer>
@@ -824,7 +839,7 @@ def make(code):
 </body></html>'''
     target = root / path / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(html+'\n', encoding='utf-8')
+    write_page(target, html+'\n')
 
 
 def make_archive(code):
@@ -861,17 +876,17 @@ def make_archive(code):
 <a class="skip" href="#content">{E(d["skip"])}</a>
 {shared_header(code, archive_paths)}
 <main id="content">
-<section class="section press-section archive-page" id="articles" aria-labelledby="archive-heading"><div class="shell">
+<section class="section press-section archive-page" id="articles"{topics.mark("archive-articles", "editorial")} aria-labelledby="archive-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#press"><span aria-hidden="true">←</span> {E(ar[3])}</a>
 <div class="section-intro"><div class="split"><h1 id="archive-heading">{E(ar[0])}</h1><p>{E(pr[3])}</p></div></div>
 <p class="press-note">{E(pr[6])} {E(preview_ui[code][1])}</p>
 <a class="source press-jump" href="#documentation">{E(refs['jump'])}<span aria-hidden="true">↓</span></a>
 <ol class="press-list">{press_cards(code, prefix)}</ol>
 </div></section>
-<section class="section documentation" id="documentation" aria-labelledby="documentation-heading"><div class="shell">
+<section class="section documentation" id="documentation"{topics.mark("archive-documentation", "archive")} aria-labelledby="documentation-heading"><div class="shell">
 <div class="section-intro"><p class="eyebrow">{E(refs['tag'])}</p>
 <div class="split"><h2 id="documentation-heading">{section_label(refs['title'], 'camera')}</h2><p>{emphasis(refs['intro'], code, profile=True)}</p></div></div>
-<aside class="gallery-reference" aria-labelledby="gallery-title">
+<aside class="gallery-reference"{topics.mark("archive-gallery-reference", "gallery")} aria-labelledby="gallery-title">
 <div class="gallery-intro">
 <p class="eyebrow">{motif('camera')}{E(gallery_tag)}</p>
 <h3 id="gallery-title">VIPACH × BANHALMI Photography</h3>
@@ -890,7 +905,7 @@ def make_archive(code):
 </body></html>'''
     target=root/archive/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(html+'\n',encoding='utf-8')
+    write_page(target, html+'\n')
 
 def founder_name(code, key):
     return founder_records[key]['name_hu' if code == 'hu' else 'name']
@@ -901,7 +916,7 @@ def founder_card(code, key, prefix):
     local = record[code]
     anchor = record['anchor']
     details_label = founder_ui[code][0]
-    return (f'<article id="{anchor}" aria-labelledby="{anchor}-heading"><div class="founder-profile">'
+    return (f'<article id="{anchor}"{topics.mark(f"person-{key}", "portrait")} aria-labelledby="{anchor}-heading"><div class="founder-profile">'
             f'<img class="portrait" src="{prefix}assets/{key}.webp" width="432" height="434" alt="" loading="lazy" decoding="async">'
             f'<h3 id="{anchor}-heading">{E(founder_name(code,key))}</h3><p class="tag">{E(local["role"])}</p></div>'
             f'<p class="founder-lead">{emphasis(local["intro"], code, profile=True)}</p>'
@@ -924,7 +939,7 @@ founder_contact_ui = {
 def founder_contact(code, key):
     email, tel, number = founder_contacts[key]
     title, email_label, tel_label = founder_contact_ui[code]
-    return (f'<section class="founder-profile-contact" aria-labelledby="founder-contact-heading">'
+    return (f'<section class="founder-profile-contact"{topics.mark(f"profile-{key}-contact", "dialogue")} aria-labelledby="founder-contact-heading">'
             f'<h2 id="founder-contact-heading" class="eyebrow">{E(title)}</h2>'
             '<div class="founder-related founder-contact-links">'
             f'<a class="source" href="mailto:{href(email)}"><span>{E(email_label)}:</span> {E(email)}</a>'
@@ -953,7 +968,10 @@ def make_founder(code, key):
         body = ''.join(f'<p>{emphasis(paragraph,code,profile=True)}</p>' for paragraph in paras)
         source_label = {'hu':'Forrás','de':'Quelle','en':'Source'}[code]
         sources = ''.join(f'<a href="#source-{n}" aria-label="[{n}] {source_label}: {E(record["sources"][r][0])}">[{n}]</a>' for r in refs for n in [numbers[r]])
-        return f'<section class="founder-chapter" id="{cid}" aria-labelledby="{cid}-title"><h2 id="{cid}-title">{E(heading)}</h2>{body}<p class="founder-chapter-sources">{sources}</p></section>'
+        theme = {"szinpad":"stage","mamut":"stage","rendezes":"stage","foto":"lens",
+                 "kiallitas":"gallery","kozosseg":"network","digitalis":"network","ukkv":"bridge",
+                 "becs":"bridge","emlekezet":"archive"}.get(cid,"portrait")
+        return f'<section class="founder-chapter" id="{cid}"{topics.mark(f"profile-{key}-{cid}",theme)} aria-labelledby="{cid}-title"><h2 id="{cid}-title">{E(heading)}</h2>{body}<p class="founder-chapter-sources">{sources}</p></section>'
     chapters = ''.join(map(chapter,local['chapters']))
     sources = ''.join(f'<li id="source-{numbers[r]}"><a class="source" href="{href(link)}">{E(short)}{arrow}</a><p>{E(local["source_notes"][r])}</p></li>' for r,(short,link) in record['sources'].items())
     html=f"""<!doctype html>
@@ -972,7 +990,7 @@ def make_founder(code, key):
 <a class="skip" href="#content">{E(d['skip'])}</a>
 {shared_header(code, founder_routes[key])}
 <main id="content" class="founder-page">
-<header class="shell founder-page-hero">
+<header class="shell founder-page-hero"{topics.mark(f"profile-{key}-hero", "portrait")}>
 <div class="founder-page-copy">
 <a class="source founder-back" href="{prefix}{path}#people"><span aria-hidden="true">←</span> {E(ui[1])}</a>
 <p class="eyebrow">{E(local['role'])}</p><h1>{E(full_name)}</h1>
@@ -982,17 +1000,17 @@ def make_founder(code, key):
 </div><figure class="founder-page-portrait"><img src="{prefix}assets/{key}.webp" width="432" height="434" alt="{E(full_name)}" fetchpriority="high" decoding="async"></figure>
 </header>
 <div class="shell founder-page-body">
-<nav class="founder-toc" aria-label="{E(ui[2])}"><h2>{E(ui[2])}</h2><ol>{toc}</ol><a class="source" href="#sources">{E(ui[7])} <span aria-hidden="true">↓</span></a></nav>
+<nav class="founder-toc"{topics.mark(f"profile-{key}-toc", "archive")} aria-label="{E(ui[2])}"><h2>{E(ui[2])}</h2><ol>{toc}</ol><a class="source" href="#sources">{E(ui[7])} <span aria-hidden="true">↓</span></a></nav>
 <div class="founder-narrative">{chapters}
-<section class="founder-source-list" id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
-<nav class="founder-related" aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
+<section class="founder-source-list"{topics.mark(f"profile-{key}-sources", "archive")} id="sources" aria-labelledby="sources-heading"><h2 id="sources-heading">{E(ui[3])}</h2><ol>{sources}</ol></section>
+<nav class="founder-related"{topics.mark(f"profile-{key}-related", "dialogue")} aria-label="{E(ui[4])}"><a class="source" href="{prefix}{founder_routes[other][code]}">{E(ui[4])}: {E(founder_name(code,other))}{arrow}</a><a class="source" href="{prefix}{archive_paths[code]}">{E(ui[5])}{arrow}</a></nav>
 </div></div></main>
 <footer><div class="shell foot">{footer_brand(prefix,code)}<div><p>{E(d['legal'])}</p><p>{E(d['privacy'])}</p>{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code,prefix)}
 </body></html>"""
     target = root / route / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(html+'\n',encoding='utf-8')
+    write_page(target, html+'\n')
 
 
 past_paths = {'hu':'multbeli-esemenyek/', 'de':'de-at/vergangene-veranstaltungen/', 'en':'en/past-events/'}
@@ -1065,8 +1083,12 @@ def make_past_events(code):
         source_cta = (report_labels[code] if slug in {'musical-mesek-kincses-sziget','fotozz-haver-budapest'} else cta) + language_hint
         founder = founder_name(code,person)
         credit = f'<a href="{prefix}{founder_routes[person][code]}">{E(founder)}</a> · {E(role)}'
+        theme = {"boszorkanycica":"stage","olumposzi-eposz":"stage","musical-mesek-kincses-sziget":"stage",
+                 "prater-fotoklub":"lens","fotozz-haver-budapest":"lens","spontan":"gallery","eletem-kepe":"gallery",
+                 "as-i-like-it-austria":"gallery","varosi-cimlapsztori":"editorial","be-smart-kids-club":"learning",
+                 "elemek-tanca":"movement"}.get(slug,"calendar")
         years.setdefault(start[:4],[]).append(f'''
-<li><article class="past-card" id="{slug}" aria-labelledby="{slug}-title">
+<li{topics.mark(f"event-{slug}",theme)}><article class="past-card" id="{slug}" aria-labelledby="{slug}-title">
 {cover}<p class="eyebrow">{motif(icon)}{E(programme)}</p>
 <p class="past-date">{date} · {E(place)}</p>
 <h3 id="{slug}-title">{E(event)}</h3><p>{E(summary)}</p><p>{E(details)}</p>
@@ -1074,7 +1096,7 @@ def make_past_events(code):
 <a class="source" href="{href(source_url)}" hreflang="{source_language}" aria-label="{href(source_cta + ': ' + event)}">{E(source_cta)}{arrow}</a>
 </article></li>''')
     jumps = ''.join(f'<a href="#year-{year}">{year}</a>' for year in years)
-    sections = ''.join(f'<section class="past-year" id="year-{year}" aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
+    sections = ''.join(f'<section class="past-year" id="year-{year}"{topics.mark(f"event-year-{year}", "calendar")} aria-labelledby="heading-{year}"><h2 id="heading-{year}">{year}</h2><ol class="press-list past-grid">{"".join(cards)}</ol></section>' for year,cards in years.items())
     html = f'''<!doctype html>
 <html lang="{locale}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1092,7 +1114,7 @@ def make_past_events(code):
 {shared_header(code, past_paths)}
 <main id="content"><section class="section archive-page past-events" aria-labelledby="past-heading"><div class="shell">
 <a class="source archive-back" href="{prefix}{path}#events"><span aria-hidden="true">←</span> {E(upcoming_titles[code])}</a>
-<div class="section-intro past-event-intro"><p class="eyebrow">UKKV Wien · {E({'hu':'Archívum','de':'Archiv','en':'Archive'}[code])}</p>
+<div class="section-intro past-event-intro"{topics.mark("events-archive-intro", "archive")}><p class="eyebrow">UKKV Wien · {E({'hu':'Archívum','de':'Archiv','en':'Archive'}[code])}</p>
 <h1 id="past-heading">{section_label(title,'frame')}</h1><p>{E(description)}</p><p class="press-note">{E(note)}</p></div>
 <nav class="past-jumps" aria-label="{href(years_label)}">{jumps}</nav>
 {sections}
@@ -1105,7 +1127,7 @@ def make_past_events(code):
 </body></html>'''
     target = root / route / 'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(html+'\n',encoding='utf-8')
+    write_page(target, html+'\n')
 
 
 trust_labels_contact = {'hu':'Kapcsolat','de':'Kontakt','en':'Contact'}
@@ -1124,10 +1146,10 @@ def make_trust(code):
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{href(origin+trust_routes[k])}">' for k,(_, other, _) in langs.items())
     alternates += f'<link rel="alternate" hreflang="x-default" href="{href(origin+trust_routes["hu"])}">'
     metadata = brand_metadata(code, canonical, title, description, page_type='WebPage')
-    content = render_trust(code, motif('globe'), office_address(code))
+    content = render_trust(code, motif('globe'), office_address(code), topics.mark)
     target = root/path/'index.html'
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(f'''<!doctype html>
+    write_page(target, f'''<!doctype html>
 <html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{href(description)}">
 <link rel="canonical" href="{href(canonical)}">{alternates}
@@ -1139,7 +1161,7 @@ def make_trust(code):
 {shared_header(code, trust_routes)}<main id="content">{content}</main>
 <footer><div class="shell foot">{footer_brand('/',code)}<div>{office_address(code)}{privacy_link(code)}</div></div></footer>
 {quick_links(code,'/')}</body></html>
-''',encoding='utf-8')
+''')
 
 def make_contact(code):
     d=countries[code]
@@ -1155,8 +1177,11 @@ def make_contact(code):
     canonical = origin + localized_paths[code]
     metadata = brand_metadata(code, canonical, trust_labels_contact[code] + ' | UKKV Wien',
                               contact_descriptions[code], page_type='ContactPage')
-    target.write_text(render_contact(code,head,foot,style_version,origin,contact_assets('/'),
-                                     contact_descriptions[code],metadata)+'\n',encoding='utf-8')
+    html = render_contact(code,head,foot,style_version,origin,contact_assets('/'),
+                          contact_descriptions[code],metadata)
+    for cls, key in (("section contact-section", "contact-page"), ("contact-card", "contact-form")):
+        html = html.replace(f'class="{cls}"', f'class="{cls}"{topics.mark(key, "dialogue")}', 1)
+    write_page(target, html+'\n')
 
 
 for code in langs:
@@ -1174,6 +1199,13 @@ for code in langs:
     make_archive(code)
     for key in founder_routes:
         make_founder(code,key)
+
+variants_name = "topic-variants.css"
+(root / "assets" / variants_name).write_text(topics.render(), encoding="utf-8")
+variants_version = asset_version(variants_name)
+for target, html in pages:
+    stylesheet = f'<link rel="stylesheet" href="/assets/{variants_name}?v={variants_version}">'
+    target.write_text(html.replace("</head>", stylesheet+"</head>", 1), encoding="utf-8")
 
 site_paths = (
     {k: p for k, (p, _, _) in langs.items()},

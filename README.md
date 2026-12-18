@@ -11,6 +11,12 @@ python3 -m http.server 8113
 
 The generated HTML is committed for static hosting. The intended canonical origin is `https://www.ukkv.at/`. The one-line `CNAME` records the intended GitHub Pages custom domain; the repository file alone does not establish DNS ownership, HTTPS availability or a live deployment. If the canonical domain changes, update `base` in `links.json` and the fallback in `build.py`, then regenerate the canonical, Open Graph and hreflang metadata. No analytics scripts, external fonts or private dossier records. See below for the separately gated contact form. The decorative vector artwork is local. No deployment workflow or DNS credentials are included.
 
+## Topic artwork
+
+The 15 reusable motif families under `assets/topic/` are visual source material, not repeated backgrounds. Each semantic block assigns a stable key with `topics.mark` in the page template. `topic_variants.py` combines the family with a key-derived composition; it rejects a reused key with a different family or duplicate SVG geometry. Corresponding HU/DE-AT/EN blocks share a key. Press keys are derived from the source URL, date and original headline; event keys use the published slug. Shared chrome intentionally stays consistent.
+
+Run `python3 build.py` after adding a block or editing a motif. Commit the generated HTML and `assets/topic-variants.css`; the build adds its cache fingerprint to each document. The single compressed stylesheet contains the vector artwork; no request to a remote image service or runtime script is needed. Keep the contrast rules and check the new block at small and wide viewport sizes.
+
 ## Project chronology and press archive
 
 The project dates distinguish founding, programme launch and public development. maMUT: [founder's biography](https://www.musicaltarsulat.at/tarsulat). VIPACH: [BMI photo club started in 2024](https://volksgruppen.orf.at/magyarok/stories/3332313/), [name adopted in 2026](https://www.vipach.at/bemutatkozas). Bécsi Szelet: [publisher's masthead](https://www.becsiszelet.at/). DÖR: [public repository](https://github.com/880rzz/DORAPP), created in 2026. Be Smart Kids Club: [published community programme timeline](https://www.banhalmi.art/community.html) and [contemporary reporting](https://rolunk.at/aktualis/a-fiataloknak-ma-mar-bizonyitek-kell-egy-becsi-kreativ-kozosseg-uj-generaciot-epit/). Art Without Borders Vienna remains planned. VIPACH for Business is a separate commercial reference, not an association project.

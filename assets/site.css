@@ -1979,13 +1979,13 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 .past-grid > li:has(#elemek-tanca) { --topic-art:var(--topic-movement); }
 
 .art-categories .art-category::after { content:none; }
-.founder-profile-contact { background:var(--topic-art) right center / min(58%,24rem) auto no-repeat; }
+.founder-profile-contact { background:var(--topic-unique,var(--topic-art)) right center / min(58%,24rem) auto no-repeat; }
 :is(.art-categories .art-category,.section-projects .project,.people article,
     .archive-teasers article,.press-list > li,.gallery-reference,.mission-quote,.profile-opening,
     .profile-participation,.business,.founder-chapter,.founder-source-list,.founder-interview,
     .quick-panel,.legal-copy,.pillars .pillar-fold,
     main .section#people .people article,.events-calendar .next-event,.documentation .press-list > li) {
-  background-image:var(--topic-art,var(--topic-archive)),var(--topic-paper);
+  background-image:var(--topic-unique,var(--topic-art,var(--topic-archive))),var(--topic-paper);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:min(74%,27rem) auto,100% 100%;
@@ -1998,18 +1998,19 @@ html:not(.menu-ready) .nav-projects[open] { flex:0 0 min(100%,24rem); }
 main > section.section:is(#purpose,#projects,#people,#press,#events,#articles,#documentation,.contact-section),
 main > section.art-categories,
 main > section.hero,
+main > section.legal-section,
 .founder-page .founder-page-hero {
-  background-image:var(--topic-art,var(--topic-crossing)),var(--editorial-canvas);
+  background-image:var(--topic-unique,var(--topic-art,var(--topic-crossing))),var(--editorial-canvas);
   background-repeat:no-repeat;
   background-position:right top,center;
   background-size:min(49%,42rem) auto,100% 100%;
 }
 .founder-page .founder-page-hero {
   background-color:transparent;
-  background-image:var(--topic-art);
+  background-image:var(--topic-unique,var(--topic-art));
 }
 .pillars > .pillar-fold > summary,.founder-toc {
-  background:var(--topic-art) right center / min(45%,22rem) auto no-repeat,
+  background:var(--topic-unique,var(--topic-art)) right center / min(45%,22rem) auto no-repeat,
              linear-gradient(133deg,#34203d,#58335e 72%,#684b72);
 }
 footer {
@@ -2026,6 +2027,7 @@ footer {
   main > section.section:is(#purpose,#projects,#people,#press,#events,#articles,#documentation,.contact-section),
   main > section.art-categories,
   main > section.hero,
+main > section.legal-section,
   .founder-page .founder-page-hero { background-size:min(65%,22rem) auto,100% 100%; }
 }
 
@@ -2106,4 +2108,9 @@ a.source:not([href^="http"],[href^="//"]) > svg:has(path[d^="M3.3 12.7"]) { disp
 
 @media (forced-colors:active) {
   :where(main,footer,.quick-panel) a[href^="https://"]::after { forced-color-adjust:none;background-color:LinkText; }
+}
+
+/* Content groups that remain unboxed keep their own lighter artwork, with the original spacing. */
+:is(.legal-copy > section,.past-year,.founder-related[data-topic-block],.profile-chapter[data-topic-block],.profile-path[data-topic-block]) {
+  background:var(--topic-unique) right top / min(46%,19rem) auto no-repeat;
 }
