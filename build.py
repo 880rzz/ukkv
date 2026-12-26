@@ -313,6 +313,15 @@ def brand_metadata(code, canonical, title, description, archive=False, founder=N
     website = {'@type': 'WebSite', '@id': origin + '#website', 'url': origin,
         'name': 'UKKV Wien', 'inLanguage': [l for _,l,_ in langs.values()], 'about': {'@id': identity}}
     graph = [organization, website, page]
+    if canonical == origin + langs[code][0]:
+        project = {
+            '@type': 'Project', '@id': 'https://business.vipach.at/#service',
+            'name': 'VIPACH for Business', 'url': 'https://business.vipach.at/',
+            'description': {'hu': 'Az alapítás alatt álló UKKV Wien alapítói csapatának digitális kezdeményezése magyar vállalkozások ausztriai piacra lépéséhez, a VIPACH Form felülettel. A jogi üzemeltetés és adatkezelés átadásának igazolása még hátravan.', 'en': 'A digital initiative of the founding team of UKKV Wien, an association in formation, supporting Hungarian businesses entering Austria, together with VIPACH Form. Transfer of legal operation and data processing remains to be verified.', 'de': 'Eine digitale Initiative des Gründungsteams von UKKV Wien, einem Verein in Gründung, für den Markteintritt ungarischer Unternehmen in Österreich, gemeinsam mit VIPACH Form. Die Übertragung der rechtlichen Trägerschaft und Datenverarbeitung ist noch zu bestätigen.'}[code],
+            'areaServed': {'@type': 'Country', 'name': 'Austria'},
+        }
+        page['mentions'] = {'@id': project['@id']}
+        graph.append(project)
     if founder:
         record = founder_records[founder]
         main_id = origin + founder_routes[founder]['hu'] + '#person'
@@ -759,9 +768,9 @@ def make(code):
     exhibitions_label={'hu':'VIPACH · Kiállítások','de':'VIPACH · Ausstellungen','en':'VIPACH · Exhibitions'}[code]
     business_href={'hu':'https://business.vipach.at/','de':'https://business.vipach.at/de-at/','en':'https://business.vipach.at/en/'}[code]
     business_note={
-      'hu':'Önálló, üzleti tevékenységként működik, nem az UKKV programja.',
-      'de':'Eigenständiges gewerbliches Angebot, kein Programm des UKKV.',
-      'en':'An independently operated commercial service, not a UKKV programme.',
+      'hu':'Az alapítás alatt álló UKKV Wien alapítói csapatának digitális kezdeményezése magyar vállalkozások ausztriai piacra lépéséhez, a VIPACH Form felülettel. A jogi üzemeltetés és adatkezelés átadásának igazolása még hátravan.',
+      'de':'Eine digitale Initiative des Gründungsteams von UKKV Wien, einem Verein in Gründung, für den Markteintritt ungarischer Unternehmen in Österreich, gemeinsam mit VIPACH Form. Die Übertragung der rechtlichen Trägerschaft und Datenverarbeitung ist noch zu bestätigen.',
+      'en':'A digital initiative of the founding team of UKKV Wien, an association in formation, supporting Hungarian businesses entering Austria, together with VIPACH Form. Transfer of legal operation and data processing remains to be verified.',
     }[code]
     school_href={'hu':'https://tanarok.magyariskola.at/#hierholcz-anna','de':'https://tanarok.magyariskola.at/de/#hierholcz-anna','en':'https://tanarok.magyariskola.at/en/#hierholcz-anna'}[code]
     norbi_school_href=school_href.replace('#hierholcz-anna','#banhalmi-norbert')
